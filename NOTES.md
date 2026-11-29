@@ -362,6 +362,18 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-11-28
 
+- **A tool's home page shows the tool working (Wjall).** Wjall's home page
+  was a narrow form column, one of the Tells. It now has a live preview of
+  the show beside the form: the real `/play` page in a frame, filling the
+  right half edge to edge on desktop and sitting under the intro on a phone.
+  It plays a shuffled sample channel (chair-ness) until a channel is
+  entered, then that channel, always on a timer (or still, for
+  `prefers-reduced-motion`). Kristian chose this over a pin-wall background
+  and a tighter single column, because "it shows people what Wjall does
+  before they read a word." Same idea as wjeather, where the screen is the
+  forecast. Candidate for RULES.md "Signatures" if a second tool takes it
+  up. The label on the dark preview is `--wjerk-white` on `--wjerk-black`
+  (13.73:1).
 - **Three new Bjook books from the wiki and the Sentence-a-Day files**, in
   `~/Code/sentence-a-day/books/` (outside this repo, by the Bjook rule that
   manuscripts aren't the kit's to publish): *A Sentence A Day, 2019* and

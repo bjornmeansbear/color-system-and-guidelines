@@ -222,7 +222,9 @@ are how he designs generally (draft, 2026-11-26, his words to come):
 
 - **The stamp.** Basteleur, uppercase, tilted about -8deg, a solid fill and a
   2px rule; lands with a quick scale-down. For the one loud action. *wjavelength*
-  (yes/no votes) → *library* ("Show all the books", cream on navy).
+  (yes/no votes) → *library* ("Show all the books", cream on navy) →
+  *wjall* (PLAY, after the setup sentence; before a channel is named it's a
+  dashed outline of itself, waiting to be inked).
 - **The tilted card on its pile.** A card in its own color, rotated about
   -1deg, with a cream card offset behind it instead of a drop shadow.
   *onething* (pile), *oblique* (tilt) → *library* (book card).

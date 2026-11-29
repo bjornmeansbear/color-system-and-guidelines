@@ -362,6 +362,7 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-11-28
 
+- **Newsreader ExtraLight Italic at its display cut (Wjall).** Wjall's setup sentence is set in Newsreader Italic, weight 200, with `font-variation-settings: 'opsz' 72`: Kristian prefers the bigger optical sizes' serifs ("the BIGGER optical size versions have nicer serifs"), so the display cut is forced even at ~30px. Self-hosted from Fontsource's variable file (the Google Fonts version, opsz 6–72, wght 200–800), 147 KB. Labels under the blanks stay in the sans. Italics need a little right padding in a field, or the last letter clips.
 - **Typographer's marks everywhere.** New RULES.md section: curly quotes and real apostrophes in all text people read; data from elsewhere gets them when shown or built. First applied across Wjall (pages, the how-to channel, and the player for every channel).
 - **The form is a sentence (Wjall).** Wjall's setup was three preset cards
   and an Adjust panel. It's now one sentence with blanks: *Play [channel] in

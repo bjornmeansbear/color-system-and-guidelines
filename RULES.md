@@ -696,6 +696,21 @@ list — it's proprietary, so it can't be self-hosted or shared across
 projects the way the open/libre rule above requires. Kept as an
 occasional personal choice outside the shared kit.
 
+## Typography: typographer's marks everywhere
+
+**Curly quotes and real apostrophes in every piece of text people read:**
+pages, labels, menu options, captions, slides, print. Write ’ and “ ” in
+the source; never ship ' or " as punctuation in prose. (Kristian, 2026-11-28:
+"Use typographers apostrophes and quotes please.") Code, comments,
+attribute syntax and data keys keep straight marks; they aren't read as
+prose.
+
+Where the text comes from someone else's data (an are.na channel, a Notion
+field, a wiki), set the marks as it's shown or built, and leave the source
+as typed. Bjook does it at build; Wjall does it in the player
+(`src/lib/typography.ts`: `'90s` takes an apostrophe, `...` becomes an
+ellipsis).
+
 ## Typography: rotation as an accent
 
 Type (and occasionally other elements) rotated a few degrees off

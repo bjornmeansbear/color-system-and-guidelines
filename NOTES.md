@@ -362,6 +362,7 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-11-28
 
+- **Typographer's marks everywhere.** New RULES.md section: curly quotes and real apostrophes in all text people read; data from elsewhere gets them when shown or built. First applied across Wjall (pages, the how-to channel, and the player for every channel).
 - **The form is a sentence (Wjall).** Wjall's setup was three preset cards
   and an Adjust panel. It's now one sentence with blanks: *Play [channel] in
   [the order I arranged it ▾], and [I'll click through it ▾].* Each blank is

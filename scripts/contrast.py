@@ -91,6 +91,8 @@ def to_rgb(value, tokens=None, overrides=None):
         h = m.group(1)
         return tuple(int(c * 2, 16) for c in h)
     if tokens is not None:
+        # a token whose value is itself var(--other) reaches here unwrapped
+        value = re.sub(r"^var\(\s*--([\w-]+)\s*\)$", r"\1", value)
         return to_rgb(resolve(value, tokens, overrides))
     raise ValueError(f"can't parse color: {value}")
 

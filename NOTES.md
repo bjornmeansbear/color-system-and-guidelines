@@ -362,6 +362,20 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-11-28
 
+- **The form is a sentence (Wjall).** Wjall's setup was three preset cards
+  and an Adjust panel. It's now one sentence with blanks: *Play [channel] in
+  [the order I arranged it ▾], and [I'll click through it ▾].* Each blank is
+  an ink-ruled control set in the sentence's own type (2px ink underline, no
+  box), with `field-sizing: content` so blanks fit their words. Every blank
+  is a real labeled control. It takes the library's lesson ("put new
+  information into text that's already there") all the way: the
+  description *is* the form. Kristian: "What! Yes let's try that!!??"
+  Candidate signature.
+- **The instructions are the tool's own output (Wjall).** The help text
+  became an Are.na channel, *How to make a Wjall*, arranged the way it
+  explains (text, image, text, image), and the home page plays it until a
+  channel is entered. The docs demonstrate themselves and are edited where
+  the content lives. Keys moved into the player's own hint.
 - **A tool's home page shows the tool working (Wjall).** Wjall's home page
   was a narrow form column, one of the Tells. It now has a live preview of
   the show beside the form: the real `/play` page in a frame, filling the

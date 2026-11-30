@@ -440,6 +440,16 @@ before starting a session, not just written to at the end of one.
   trady's brick, umber, cream, mustard, pink, lilac and night under their
   kit names. Only trady's copy of `kit.css` re-synced so far; `sync.py --all`
   would update nine more.
+- **Picked sets got real names** (same day). Kristian's rule: two words,
+  ground's thing then accent's thing, things not adjectives, conceptual, no
+  color words or numbers, lowercase-hyphenated. Now in RULES.md and enforced
+  by `pick.py` (which also refuses taken names and has `rename`; before that,
+  adding a taken name silently replaced the set). earth / earth2 / creamy
+  became coal-lantern / slate-candle / butter-jam (his choice from my first
+  suggestions); trady's seven became notepad-eraser (cream), almanac-stamp
+  (mustard), kiln-spark (brick), library-valentine (umber), parade-confetti
+  (pink), seance-ink (lilac), blackout-neon (night). trady's own kit names in
+  trady.css are unchanged.
 - **OOKB colors are still Wjerk colors.** `--wjerk-med-gray` (#858479) is the
   legacy `@ookb-gray`; `@ookb-pink` (#EC4079) was a brighter pink than
   `--wjerk-pink`. On oblique's gray, brown-8 text is 4.80:1 (AA), the yellow-0

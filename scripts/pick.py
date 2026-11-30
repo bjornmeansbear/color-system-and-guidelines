@@ -4,16 +4,21 @@
 A picked set lives in kit.css as a named block, so every project that links
 kit.css can use it by name:
 
-    <html data-set="cream-pink">
+    <html data-set="notepad-eraser">
 
 Wjavelength's results page reads the same block and stamps those sets
 USE THIS. Picking is deliberate, never a click on the public site.
 
 Usage:
     pick.py list
-    pick.py add <name> <ground> <text> <accent>   e.g. pick.py add cream-pink yellow-0 black-9 pink-5
+    pick.py add <name> <ground> <text> <accent>   e.g. pick.py add notepad-eraser yellow-0 black-9 pink-5
     pick.py remove <name>
     pick.py rename <old> <new>
+
+Names follow RULES.md "Picked sets": two words, the ground's thing first and
+the accent's thing second, lowercase, joined with a hyphen (notepad-eraser).
+Things, not adjectives; no color words, no numbers. The script refuses a
+name with digits, a third word, a color word, or one that's already taken.
 
 Tokens are kit.css names without the dashes. A set must clear AA (4.5:1)
 for both text and accent on its ground, or it isn't written.
@@ -29,9 +34,35 @@ END = "/* ---- end picked sets ---- */"
 HEADER = f"""{START}
    Sets marked USE THIS, written by scripts/pick.py (don't hand-edit the
    format: the script and Wjavelength both parse it). Put one on any
-   element, usually <html>: <html data-set="cream-pink">. A set is fixed
+   element, usually <html>: <html data-set="notepad-eraser">. A set is fixed
    colors, like an object, so it holds in dark mode too; every border and
    muted tone follows its text, the way trady's kits do. */"""
+
+
+# Color words a name can't use: every scale in kit.css, plus the usual ones.
+COLOR_WORDS = {
+    "red", "orange", "yellow", "green", "blue", "purple", "pink", "brown",
+    "black", "white", "gray", "grey", "goldenrod", "cornflower", "cream",
+    "olive", "navy", "lilac", "mauve", "tan", "beige", "teal", "maroon",
+    "crimson", "scarlet", "magenta", "cyan", "violet", "indigo", "gold",
+    "silver", "ivory", "khaki", "umber", "ochre", "sienna", "rose", "amber",
+    "coral", "peach", "salmon", "lavender", "plum", "burgundy", "wine",
+    "straw", "rust", "taupe", "fuchsia", "turquoise", "aqua", "lime",
+    "mint", "sage", "mustard", "brick", "blush", "charcoal", "ebony",
+}
+
+
+def bad_name(name):
+    """Why a name breaks the naming rule, or None if it's fine."""
+    if not re.fullmatch(r"[a-z]+-[a-z]+", name):
+        return "two lowercase words joined by a hyphen, no numbers: ground's thing, then accent's (notepad-eraser)"
+    words = set(name.split("-")) | {w for w in re.findall(r"[a-z]+", name)}
+    families = {m for m in re.findall(r"--([a-z]+(?:-[a-z]+)*)-\d:", KIT.read_text())}
+    colors = COLOR_WORDS | {w for f in families for w in f.split("-")}
+    hit = sorted(words & colors)
+    if hit:
+        return f"no color words in a name ({', '.join(hit)})"
+    return None
 
 
 def block(name, g, t, a, dark):
@@ -76,8 +107,8 @@ def main():
 
     if args[0] == "add" and len(args) == 5:
         name, g, t, a = (x.lstrip("-") for x in args[1:])
-        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
-            sys.exit("name: lowercase words joined by hyphens, e.g. cream-pink")
+        if bad_name(name):
+            sys.exit(f"name: {bad_name(name)}")
         try:
             gr = to_rgb(g, tokens)
             rt, ra = ratio(to_rgb(t, tokens), gr), ratio(to_rgb(a, tokens), gr)
@@ -109,8 +140,8 @@ def main():
             sys.exit(f"no picked set named {old}")
         if new in picks:
             sys.exit(f"{new} is already a picked set")
-        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", new):
-            sys.exit("name: lowercase words joined by hyphens, e.g. porch-light")
+        if bad_name(new):
+            sys.exit(f"name: {bad_name(new)}")
         picks = {(new if k == old else k): v for k, v in picks.items()}
         write(picks, tokens)
         print(f"renamed {old} to {new}")

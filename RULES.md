@@ -452,6 +452,15 @@ anything under 4.5:1 for text or accent, never from Wjavelength's public
 page. The results page stamps them USE THIS and keeps showing their votes.
 Reach for a picked set before composing a new trio (2026-11-30).
 
+**Naming a picked set.** Two words: the ground's thing first, the accent's
+thing second, lowercase, joined with a hyphen (`notepad-eraser`: a yellow
+legal pad, a pink eraser). Things, not adjectives; conceptual is good, an
+image or an idea more than a description (`seance-ink`, `library-valentine`,
+`blackout-neon`). No color words and no numbers: never `pink-lamp`, never
+`earth2`. `pick.py` refuses a name with digits, a third word, a color word
+(any kit scale name, plus the usual ones like cream, navy, plum), or one
+that's taken.
+
 **Placeholder text is set, never left to the browser.** Chrome’s default placeholder gray (`#757575`) is 4.35:1 on `white-0`, just under AA. Set `::placeholder` to the ink at 70% opacity, the same tone as figure captions: 5.33:1. Found building a.wjerk.shop’s works.html search box (2026-10-29).
 
 ## Viewer settings: theirs to set, always honored

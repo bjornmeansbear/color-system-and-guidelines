@@ -6,6 +6,10 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
+- **onething: an open demo, and a private one?** (Kristian, 2026-11-30, "for
+  a future me"). A public onething with example tasks, showing the system at
+  work, alongside the real one that reads his Notion tasks, which stays behind
+  Cloudflare Access. Would let it join Wjavelength's "In use" footer.
 - **Prose books: type questions to answer** (2026-11-28). `type-questions.md`
   lists the 24 decisions a `kind = "prose"` book needs that RULES.md doesn't
   settle yet (trim, margins, measure, house text face, x-height matching,
@@ -457,6 +461,12 @@ before starting a session, not just written to at the end of one.
   and votes by month. Linked from every results card ("Open") and from the
   map's readout, which lists the voted sets a pair was in. Word bank for
   naming added to RULES.md from a noun count of Kristian's writing.
+- **"In use" footer on Wjavelength** (`site/src/lib/in-use.ts`): the public,
+  live projects built on the system, Library and Wjeather first (most
+  palette, best use on data), then trady, oblique, Wjall, Wjaffle,
+  Wjunderkammer, Wjord, Bjorn Means Book, Teaching, kristian.bjornard.com.
+  Left off: onething (private), wjorth and di200-fieldnotes (not live), and
+  a.wjerk.shop (already linked in the footer sentence).
 - **Vote on a set page.** Yes / No on any set page the voter could deal
   (same browser id and API as the voter; voting again changes the answer;
   this browser's answer shown pressed). So a set you find on the map or

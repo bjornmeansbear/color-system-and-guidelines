@@ -2,6 +2,7 @@
 	import '../../../kit.css';
 	import '#lib/site.css';
 	import { page } from '$app/state';
+	import { IN_USE } from '#lib/in-use.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -50,6 +51,12 @@
 			Wjavelength is the Wjerk color system: the palette, the reasoning behind it, and a place to
 			vote on what it makes. Public domain. A <a href="https://a.wjerk.shop/">Wjerk</a> project.
 		</p>
+		<h2 id="in-use">In use</h2>
+		<ul class="in-use" aria-labelledby="in-use">
+			{#each IN_USE as p}
+				<li><a href={p.href}>{p.name}</a></li>
+			{/each}
+		</ul>
 	</div>
 </footer>
 
@@ -105,5 +112,38 @@
 		color: var(--color-text-muted);
 		max-width: 40rem;
 		margin: 0;
+	}
+
+	/* The projects built on the kit: a label like the funnel's, then the
+	   names run on as one wrapping line, with dots between them. */
+	footer h2 {
+		margin: 1.5rem 0 0.375rem;
+		font-size: var(--text-xs);
+		line-height: var(--leading-xs);
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	.in-use {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.5rem;
+		font-size: var(--text-sm);
+		line-height: var(--leading-sm);
+	}
+
+	.in-use li:not(:last-child)::after {
+		content: '·';
+		margin-left: 0.5rem;
+		color: var(--color-text-muted);
+	}
+
+	.in-use a {
+		display: inline-block;
+		padding: 0.625rem 0; /* taller tap target without moving the line */
 	}
 </style>

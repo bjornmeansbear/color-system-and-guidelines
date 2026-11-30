@@ -360,6 +360,25 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-11-29
+- 3p.wjerk.shop (PPP) draft `poster.html`: **a printed poster rebuilt as a
+  page.** Start from the poster's own flattened art (the 8100×13200 JPG), paint
+  out its text boxes, and lay them back as live HTML on top, positioned in % of
+  the art and sized in `cqw` so they track the art at any width. Below the
+  width where the poster's text gets too small, the art splits into crops and
+  the boxes stack between them; the labels baked into the art get a real
+  ordered list (visible on phones, visually hidden on wide). Second poster
+  (texture frame around a white sheet) became the essay's frame: a grid of
+  close-ups, side columns that stretch with the text.
+- Finding: match the poster's actual faces before guessing. The InDesign file's
+  strings named Work Sans (OFL, already in libreFontLibrary); Kristian
+  confirmed it. Syne stays for "PPP" and the URL.
+- PPP is a project with its own palette (white, ink, red #D92A2F at 4.86:1 on
+  white; plywood ground #DDC59A takes #B81F25 for large text only, 3.84:1).
+  It is not on kit.css: the identity predates the kit and lives on the station.
+  Open: whether project identities like this should be listed somewhere as
+  sanctioned exceptions.
+
 ### 2026-11-28
 
 - **Newsreader Light Italic at its display cut (Wjall).** Wjall's setup sentence is set in Newsreader Italic, weight 300 at 36px (200 at 28px was too fine: the 72pt cut's hairlines thin out when it's set small), with `font-variation-settings: 'opsz' 72`: Kristian prefers the bigger optical sizes' serifs ("the BIGGER optical size versions have nicer serifs"), so the display cut is forced even at ~30px. Self-hosted from Fontsource's variable file (the Google Fonts version, opsz 6–72, wght 200–800), 147 KB. Labels under the blanks stay in the sans. Italics need a little right padding in a field, or the last letter clips. The editable blanks are cornflower-7 (12.05:1), a shade apart from the ink, chosen from a drawn lineup of seven (ink, pink-7, navy, cornflower-7, green-7, purple-7, orange-7).

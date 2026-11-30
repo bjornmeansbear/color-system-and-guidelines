@@ -6,15 +6,6 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
-- **Wjavelength's /rules page needs love** (Kristian: "bleck", 2026-11-30).
-  It renders all of RULES.md (about 24,000 words) as one page. What's wrong:
-  RULES.md is written for an agent (ASK ME, "the agent", skill names,
-  dated decision notes), not a public reader; the sidebar is about 50
-  ungrouped section titles; and the color rules have no swatches or
-  examples, on a site whose other pages are all visual. Likely direction: a
-  short public guide written for people (pink, grounds, steps, contrast,
-  picked sets, with live swatches from kit.css), grouped by topic, with the
-  full RULES.md one link away. Decide first who the page is for.
 - **onething: an open demo, and a private one?** (Kristian, 2026-11-30, "for
   a future me"). A public onething with example tasks, showing the system at
   work, alongside the real one that reads his Notion tasks, which stays behind
@@ -470,6 +461,18 @@ before starting a session, not just written to at the end of one.
   and votes by month. Linked from every results card ("Open") and from the
   map's readout, which lists the voted sets a pair was in. Word bank for
   naming added to RULES.md from a noun count of Kristian's writing.
+- **/rules rewritten as a short guide** (Kristian: "bleck", then "ship it").
+  For designers and students who land on Wjavelength and might use the kit,
+  and for him in a future project. Eight short sections in his voice, first
+  person, each with a live visual from kit.css: pink is home, paper and ink,
+  steps decide contrast, lines not boxes, type, sets (the picks as chips
+  linking to set pages), your settings win, using it. The whole RULES.md
+  moved to /rules/full, linked top and bottom.
+- **Footer redone like a.wjerk.shop's:** plain stacked lists in full ink, a
+  1px rule, links in cornflower (cornflower-6 light 7.38:1, cornflower-3 dark
+  10.50:1) with a thin underline; hover only turns a link to the accent, no
+  fill. The layout's nav `ul { display: flex }` was catching the footer lists
+  too; `.foot ul` resets it.
 - **"In use" footer on Wjavelength** (`site/src/lib/in-use.ts`): the public,
   live projects built on the system, Library and Wjeather first (most
   palette, best use on data), then trady, oblique, Wjall, Wjaffle,

@@ -1,5 +1,5 @@
 import { Marked, type Tokens } from 'marked';
-import rules from '../../../../RULES.md?raw';
+import rules from '../../../../../RULES.md?raw';
 import type { PageServerLoad } from './$types';
 
 // Built once, at build time, from the repo's RULES.md.

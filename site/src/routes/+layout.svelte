@@ -111,9 +111,20 @@
 		font-weight: bold;
 	}
 
+	/* The footer follows a.wjerk.shop's: lists of plain text in full ink, a
+	   1px rule above, and links in cornflower with the browser's own underline
+	   (cornflower-6 on the White 7.38:1; cornflower-3 on brown-9 10.50:1). Hover
+	   only turns a link to the accent; no fill, unlike links in the page body. */
 	footer {
-		border-top: 2px solid var(--color-border);
+		--footer-link: var(--cornflower-6);
+		border-top: 1px solid var(--color-border);
 		padding: 1.5rem 0 3rem;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		footer {
+			--footer-link: var(--cornflower-3);
+		}
 	}
 
 	.foot {
@@ -131,14 +142,30 @@
 
 	.foot ul {
 		flex: 1;
+		display: block; /* the header nav's ul is a row; these are plain lists */
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		font-size: var(--text-sm);
-		line-height: var(--leading-sm);
+	}
+
+	.foot li {
+		display: list-item;
+		margin: 0;
+		padding: 0;
 	}
 
 	.foot a {
+		color: var(--footer-link);
+		text-decoration: underline;
+		text-decoration-color: currentColor;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.15em;
 		overflow-wrap: anywhere;
+	}
+
+	.foot a:hover {
+		background: none;
+		color: var(--color-accent);
+		text-decoration: underline;
 	}
 </style>

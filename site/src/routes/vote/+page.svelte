@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { contrast, grade, randomTrio, type Trio } from '#lib/palette.ts';
+	import { BY_NAME, contrast, grade, informedTrio, randomTrio, type Taste, type Trio } from '#lib/palette.ts';
 	import endings from '#lib/endings.json';
 
 	// One card per set. The front card is the one being voted on; the two
 	// behind it are the sets coming next, so their grounds show at the edges.
-	type Card = { id: number; trio: Trio; ending: string; tilt: number };
+	// look 2 is a second look: a set someone already liked, dealt back blind.
+	type Card = { id: number; trio: Trio; ending: string; tilt: number; look: 1 | 2 };
 	type Ghost = Card & { liked: boolean };
 
 	const PILE = 3;
@@ -13,14 +14,29 @@
 
 	const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 
+	// Sets due a second look, from /api/second-looks. Random dealing almost
+	// never repeats a set, so without these no set would ever get two votes.
+	let secondLooks: Trio[] = [];
+	const SECOND_LOOK_EVERY = 4;
+
+	// What the votes so far say about scale pairings (/api/taste). Of every
+	// four cards: one second look, one fully random to keep exploring, two
+	// drawn toward pairings people have liked.
+	let taste: Taste | null = null;
+	function fresh(): Trio {
+		return taste && serial % 4 !== 2 ? informedTrio(taste) : randomTrio();
+	}
+
 	// Pile tilt per RULES.md "rotation as an accent": 1.5–4deg, random,
 	// alternating sides, fixed for the card's life.
 	function deal(): Card {
 		serial += 1;
 		const side = serial % 2 ? 1 : -1;
+		const again = serial % SECOND_LOOK_EVERY === 0 ? secondLooks.pop() : undefined;
 		return {
 			id: serial,
-			trio: randomTrio(),
+			trio: again ?? fresh(),
+			look: again ? 2 : 1,
 			ending: pick(endings as string[]),
 			tilt: side * (1.5 + Math.random() * 2.5)
 		};
@@ -28,7 +44,7 @@
 
 	let pile = $state<Card[]>([]);
 	let ghost = $state<Ghost | null>(null);
-	let last = $state<{ trio: Trio; liked: boolean } | null>(null);
+	let last = $state<{ trio: Trio; liked: boolean; look: 1 | 2 } | null>(null);
 	let count = $state(0);
 	let error = $state('');
 	let voter = '';
@@ -58,7 +74,7 @@
 	async function vote(liked: boolean) {
 		if (!front) return;
 		const card = front;
-		last = { trio: card.trio, liked };
+		last = { trio: card.trio, liked, look: card.look };
 		count += 1;
 
 		// The voted card stays on top for a moment as a ghost: the stamp lands,
@@ -78,7 +94,8 @@
 					text: card.trio.text.name,
 					accent: card.trio.accent.name,
 					liked,
-					voter
+					voter,
+					look: card.look
 				})
 			});
 			error = res.ok ? '' : "That vote didn't save. The next ones might.";
@@ -96,9 +113,28 @@
 		else if (e.key === 's') advance();
 	}
 
+	async function loadSecondLooks() {
+		try {
+			const res = await fetch(`/api/second-looks?voter=${voter}`);
+			if (!res.ok) return;
+			const rows: { ground: string; text: string; accent: string }[] = await res.json();
+			secondLooks = rows.flatMap((r) => {
+				const [ground, text, accent] = [r.ground, r.text, r.accent].map((n) => BY_NAME.get(n));
+				return ground && text && accent ? [{ ground, text, accent }] : [];
+			});
+		} catch {
+			// No second looks this visit; the voter still deals random sets.
+		}
+	}
+
 	onMount(() => {
 		voter = voterId();
 		pile = Array.from({ length: PILE }, deal);
+		loadSecondLooks();
+		fetch('/api/taste')
+			.then((r) => (r.ok ? r.json() : null))
+			.then((t) => (taste = t))
+			.catch(() => {});
 		return () => clearTimeout(ghostTimer);
 	});
 </script>
@@ -194,6 +230,7 @@
 			<span class="badge" data-grade={grade(rt)}>{grade(rt)}</span>, accent
 			<span class="mono">{ra.toFixed(2)}:1</span>
 			<span class="badge" data-grade={grade(ra)}>{grade(ra)}</span>.
+			{#if last.look === 2}That was a second look at a set already voted on.{/if}
 			{count}
 			{count === 1 ? 'vote' : 'votes'} so far. <a href="/results">See the results.</a>
 		</p>

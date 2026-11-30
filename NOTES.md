@@ -360,6 +360,91 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-11-30
+- **Wjavelength: why "Most liked" stayed empty, and the fix.** 214 votes had
+  landed on 214 different sets. With thousands of possible trios, random
+  dealing never repeats one, and one vote per person per set meant two voters
+  could never reach the 3-vote floor. Now the voter deals one card in four from
+  `/api/second-looks`: sets someone liked, blind, that this voter hasn't given a
+  second look. A second look is its own vote (new `look` column, unique per
+  voter, set and look; migration `0002`). **Go-to set** = at least 2 yes and no
+  more than one no in four, so one person liking a set twice on separate looks
+  qualifies. That's the working answer to "how do we get reliable combos" for
+  an audience of about two.
+- **Results page rebuilt as a readout to use, not just a scoreboard.** Order:
+  go-to sets, trady's 13 kits, sets liked once and waiting, pairings liked
+  and not, how close to the line, turned-down sets, scale pairings (see
+  "Pairs, not colors" below; a first draft rated single colors). Every set card shows the three roles with
+  swatch, token, hex, ratio and grade, plus **Copy tokens**, which copies
+  `--color-bg / --color-text / --color-accent: var(--token)` ready for any
+  project that links `kit.css`.
+- **trady votes on its own kits.** toreallyappreciatedesignyou has "These
+  colors? Yes / No" in its header (`vote.js`), voting on the kit on screen,
+  not the ending. It posts cross-origin to Wjavelength's `/api/vote` (CORS
+  allows trady.ookb.co and localhost only; new `source` column). All 13 kits
+  pass `validTrio` as they stand, so their votes merge with the voter's.
+  `--wjerk-black` and `--wjerk-white` are aliases, so the site knows them as
+  `black-9` and `white-0`. The kit list now lives in three places
+  (trady.css, trady's `vote.js`, `site/src/lib/trady-kits.ts`); change one,
+  change all three.
+- **Pairs, not colors** (Kristian, same day): "the individual colors don't
+  have a good/bad on their own, only in relationship to other colors." The
+  results page's single-color tallies (best grounds, best accents, light vs
+  dark ground, by scale) are gone. Now in RULES.md. Replaced by pairings,
+  liked and not liked side by side (accent on ground, text on ground, 2+
+  votes), and scale pairings ("pink on yellow", 3+ votes).
+- **How close to the AA line people like** (new "How close to the line"
+  section; yes share by contrast band). First read, small samples, 222 votes:
+  text right at the line (4.5–5:1) 50% yes, text at AAA (7–10) 80%. Accent
+  flatter: 60% at 4.5–5, 74% at 5–6. Tentatively, accents can sit close to the
+  line and text wants room above it. Recheck once there are more votes.
+- **The voter curates now.** Of every four cards: one second look, one fully
+  random (exploring), two drawn toward liked scale pairings (`/api/taste`:
+  twelve random valid sets, one picked weighted by the square of a smoothed
+  score, so an unvoted pairing scores 0.5 and nothing is ever impossible).
+  **Turned-down sets aren't thrown away:** about one second look in four is a
+  set voted down, and the results page keeps a "Turned down" record.
+  **Taste drifts:** curation weights a vote by age (half-life 180 days); a
+  person can get the same second look again after 90 days, and the new vote
+  replaces the old. The results page still counts every vote at full weight.
+- **The map** (`/map`): all 177 colors against each other, 31,152 ordered
+  pairs; 10,362 pass AA and 6,770 pass AAA. Two views, by grade or by the real
+  colors (passing pairs only). Votes are marked on top: pink for liked, an ink
+  cross for voted down. The step lattice from 2026-11-09 shows up as a
+  pattern you can see, so the votes can be read against it. Canvas, with
+  arrow-key selection and a sticky readout above it.
+- **trady's vote, redesigned (twice):** "These colors? Yes / No" pills looked
+  thrown on; a big paper card beside the credits took too much room and fell
+  below the fold. Now a small card of its own, `position: fixed` in the lower
+  right, in a set Kristian chose: `white-1` ground, `yellow-9` text (18.5:1),
+  `pink-5` for the label, the offset outline and a pressed Yes (4.6:1 both
+  ways). Tilted −7deg (accent tilt). "Do you like this color combination?",
+  the kit's ground / text / accent as chips with token names, square Yes / No.
+  Fixed colors in every kit and in dark mode ("Objects keep their own paper
+  and ink"); ink focus ring. Under 55rem the page gets 15rem of bottom padding
+  so the credits can scroll clear of it. Also fixed in passing: a one-word
+  ending ("isgraphicdesignart") stretched the headline past a phone screen,
+  because the h1 is a flex item; `min-width: 0` lets it break.
+- **Open: other relationships to vote on.** The voter only deals
+  ground/text/accent sets. Untried: large-type-only pairs (3:1, display
+  type), non-text contrast for rules and icons (3:1, WCAG 1.4.11), same-scale
+  sets (monochrome), and text-to-accent relationships beyond the 30° hue gap.
+- **Picked sets ("USE THIS").** Kristian didn't want a passerby marking
+  sets for him, so picking happens in the repo, not on the site:
+  `scripts/pick.py add <name> <ground> <text> <accent>` checks AA and writes
+  a `[data-set="name"]` block between `/* ---- picked sets ----` markers at
+  the end of `kit.css` (bg and surfaces from the ground; text, muted, subtle,
+  borders and frame from the text; accent and its hover from the accent;
+  `color-scheme: dark` on dark grounds). `contrast.py` leaves that block out
+  of the default audit and checks each pick on its own. Wjavelength reads the
+  block at build: a "Picked: use these" section at the top of the results
+  page, a USE THIS stamp (Basteleur, 8deg, ink) wherever a picked set shows
+  up, and each pick's `data-set` with a Copy button. Redeploy the site after
+  picking. No sets picked yet.
+- **Partly answers "should votes feed back into the kit?"** Go-to sets and
+  trady's kits are now a copyable shortlist. Still open: when a go-to set has
+  enough votes to be written into RULES.md as a named, approved trio.
+
 ### 2026-11-29
 - 3p.wjerk.shop (PPP) draft `poster.html`: **a printed poster rebuilt as a
   page.** Start from the poster's own flattened art (the 8100×13200 JPG), paint

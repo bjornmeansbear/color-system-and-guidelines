@@ -435,6 +435,23 @@ and [color-systems](https://github.com/mrmrs/color-systems), and
 [Randoma11y](https://randoma11y.com/). The `color-expert` skill is MrMrs's
 [skill.color-expert](https://github.com/mrmrs/skill.color-expert).
 
+**A color is judged only next to another color.** No color in the kit is
+good or bad on its own, so nothing rates one alone: not the voter, not the
+results, not a palette review. The smallest thing a judgment is about is a
+pair (a text or accent on its ground), and a set of three is what gets used.
+Contrast is a property of the pair too. Wjavelength's results and its map
+(every pairing in `kit.css`) are built on pairs for this reason (2026-11-30).
+
+**Picked sets: the ones marked USE THIS.** A ground / text / accent set
+Kristian has chosen lives in `kit.css` as a named block, so any project that
+links the kit can use it by name: `<html data-set="name">`, or on any one
+element. A set is fixed colors, like an object, so it holds in dark mode;
+its borders and muted tones follow its text. Sets are added only with
+`scripts/pick.py add <name> <ground> <text> <accent>`, which refuses
+anything under 4.5:1 for text or accent, never from Wjavelength's public
+page. The results page stamps them USE THIS and keeps showing their votes.
+Reach for a picked set before composing a new trio (2026-11-30).
+
 **Placeholder text is set, never left to the browser.** Chrome’s default placeholder gray (`#757575`) is 4.35:1 on `white-0`, just under AA. Set `::placeholder` to the ink at 70% opacity, the same tone as figure captions: 5.33:1. Found building a.wjerk.shop’s works.html search box (2026-10-29).
 
 ## Viewer settings: theirs to set, always honored

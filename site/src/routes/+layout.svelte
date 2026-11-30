@@ -9,6 +9,7 @@
 	const nav = [
 		{ href: '/palette', label: 'Palette' },
 		{ href: '/contrast', label: 'Contrast' },
+		{ href: '/map', label: 'Map' },
 		{ href: '/vote', label: 'Vote' },
 		{ href: '/results', label: 'Results' },
 		{ href: '/rules', label: 'Rules' }

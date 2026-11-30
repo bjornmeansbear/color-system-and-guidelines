@@ -44,6 +44,14 @@ build time.
 - `src/routes/rules` renders `RULES.md`, with local file paths stripped.
   `NOTES.md` is never published.
 - `migrations/` holds the vote table. Each browser keeps a random id so a
-  person's vote on a set counts once; it identifies nobody.
-- Results rank sets by the Wilson lower bound, so a set with one yes doesn't
-  outrank one with forty.
+  person's vote on a set counts once per look; it identifies nobody.
+- Second looks: random dealing almost never repeats a set, so one card in
+  four comes from `/api/second-looks`, sets someone already liked, shown
+  blind. A second look is its own vote (`look = 2`).
+- Results lead with go-to sets (at least 2 yes, no more than one no in four),
+  each with its ratios and a Copy tokens button. Lists rank by the Wilson
+  lower bound, so a set with one yes doesn't outrank one with forty.
+- [To Really Appreciate Design You](https://trady.ookb.co/) votes on its 13
+  color kits through `/api/vote` (CORS allows that origin and localhost).
+  `src/lib/trady-kits.ts` lists the kits; it has to match trady's
+  `trady.css` and `vote.js`.

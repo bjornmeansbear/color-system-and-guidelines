@@ -169,3 +169,95 @@ export function randomTrio(): Trio {
 		return { ground, text, accent: pick(accents) };
 	}
 }
+
+// ---- taste: what the votes say about pairings, for dealing better sets ----
+
+/** The scale a color belongs to, with the originals grouped as one. */
+export const familyOf = (name: string) => {
+	const c = BY_NAME.get(name);
+	return !c ? name : c.family === 'wjerk' ? 'originals' : c.family;
+};
+
+/** Votes on scale pairings, keyed "accent-scale|ground-scale" and "text-scale|ground-scale". */
+export interface Taste {
+	accent: Record<string, [yes: number, n: number]>;
+	text: Record<string, [yes: number, n: number]>;
+}
+
+// Laplace-smoothed share: an unvoted pairing scores 0.5, so it is neither
+// favored nor avoided, and a few votes nudge it rather than settle it.
+const smoothed = (t: [number, number] | undefined) => (t ? (t[0] + 1) / (t[1] + 2) : 0.5);
+
+export function tasteScore(taste: Taste, { ground, text, accent }: Trio): number {
+	const g = familyOf(ground.name);
+	return (
+		smoothed(taste.accent[`${familyOf(accent.name)}|${g}`]) *
+		smoothed(taste.text[`${familyOf(text.name)}|${g}`])
+	);
+}
+
+/**
+ * A set drawn toward pairings the votes like: make a handful of random valid
+ * sets and pick one, weighted by the square of its taste score. Every valid
+ * set can still come up; liked pairings just come up more.
+ */
+export function informedTrio(taste: Taste, candidates = 12): Trio {
+	const pool = Array.from({ length: candidates }, randomTrio);
+	const weights = pool.map((t) => tasteScore(taste, t) ** 2);
+	let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+	for (let i = 0; i < pool.length; i++) {
+		r -= weights[i];
+		if (r <= 0) return pool[i];
+	}
+	return pool[pool.length - 1];
+}
+
+/** Every ordered pair in the kit (a ground and a different color on it), and how many pass. */
+export const PAIR_COUNTS = (() => {
+	let all = 0, aa = 0, aaa = 0;
+	for (const g of colors)
+		for (const c of colors) {
+			if (g === c) continue;
+			all++;
+			const r = contrast(g, c);
+			if (r >= 4.5) aa++;
+			if (r >= 7) aaa++;
+		}
+	return { all, aa, aaa };
+})();
+
+/** Votes merged per pair, whether the color on the ground was the text or the accent. */
+export function votedPairs(rows: { ground: string; other: string; n: number; yes: number }[]) {
+	const m = new Map<string, { n: number; yes: number }>();
+	for (const r of rows) {
+		const t = m.get(`${r.ground}|${r.other}`) ?? { n: 0, yes: 0 };
+		t.n += r.n;
+		t.yes += r.yes;
+		m.set(`${r.ground}|${r.other}`, t);
+	}
+	const v = [...m.values()];
+	return { voted: v.length, liked: v.filter((p) => p.yes * 2 > p.n).length, turned: v.filter((p) => p.yes * 2 < p.n).length };
+}
+
+// ---- picked sets: the ones marked USE THIS ----
+// Written into kit.css by scripts/pick.py, never from the site, so nobody
+// passing by can mark one. Each is a [data-set="name"] block.
+export interface Pick {
+	name: string;
+	ground: string;
+	text: string;
+	accent: string;
+}
+
+const pickedBlock = kit.match(/\/\* ---- picked sets ----[\s\S]*?\/\* ---- end picked sets ---- \*\//)?.[0] ?? '';
+const tokenOf = (body: string, prop: string) =>
+	body.match(new RegExp(`--${prop}:\\s*var\\(--([\\w-]+)\\)`))?.[1] ?? '';
+
+export const PICKS: Pick[] = [...pickedBlock.matchAll(/\[data-set="([\w-]+)"\]\s*\{([^}]*)\}/g)].map(
+	([, name, body]) => ({
+		name,
+		ground: tokenOf(body, 'color-bg'),
+		text: tokenOf(body, 'color-text'),
+		accent: tokenOf(body, 'color-accent')
+	})
+);

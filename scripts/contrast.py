@@ -42,10 +42,45 @@ TOKEN = re.compile(r"--([\w-]+)\s*:\s*([^;]+);")
 # Viewer-requested overrides (prefers-contrast) aren't the default palette.
 MORE_CONTRAST = re.compile(r"/\* ---- more contrast ----.*?/\* ---- end more contrast ---- \*/", re.S)
 
+# Picked sets (scripts/pick.py) redefine the semantic tokens under
+# [data-set="..."], so they aren't the default palette either. They're
+# audited on their own by report_picks().
+PICKED = re.compile(r"/\* ---- picked sets ----.*?/\* ---- end picked sets ---- \*/", re.S)
+PICK = re.compile(r'\[data-set="([\w-]+)"\]\s*\{([^}]*)\}')
+
 
 def parse_kit():
     """--name: value pairs from kit.css :root (light), in file order."""
-    return dict(TOKEN.findall(MORE_CONTRAST.sub("", DARK.sub("", KIT.read_text()))))
+    return dict(TOKEN.findall(PICKED.sub("", MORE_CONTRAST.sub("", DARK.sub("", KIT.read_text())))))
+
+
+def parse_picks():
+    """Picked sets: name -> {ground, text, accent} as token names."""
+    block = PICKED.search(KIT.read_text())
+    if not block:
+        return {}
+    picks = {}
+    for name, body in PICK.findall(block.group(0)):
+        t = {k: re.sub(r"var\(\s*--([\w-]+)\s*\)", r"\1", v).strip() for k, v in TOKEN.findall(body)}
+        picks[name] = {"ground": t["color-bg"], "text": t["color-text"], "accent": t["color-accent"]}
+    return picks
+
+
+def report_picks(tokens):
+    """Each picked set's text and accent on its own ground."""
+    failures = []
+    picks = parse_picks()
+    if not picks:
+        return failures
+    print("\n  picked sets (text / accent on ground)")
+    for name, p in picks.items():
+        g = to_rgb(p["ground"], tokens)
+        rt, ra = ratio(to_rgb(p["text"], tokens), g), ratio(to_rgb(p["accent"], tokens), g)
+        print(f"  {name:<20} {rt:5.2f}:1 {grade(rt)}  {ra:5.2f}:1 {grade(ra)}")
+        for role, r in (("text", rt), ("accent", ra)):
+            if r < 4.5:
+                failures.append((f"{name} {role}", p["ground"], r))
+    return failures
 
 
 def parse_dark():
@@ -210,6 +245,7 @@ def main():
         failures += report("light mode", tokens, None)
     if "--light" not in args:
         failures += report("dark mode", tokens, parse_dark())
+    failures += report_picks(tokens)
 
     if failures:
         print(f"{len(failures)} pair(s) below AA:")

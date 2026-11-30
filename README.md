@@ -17,6 +17,10 @@ of shadows, open/libre type, a 6px baseline grid.
   values pasted elsewhere that went stale (`--dry-run` to look first).
 - **Before shipping a color pairing:** `python3 scripts/contrast.py pair
   <fg> <bg>`, or `find <bg>` for everything that passes on a ground.
+- **To use a picked set:** `<html data-set="name">`. The sets marked USE
+  THIS are listed at https://wjavelength.wjerk.shop/results. To pick one:
+  `python3 scripts/pick.py add <name> <ground> <text> <accent>` (checks AA,
+  writes it into `kit.css`), then redeploy the site and run `sync.py`.
 
 ## What's here
 
@@ -26,7 +30,7 @@ of shadows, open/libre type, a 6px baseline grid.
 | `RULES.md` | Why each rule exists, by topic, with the sources behind them. Read the section before working in that area. |
 | `NOTES.md` | Open questions and a dated changelog. Read this first when picking work back up. |
 | `showcase.html` | The kit rendered live. Open it in a browser. |
-| `scripts/` | `contrast.py` (WCAG checker), `drift.py` (finds stale pasted colors; `--fix` rewrites them), `sync.py` (re-copies the kit into projects), `package-skill.sh` (builds the claude.ai skill). |
+| `scripts/` | `contrast.py` (WCAG checker), `drift.py` (finds stale pasted colors; `--fix` rewrites them), `sync.py` (re-copies the kit into projects), `pick.py` (adds or removes a picked set in `kit.css`), `package-skill.sh` (builds the claude.ai skill). |
 | `print/` | Markdown → pandoc → WeasyPrint PDF pipeline. RULES.md "PDF generation". |
 | `slideshow-template.html` | A one-file unattended slideshow. RULES.md "Slideshows / unattended players". |
 | `tools/slideshow/` | Builds slideshows from an are.na archive. |

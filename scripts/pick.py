@@ -13,6 +13,7 @@ Usage:
     pick.py list
     pick.py add <name> <ground> <text> <accent>   e.g. pick.py add cream-pink yellow-0 black-9 pink-5
     pick.py remove <name>
+    pick.py rename <old> <new>
 
 Tokens are kit.css names without the dashes. A set must clear AA (4.5:1)
 for both text and accent on its ground, or it isn't written.
@@ -84,8 +85,10 @@ def main():
             sys.exit(f"no token --{e.args[0]} in kit.css")
         if rt < 4.5 or ra < 4.5:
             sys.exit(f"not picked: text {rt:.2f}:1, accent {ra:.2f}:1 on {g}; both need 4.5:1")
+        if name in picks:
+            sys.exit(f"{name} is already a picked set ({'/'.join(picks[name].values())}); pick another name, or remove it first")
         for other, p in picks.items():
-            if other != name and (p["ground"], p["text"], p["accent"]) == (g, t, a):
+            if (p["ground"], p["text"], p["accent"]) == (g, t, a):
                 sys.exit(f"already picked as {other}")
         picks[name] = {"ground": g, "text": t, "accent": a}
         write(picks, tokens)
@@ -98,6 +101,19 @@ def main():
         del picks[args[1]]
         write(picks, tokens)
         print(f"removed {args[1]}")
+        return 0
+
+    if args[0] == "rename" and len(args) == 3:
+        old, new = args[1], args[2]
+        if old not in picks:
+            sys.exit(f"no picked set named {old}")
+        if new in picks:
+            sys.exit(f"{new} is already a picked set")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", new):
+            sys.exit("name: lowercase words joined by hyphens, e.g. porch-light")
+        picks = {(new if k == old else k): v for k, v in picks.items()}
+        write(picks, tokens)
+        print(f"renamed {old} to {new}")
         return 0
 
     sys.exit(__doc__)

@@ -6,6 +6,15 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
+- **Wjavelength's /rules page needs love** (Kristian: "bleck", 2026-11-30).
+  It renders all of RULES.md (about 24,000 words) as one page. What's wrong:
+  RULES.md is written for an agent (ASK ME, "the agent", skill names,
+  dated decision notes), not a public reader; the sidebar is about 50
+  ungrouped section titles; and the color rules have no swatches or
+  examples, on a site whose other pages are all visual. Likely direction: a
+  short public guide written for people (pink, grounds, steps, contrast,
+  picked sets, with live swatches from kit.css), grouped by topic, with the
+  full RULES.md one link away. Decide first who the page is for.
 - **onething: an open demo, and a private one?** (Kristian, 2026-11-30, "for
   a future me"). A public onething with example tasks, showing the system at
   work, alongside the real one that reads his Notion tasks, which stays behind

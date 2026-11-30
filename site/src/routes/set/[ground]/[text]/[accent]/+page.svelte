@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { invalidateAll } from '$app/navigation';
 	import { BY_NAME, contrast, grade } from '#lib/palette.ts';
 	import type { PageProps } from './$types';
 
@@ -19,6 +21,57 @@
 	const tokens = $derived(
 		`--color-bg: var(--${data.ground});\n--color-text: var(--${data.text});\n--color-accent: var(--${data.accent});`
 	);
+	// Voting right here, the same as in the voter: one vote per browser per
+	// set, and voting again changes the answer. This browser's answers are
+	// remembered so the page can show which one it gave.
+	let voter = '';
+	let mine = $state<boolean | null>(null);
+	let voteNote = $state('');
+	const setId = $derived(`${data.ground}|${data.text}|${data.accent}`);
+
+	function stored(): Record<string, boolean> {
+		try {
+			return JSON.parse(localStorage.getItem('wjavelength-set-votes') ?? '{}');
+		} catch {
+			return {};
+		}
+	}
+
+	onMount(() => {
+		try {
+			voter = localStorage.getItem('wjavelength-voter') ?? '';
+			if (!voter) {
+				voter = crypto.randomUUID();
+				localStorage.setItem('wjavelength-voter', voter);
+			}
+		} catch {
+			voter = crypto.randomUUID();
+		}
+		mine = stored()[setId] ?? null;
+	});
+
+	async function vote(liked: boolean) {
+		mine = liked;
+		try {
+			const all = stored();
+			all[setId] = liked;
+			localStorage.setItem('wjavelength-set-votes', JSON.stringify(all));
+		} catch {
+			// not remembered; the vote still counts
+		}
+		try {
+			const res = await fetch('/api/vote', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ ground: data.ground, text: data.text, accent: data.accent, liked, voter })
+			});
+			voteNote = res.ok ? `Saved: ${liked ? 'yes' : 'no'}.` : "That vote didn't save.";
+			if (res.ok) await invalidateAll();
+		} catch {
+			voteNote = "That vote didn't save. Are you offline?";
+		}
+	}
+
 	let copied = $state('');
 	async function copy(value: string, label: string) {
 		try {
@@ -95,6 +148,20 @@
 
 	<section class="section">
 		<h2>Votes</h2>
+		{#if data.voteable}
+			<div class="vote" role="group" aria-labelledby="vote-q">
+				<p id="vote-q">Do you like this set?</p>
+				<div class="answers">
+					<button type="button" class="btn" aria-pressed={mine === true} onclick={() => vote(true)}>Yes</button>
+					<button type="button" class="btn" aria-pressed={mine === false} onclick={() => vote(false)}>No</button>
+				</div>
+				<p class="muted note" aria-live="polite">
+					{voteNote || (mine === null ? 'Counts like a vote in the voter.' : `You said ${mine ? 'yes' : 'no'}. Voting again changes it.`)}
+				</p>
+			</div>
+		{:else}
+			<p class="muted">The voter doesn't deal this set, so it can't be voted on.</p>
+		{/if}
 		<p class="big">{share(data.votes)}</p>
 		{#if data.votes.n}
 			<p class="muted">
@@ -224,6 +291,46 @@
 		font-size: var(--text-md);
 		line-height: var(--leading-md);
 		margin: 1.5rem 0 0.5rem;
+	}
+
+	.vote {
+		border: 2px solid var(--color-border);
+		padding: 1rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.vote p {
+		margin: 0;
+	}
+
+	#vote-q {
+		font-weight: bold;
+		margin-bottom: 0.75rem;
+	}
+
+	.answers {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+	}
+
+	.answers .btn {
+		min-height: 2.75rem;
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	/* This browser's answer, filled with ink like any pressed button. */
+	.answers .btn[aria-pressed='true'] {
+		background: var(--color-text);
+		color: var(--color-bg);
+	}
+
+	.vote .note {
+		margin-top: 0.75rem;
+		font-size: var(--text-sm);
+		line-height: var(--leading-sm);
 	}
 
 	.big {

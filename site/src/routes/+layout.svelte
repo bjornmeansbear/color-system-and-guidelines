@@ -45,17 +45,27 @@
 	{@render children()}
 </main>
 
+<!-- Like a.wjerk.shop's footer: plain stacked lists in columns, an em dash
+     as the only divider. Stacked on phones, side by side when there's room. -->
 <footer>
-	<div class="wrap">
-		<p>
-			Wjavelength is the Wjerk color system: the palette, the reasoning behind it, and a place to
-			vote on what it makes. Public domain. A <a href="https://a.wjerk.shop/">Wjerk</a> project.
-		</p>
-		<h2 id="in-use">In use</h2>
-		<ul class="in-use" aria-labelledby="in-use">
+	<div class="wrap foot">
+		<ul>
+			<li>Wjavelength. {new Date().getFullYear()}.</li>
+			<li>The Wjerk color system: the palette, the reasoning behind it, and a vote on what it makes.</li>
+			<li>—</li>
+			<li>A <a href="https://a.wjerk.shop/">Wjerk</a> project.</li>
+		</ul>
+		<ul aria-label="Projects built on the system">
 			{#each IN_USE as p}
 				<li><a href={p.href}>{p.name}</a></li>
 			{/each}
+		</ul>
+		<ul>
+			<li>Source: <a href="https://github.com/bjornmeansbear/color-system-and-guidelines">github.com/bjornmeansbear/color-system-and-guidelines</a></li>
+			<li>License: public domain.</li>
+			<li>—</li>
+			<li>Hosting: Cloudflare Workers.</li>
+			<li>Typography: system sans; Basteleur (Velvetyne, OFL) on the vote cards.</li>
 		</ul>
 	</div>
 </footer>
@@ -106,44 +116,29 @@
 		padding: 1.5rem 0 3rem;
 	}
 
-	footer p {
-		font-size: var(--text-sm);
-		line-height: var(--leading-sm);
-		color: var(--color-text-muted);
-		max-width: 40rem;
-		margin: 0;
+	.foot {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
 	}
 
-	/* The projects built on the kit: a label like the funnel's, then the
-	   names run on as one wrapping line, with dots between them. */
-	footer h2 {
-		margin: 1.5rem 0 0.375rem;
-		font-size: var(--text-xs);
-		line-height: var(--leading-xs);
-		font-weight: bold;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+	@media (min-width: 55rem) {
+		.foot {
+			flex-direction: row;
+			gap: 2rem;
+		}
 	}
 
-	.in-use {
+	.foot ul {
+		flex: 1;
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 0.5rem;
 		font-size: var(--text-sm);
 		line-height: var(--leading-sm);
 	}
 
-	.in-use li:not(:last-child)::after {
-		content: '·';
-		margin-left: 0.5rem;
-		color: var(--color-text-muted);
-	}
-
-	.in-use a {
-		display: inline-block;
-		padding: 0.625rem 0; /* taller tap target without moving the line */
+	.foot a {
+		overflow-wrap: anywhere;
 	}
 </style>

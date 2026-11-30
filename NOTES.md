@@ -6,6 +6,14 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
+- **/rules/full still looks terrible** (Kristian, 2026-11-30, "for a future
+  day"). It's all of RULES.md rendered raw: about 24,000 words on one page,
+  written for an agent (ASK ME, skill names, dated decision notes), with a
+  sidebar of about 50 ungrouped section titles. The short guide at /rules
+  now carries the public story, so this page can be a reference: group the
+  sections by topic (color, type, layout, presentations, print, tools),
+  collapse or hide the agent-only material, and give it a real reading
+  layout.
 - **onething: an open demo, and a private one?** (Kristian, 2026-11-30, "for
   a future me"). A public onething with example tasks, showing the system at
   work, alongside the real one that reads his Notion tasks, which stays behind

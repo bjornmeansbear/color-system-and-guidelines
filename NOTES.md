@@ -450,6 +450,13 @@ before starting a session, not just written to at the end of one.
   (mustard), kiln-spark (brick), library-valentine (umber), parade-confetti
   (pink), seance-ink (lilac), blackout-neon (night). trady's own kit names in
   trady.css are unchanged.
+- **Set pages** (`/set/<ground>/<text>/<accent>`): every set is findable
+  by its three tokens, which are its ID (no numeric codes needed; names are
+  only for picked sets). Shows the set as a poster, ratios including accent
+  on text, its votes (second looks, trady), its two pairs across all sets,
+  and votes by month. Linked from every results card ("Open") and from the
+  map's readout, which lists the voted sets a pair was in. Word bank for
+  naming added to RULES.md from a noun count of Kristian's writing.
 - **OOKB colors are still Wjerk colors.** `--wjerk-med-gray` (#858479) is the
   legacy `@ookb-gray`; `@ookb-pink` (#EC4079) was a brighter pink than
   `--wjerk-pink`. On oblique's gray, brown-8 text is 4.80:1 (AA), the yellow-0

@@ -461,6 +461,25 @@ image or an idea more than a description (`seance-ink`, `library-valentine`,
 (any kit scale name, plus the usual ones like cream, navy, plum), or one
 that's taken.
 
+**The word bank.** Names come easiest from Kristian's own vocabulary, the
+nouns that recur across sentence-a-day, a-poem-a-day and the essays
+(counted 2026-11-30). Not a closed list; a starting place.
+
+- *Commons and pragmatic utopia:* commons, library, workshop, manifesto,
+  maintenance, permission, license, freedom, welfare, reuse, pause, house,
+  home, futures, ecovention, centaur
+- *Earth and energy:* snow, water, wood, acre, field, river, battery,
+  solar, carbon, drawdown, waste, darwin
+- *Conceptual art and systems:* chair (the most-used object, 118 times),
+  concept, object, pattern, sign, constraint, script, prompt, register,
+  unit, draft, poster
+- *Making and tools:* tiddler, wiki, arena, machine, template, paper, page,
+  print, font, code, repo, server
+
+Pair a ground word from anywhere with an accent word from anywhere:
+`commons-lantern`, `manifesto-snow`, `battery-valentine`,
+`drawdown-neon`, `workshop-permission`.
+
 **Placeholder text is set, never left to the browser.** Chrome’s default placeholder gray (`#757575`) is 4.35:1 on `white-0`, just under AA. Set `::placeholder` to the ink at 70% opacity, the same tone as figure captions: 5.33:1. Found building a.wjerk.shop’s works.html search box (2026-10-29).
 
 ## Viewer settings: theirs to set, always honored

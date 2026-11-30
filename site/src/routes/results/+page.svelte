@@ -89,7 +89,7 @@
 			</p>
 		{/if}
 		<p class="foot">
-			<span>{tally(s)}</span>
+			<span>{tally(s)} · <a href="/set/{s.ground}/{s.text}/{s.accent}">Open</a></span>
 			<button type="button" class="copy" onclick={() => copy(s)}>Copy tokens</button>
 		</p>
 	</li>

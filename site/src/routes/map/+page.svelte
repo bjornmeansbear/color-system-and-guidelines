@@ -153,6 +153,13 @@
 	const f = $derived(order[sel.c]);
 	const ratio = $derived(ratios[sel.r][sel.c]);
 	const vote = $derived(voteAt(sel.r, sel.c));
+	// Voted sets this pair was in, as text or accent on this ground, best first.
+	const setsWith = $derived(
+		data.sets
+			.filter((x) => x.ground === g.name && (x.text === f.name || x.accent === f.name))
+			.sort((x, y) => y.yes / y.n - x.yes / x.n || y.n - x.n)
+			.slice(0, 4)
+	);
 </script>
 
 <svelte:head>
@@ -195,6 +202,14 @@
 			<span class="badge" data-grade={grade(ratio)}>{grade(ratio)}</span>
 			{#if vote}· {vote.yes} of {vote.n} yes{:else}· No votes yet{/if}
 		</p>
+		{#if setsWith.length}
+			<p class="in-sets">
+				In:
+				{#each setsWith as x, i}{#if i}, {/if}<a href="/set/{x.ground}/{x.text}/{x.accent}"
+						>{x.text === f.name ? `text, with ${x.accent}` : `accent, with ${x.text}`}</a
+					> ({x.yes}/{x.n}){/each}
+			</p>
+		{/if}
 	</div>
 </section>
 
@@ -284,6 +299,11 @@
 
 	.readout p {
 		margin: 0;
+	}
+
+	.in-sets {
+		font-size: var(--text-sm);
+		line-height: var(--leading-sm);
 	}
 
 	.sample {

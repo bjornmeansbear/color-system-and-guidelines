@@ -425,6 +425,26 @@ before starting a session, not just written to at the end of one.
   so the credits can scroll clear of it. Also fixed in passing: a one-word
   ending ("isgraphicdesignart") stretched the headline past a phone screen,
   because the h1 is a flex item; `min-width: 0` lets it break.
+- **trady curates now** (`/api/deal`). trady paints one of its own 13 kits
+  before first paint, then draws from a batch Wjavelength deals it: about half
+  trady's kits and the picked sets (trusted, but a no still counts), a quarter
+  sets liked once and waiting on a vote, a quarter fresh sets drawn toward
+  liked pairings. `?dark=1` / `?aaa=1` follow the visitor's settings. A dealt
+  set goes on `<html>` as inline `--kit-*` tokens with `data-set="ground text
+  accent"`, which the vote card reads. Taste weighting moved to
+  `site/src/lib/server/taste.ts`, shared by `/api/taste` and `/api/deal`.
+  Left out on purpose: oblique (would test card-on-ground, and it carries the
+  OOKB colors deliberately) and onething (private; colors shouldn't move in a
+  task app).
+- **First picks** (Kristian, 2026-11-30): `earth`, `earth2`, `creamy`, plus
+  trady's brick, umber, cream, mustard, pink, lilac and night under their
+  kit names. Only trady's copy of `kit.css` re-synced so far; `sync.py --all`
+  would update nine more.
+- **OOKB colors are still Wjerk colors.** `--wjerk-med-gray` (#858479) is the
+  legacy `@ookb-gray`; `@ookb-pink` (#EC4079) was a brighter pink than
+  `--wjerk-pink`. On oblique's gray, brown-8 text is 4.80:1 (AA), the yellow-0
+  card color 3.55:1 (large only), and the OOKB pink 1.00:1: same lightness,
+  decoration only.
 - **Open: other relationships to vote on.** The voter only deals
   ground/text/accent sets. Untried: large-type-only pairs (3:1, display
   type), non-text contrast for rules and icons (3:1, WCAG 1.4.11), same-scale

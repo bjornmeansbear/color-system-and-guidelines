@@ -111,19 +111,53 @@ has.
 
 | Field | *A Library* |
 |---|---|
-| No. | TK (first in the Bjorn Means Book catalog?) |
+| No. | BMB 001 (proposed). Edition: the date of the data sync it was built from |
 | Trim | 5.5 × 8.5 in (half letter) |
 | Pages | 46 |
 | Sheets | 23 leaves, French fold, one leaf per 11 × 17 sheet, printed one side; plus a cover sheet |
-| Paper | Interior: reused one-sided 11 × 17, old printing folded inside. Cover: black paper, new or reused TK |
-| Process | Risograph, MICA. Black and green (riso Green); cover gold on black. Masters: 23 black, up to 23 green, 1 cover, per run |
-| Binding | TK |
-| Run | TK printed / TK left |
-| Cost / copy | TK materials and masters; TK labor |
-| Paid to | TK (MICA riso: paid, or a staff perk?) |
-| kg CO₂e / copy | TK. Interior paper counts as zero under the method; the cost sits in masters, ink, the cover sheet and the riso's power |
+| Paper | Interior: reused one-sided 11 × 17 office paper, old printing folded inside. Cover: found construction paper. New paper: none |
+| Process | Risograph, MICA Printmaking. Black and green on nearly every leaf; cover gold on black |
+| Binding | Coil |
+| Run | 50 printed / TK left |
+| Masters | 23 black + about 20–23 green + 1 gold = about 44–47 per run |
+| Cost, printing | About $205–217 for the run, about $4.10–4.35 a copy (MICA rates below) |
+| Cost, binding | TK (coil and the punching) |
+| Hours | 20+, design through printing. Unpaid |
+| Paid to | MICA Printmaking (the riso). Nobody else; Kristian worked for free |
+| Reaches readers | By hand, and by mail from the online store |
+| kg CO₂e / copy | First pass, factors not yet sourced: well under 0.1 kg by hand; mail and packaging likely the largest share, about 0.1–0.5 kg more. Not for publishing until each factor has a source |
 | Page weight | bjornmeansbook.com/a-library: about 344 KB uncompressed, 9 requests, images 233 KB (measured 2026-11-30, warm cache) |
 | License | New text CC BY-SA 4.0; catalog data open at library.wjerk.shop/library.json; 13 faces mostly SIL OFL; book titles and covers belong to their owners |
+
+**The printing cost, worked.** MICA Printmaking's riso rates (2026-11-30,
+mica.edu printmaking pricing page): $5 minimum a job; $4 a color master
+plus $0.01 per color per page; $6 a gold master plus $0.06 per gold page.
+
+| | Count | Rate | Cost |
+|---|---|---|---|
+| Black masters | 23 | $4 | $92 |
+| Green masters | 20–23 | $4 | $80–92 |
+| Gold master (cover) | 1 | $6 | $6 |
+| Black pages | 23 × 50 = 1,150 | $0.01 | $11.50 |
+| Green pages | 20–23 × 50 = 1,000–1,150 | $0.01 | $10–11.50 |
+| Gold pages | 50 | $0.06 | $3 |
+| **Run** | | | **$202.50–216.00** |
+| **Per copy** | | | **$4.05–4.32** |
+
+Masters are 90% of it. Ten copies would cost about $19 each; a hundred,
+about $2.30. That's the setup-versus-run tension, in money.
+
+**Hours.** Count them, list them as hours, and say they were unpaid. Don't
+turn them into money unless a rate is chosen and published (Set Margins
+uses €40–65). At $40 an hour, 20 hours is $800, $16 a copy: the real price
+of the book, and the gap a cover price would have to close.
+
+**Carbon, first pass.** Interior and cover paper count as zero (reused and
+found). What's left: about 45 masters, the riso's ink and power, the coil,
+and the trip to the reader. All small per copy except shipping. A book
+handed over is close to nothing; a book mailed carries most of its
+footprint in the envelope and the truck. Each factor needs a named
+source before this goes on the page.
 
 **Things this draft shows already:**
 - The catalog moves. The book drew 439 books on 2026-11-26. The repo's
@@ -132,6 +166,8 @@ has.
 - The French fold costs twice the paper of a duplex book. Reused paper
   makes that a fair trade. Without the method, the spec line would make it
   look worse than it is. That's the argument for publishing the method.
+- Coil binding is the one new material in the book. Metal or plastic,
+  and can it come off for recycling? Say so in the spec line.
 - Most of the carbon is setup, not paper. A bigger run gets cheaper per
   copy. That is a real tension with making only what's needed. Show it.
 

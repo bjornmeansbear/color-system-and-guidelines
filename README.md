@@ -28,6 +28,7 @@ of shadows, open/libre type, a 6px baseline grid.
 |---|---|
 | `kit.css` | Tokens (color scale, semantic layer, type scale) plus the base reset and primitives. The source of truth for every value. |
 | `RULES.md` | Why each rule exists, by topic, with the sources behind them. Read the section before working in that area. |
+| `CHECKLIST.md` | Run before starting any new project. Points into RULES.md. |
 | `NOTES.md` | Open questions and a dated changelog. Read this first when picking work back up. |
 | `catalog.txt` | The Bjorn Means Book numbers, BMB 001 onward, in the order finished. |
 | `transparency.md` | The receipt: spec line, carbon method, sources, and drafts. RULES.md "Transparency". |

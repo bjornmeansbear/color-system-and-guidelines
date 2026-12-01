@@ -373,6 +373,13 @@ before starting a session, not just written to at the end of one.
 ## Changelog
 
 ### 2026-11-30
+- **RULES: "Layout: the spread, two archives side by side".** A candidate
+  pattern from haroldbennett.co.uk, not shipped yet, so not in `kit.css`.
+  Use only when the two columns talk to each other; HTML order is the
+  mobile order; independent scroll from `55rem`. Display size left as ASK ME.
+- **`CHECKLIST.md`.** A new-project checklist for any OOKB, Wjerk or
+  personal project, pointing into RULES.md. Moved here from the private
+  wjerk-notes repo, since it covers every project, not only Wjerk.
 - **RULES: "Book documentation: a finished book on the web".** How a made
   book is shown as an object (catalog card, book page, case study): a
   number per book, one flat cover shot at true proportion, depth baked into

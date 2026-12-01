@@ -2079,6 +2079,75 @@ custom-media variables — the kit has no build step and needs to work as a
 plain `<link>`, so these are documented values to reuse by hand, not a
 variable to reference.
 
+## Layout: the spread, two archives side by side
+
+A candidate pattern, not shipped yet. Two columns that scroll on their own
+on a wide screen, read side by side like a newspaper spread. Source:
+haroldbennett.co.uk (looked at 2026-11-30): design work on the left,
+writing on the right, one page, no navigation.
+
+**Use it only when the two columns talk to each other.** Making beside
+writing (the shirt and the essay behind it). Upstream beside downstream
+(the Jones Falls sign: wetland and harbor). Claim beside evidence (a
+syllabus and the student work). In beside out (Wjorth: income and
+spending). Source beside output (a reading list and the issue it fed). Two
+unrelated lists get one column. Same instinct as "Signatures": the layout
+comes from the content's own metaphor, not from wanting two columns.
+
+**The HTML order is the mobile order.** On a phone the spread stacks into
+one long column and the two scrolls go away. Write the HTML in the order a
+phone reader should meet it, and let the grid place the columns on wide
+screens. Never reorder with `order`, `grid-template-areas` or
+`column-reverse` to fake it: screen readers and the Tab key follow the
+HTML, not the screen (WCAG 1.3.2, 2.4.3). `reading-flow` would fix that,
+but it is Chromium-only so far. Put a jump link to the second column at the
+top of the stack so it isn't buried thousands of pixels down.
+
+**Independent scroll only from `55rem`.** Below that, one scroll. Each
+scrolling column is a landmark (`<section aria-labelledby>`) with
+`tabindex="0"`, so a keyboard can reach and scroll it, and it takes the
+kit's focus ring. `overscroll-behavior: contain` stops a column's scroll
+from dragging the page.
+
+```css
+.spread { display: grid; gap: 3rem; } /* 48px, on the 6px grid */
+
+@media (min-width: 55rem) {
+  .spread { grid-template-columns: 1fr 1fr; height: 100dvh; }
+  .spread > section { overflow-y: auto; overscroll-behavior: contain; }
+  /* HTML is in mobile order; place the columns here. */
+  .spread > .first-on-wide  { grid-column: 1; grid-row: 1; }
+  .spread > .second-on-wide { grid-column: 2; grid-row: 1; }
+}
+
+.spread > section:focus-visible {
+  outline: 0.25rem solid var(--color-accent);
+  outline-offset: -0.25rem;
+}
+```
+
+**Captions like a museum label.** Each entry: title, then a spec line
+(format, client or maker, size, year; for objects, material and carbon),
+then the story. The spec line is `.caption-muted`. Matches "Book
+documentation" and "Transparency: the receipt".
+
+**Section heads as rules.** A 1px rule above and below each column's head
+(`border-block: 1px solid var(--color-border)`), per "Structure: rules,
+not chrome".
+
+**Display size: ASK ME.** The source sets its column heads far past the
+type scale, tight-tracked, running off the screen edge. The kit's largest
+rung is `--text-3xl` (48/54), on the 6px baseline grid ("Typography:
+baseline grid"). Options: (a) stay on the scale, `--text-3xl`; (b) add one
+display rung above it, still on the grid; (c) a `clamp()` display size
+outside the grid, only for the spread's column heads. A head that runs off
+the screen clips its own words: keep the full text readable, either by
+letting it wrap below `55rem` or with an `aria-hidden` display copy beside
+the real heading.
+
+Not borrowed from the source: its emoji ("Tells") and its pure black on
+white (the kit's ground is cream and ink).
+
 ## Navigation: one bar, grouped, a second row for the group
 
 An app with more than a few pages gets one site-wide bar in the layout, not

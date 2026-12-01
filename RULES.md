@@ -1592,6 +1592,57 @@ Z, half letter, published at bjornmeansbook.com/a-library.
   in one row that scrolls sideways, and every file to download, riso
   masters included.
 
+## Book documentation: a finished book on the web
+
+How a made book is shown once it exists: a catalog card, a book page, a
+case study. Bjook's `site` is the book read on screen; this is the book shown
+as an object. Taken from Set Margins' catalog (setmargins.press/books,
+2026-11-30), translated into the kit's tokens.
+
+- **Every book gets a number.** Assigned in order, never reused, never
+  renumbered. It sits top left on the card and hangs in the margin on the
+  book's page, set like a folio. It is the book's ID in URLs and file names
+  too (`/books/007/`, `007-cover.jpg`).
+- **One cover shot: flat, front-on, centered, true proportion.** Every cover
+  sits on the same ground at the same height cap, so a 4.25in book is
+  visibly smaller than an 8.5in one, and a strip stays a strip. The empty
+  space around it absorbs the difference. Not a lifestyle shot, not a hand
+  holding it, not a 3D render.
+- **Depth lives in the photograph, not the page.** If a cover needs to read
+  as an object, the shadow is shot or baked into the image file. The page
+  stays flat: no `box-shadow`, no radius, rules and space as everywhere
+  else (Set Margins' covers carry a soft shadow; their CSS has none).
+- **Then the spreads.** The book page runs cover, then interior spreads at
+  the same angle and ground, in reading order. The spreads are the argument
+  that it is a book and not a poster.
+- **A fixed two-line caption.** Title over author on the left, the fact
+  that changes (price, status, year) over the action on the right. Every
+  card, no exceptions. A title cut with an ellipsis keeps its full text in
+  the markup (`title` attribute is not enough; put it in the link's
+  accessible name).
+- **Status is one word, top right.** *Forthcoming*, *New*, *Out of print*.
+  It is the only color the catalog itself spends, and it uses the accent or
+  a named status token, never a fresh hue. Check it: Set Margins' purple
+  *Forthcoming* (#C241FF on white) is 3.82:1 and fails AA at 16px. Their blue
+  *New!* is 7.61:1. Color is never the only signal; the word carries it.
+- **A spec line, always.** Trim size, pages, binding, paper, printing
+  method, edition and run, year, ISBN when there is one. It reads as a spec
+  sheet, not sales copy, in the order a printer would ask for it.
+- **Keep the original script.** A bilingual or non-Latin title is shown
+  whole, at full weight, not romanized and not demoted to a subtitle.
+- **Alt text describes the cover**, not "book cover": the type, the image,
+  the color, what a sighted reader gets at a glance.
+- **The interface steps back.** The covers carry the color; the chrome is
+  the kit's ground, ink and rules. A catalog page should look calm with the
+  images turned off and loud with them on.
+- **Mobile first, as always.** The card grid is one column at base and
+  wraps by width; the book page stacks image over text. Set Margins'
+  desktop split (images left, text right) is a `55rem` layer, not the
+  starting point.
+- **Lists are type, not thumbnails.** An index of people or titles is large
+  set names between full-width rules, with an A–Z jump bar above
+  (setmargins.press/people). It loads nothing and scans fast.
+
 ## Risograph
 
 A starting ideology for riso printing, from *A Library* (2026-11-26), on

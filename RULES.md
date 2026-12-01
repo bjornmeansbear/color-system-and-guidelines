@@ -1643,6 +1643,27 @@ as an object. Taken from Set Margins' catalog (setmargins.press/books,
   set names between full-width rules, with an A–Z jump bar above
   (setmargins.press/people). It loads nothing and scans fast.
 
+## Transparency: the receipt
+
+Show what a piece cost, what it's made of, who got paid and what it put
+into the air. The working file is `transparency.md` (ideas, sources, the
+method, the first draft for *A Library*). The rules so far:
+
+- **A spec line on the object, not a page in a corner.** Same columns on
+  every book, case study and product, in the order a printer would ask.
+  Patagonia moved theirs onto every product page; that's where it gets
+  read.
+- **One method, published once, linked from every line.** It names its
+  boundary, its emission factors and their sources, and what it leaves out.
+- **Reused material counts as zero fiber.** Its making was charged to its
+  first life. The method should reward printing on paper that's already
+  waiting.
+- **Ranges, not decimals.** And publish the bad numbers too.
+- **The website is an object too.** Its page weight sits in the spec line
+  (see "Images: Weight, shown").
+- **Open about one thing doesn't excuse closed about another.** Carbon
+  numbers next to a hidden balance sheet is a costume.
+
 ## Risograph
 
 A starting ideology for riso printing, from *A Library* (2026-11-26), on

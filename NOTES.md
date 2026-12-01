@@ -378,6 +378,12 @@ before starting a session, not just written to at the end of one.
   number per book, one flat cover shot at true proportion, depth baked into
   the photo, a fixed two-line caption, status as one checked word, a spec
   line. From a read of Set Margins' catalog.
+- **Transparency: the receipt** (`transparency.md`, RULES.md
+  "Transparency"). A spec line with cost, materials, who got paid and
+  kg CO₂e; a draft method (reused paper counts as zero fiber); sources
+  (Set Margins, Buffer, Revoy, Orange Hat, Patagonia, Allbirds, Low-tech
+  Magazine); a first draft for *A Library* with the TKs only Kristian can
+  fill.
 - **Wjavelength: why "Most liked" stayed empty, and the fix.** 214 votes had
   landed on 214 different sets. With thousands of possible trios, random
   dealing never repeats one, and one vote per person per set meant two voters

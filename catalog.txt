@@ -7,7 +7,7 @@
 #
 # No.      Year   Title                                 Notes
 
-BMB 001    TK     Sustainabilitist Manifesto            thesis booklet
+BMB 001    2008   Sustainabilitist Manifesto            thesis booklet
 # 002-007: five class books and a friend's art book (~2010), in order by year once known
 BMB 002    TK     TK                                    friend's art book (~2010) or a class book
 BMB 003    TK     TK                                    friend's art book (~2010) or a class book

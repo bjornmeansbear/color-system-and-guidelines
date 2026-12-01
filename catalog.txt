@@ -1,0 +1,21 @@
+# Bjorn Means Book: the catalog
+#
+# One line per number. Numbered in the order finished. Never reused, never
+# renumbered; gaps are fine. Books, newspapers and booklets share one
+# sequence. A thing gets its number the day it's finished.
+# RULES.md "Book documentation" and transparency.md read from this list.
+#
+# No.      Year   Title                                 Notes
+
+BMB 001    TK     Sustainabilitist Manifesto            thesis booklet
+# 002-007: five class books and a friend's art book (~2010), in order by year once known
+BMB 002    TK     TK                                    friend's art book (~2010) or a class book
+BMB 003    TK     TK                                    friend's art book (~2010) or a class book
+BMB 004    TK     TK                                    friend's art book (~2010) or a class book
+BMB 005    TK     TK                                    friend's art book (~2010) or a class book
+BMB 006    TK     TK                                    friend's art book (~2010) or a class book
+BMB 007    TK     TK                                    friend's art book (~2010) or a class book
+BMB 008    2026   Nothing Is Happening                  poems
+BMB 009    2026   A Library                             riso, 50 copies
+#
+# Next free: BMB 010 (Chair-ness, the newspaper, when it's finished)

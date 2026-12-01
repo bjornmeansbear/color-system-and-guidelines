@@ -111,7 +111,7 @@ has.
 
 | Field | *A Library* |
 |---|---|
-| No. | BMB 001 (proposed). Edition: the date of the data sync it was built from |
+| No. | BMB 009 (after *Nothing Is Happening*, BMB 008). Edition: the date of the data sync it was built from |
 | Trim | 5.5 × 8.5 in (half letter) |
 | Pages | 46 |
 | Sheets | 23 leaves, French fold, one leaf per 11 × 17 sheet, printed one side; plus a cover sheet |

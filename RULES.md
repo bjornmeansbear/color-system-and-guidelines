@@ -1647,7 +1647,16 @@ as an object. Taken from Set Margins' catalog (setmargins.press/books,
 
 Show what a piece cost, what it's made of, who got paid and what it put
 into the air. The working file is `transparency.md` (ideas, sources, the
-method, the first draft for *A Library*). The rules so far:
+method, the first draft for *A Library*, the library's fields). The rules
+so far:
+
+- **Two receipts.** What I make gets a production receipt (materials,
+  process, run, cost, who got paid, carbon). What I collect gets a
+  provenance receipt (where it came from, how, what it cost, what the
+  collection earns). bjornmeansbook.com and the case studies carry the
+  first; library.wjerk.shop carries the second.
+- **Every count is dated.** "571 books, 2026-11-30", never a bare 571.
+  Catalogs move; a number without a date goes stale and lies.
 
 - **A spec line on the object, not a page in a corner.** Same columns on
   every book, case study and product, in the order a printer would ask.

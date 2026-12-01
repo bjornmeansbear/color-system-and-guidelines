@@ -383,7 +383,11 @@ before starting a session, not just written to at the end of one.
   kg CO₂e; a draft method (reused paper counts as zero fiber); sources
   (Set Margins, Buffer, Revoy, Orange Hat, Patagonia, Allbirds, Low-tech
   Magazine); a first draft for *A Library* with the TKs only Kristian can
-  fill.
+  fill. Same night: two receipts, production for what's made and
+  provenance for what's collected; library.wjerk.shop gets Acquired /
+  From / Paid / When fields, a dated summary line on the shelf label, and
+  its affiliate earnings published. Every count dated (the book drew 439,
+  the repo's sync held 538, the live site said 571).
 - **Wjavelength: why "Most liked" stayed empty, and the fix.** 214 votes had
   landed on 214 different sets. With thousands of possible trios, random
   dealing never repeats one, and one vote per person per set meant two voters

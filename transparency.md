@@ -11,6 +11,18 @@ What it's made of. Who got paid. What it put into the air. Set Margins
 publishes the money. Almost nobody in design publishes the materials and
 the carbon. That half is ours.
 
+## Two receipts
+
+- **Made: a production receipt.** Anything I make: books, papers,
+  shirts, signs, sites, case studies. Trim, paper, process, run, cost,
+  who got paid, kg CO₂e. Home: bjornmeansbook.com, and each case study.
+- **Collected: a provenance receipt.** Anything I gather and show:
+  library.wjerk.shop, the are.na channels, salvaged chair parts. Where it
+  came from, how, at what cost, and what the collection earns.
+
+Same habits for both: the same columns every time, the method linked from
+every line, every count dated.
+
 It belongs to the ethos. Do more with less only means something if the less
 is counted.
 
@@ -114,13 +126,50 @@ has.
 | License | New text CC BY-SA 4.0; catalog data open at library.wjerk.shop/library.json; 13 faces mostly SIL OFL; book titles and covers belong to their owners |
 
 **Things this draft shows already:**
-- The catalog moves. The book drew 439 books on 2026-11-26; the catalog
-  held 538 on 2026-11-30. The edition is the date of the sync. Say which.
+- The catalog moves. The book drew 439 books on 2026-11-26. The repo's
+  synced data held 538 on 2026-11-30, and the live site said 571 the same
+  night. The edition is the date of the sync. Say which.
 - The French fold costs twice the paper of a duplex book. Reused paper
   makes that a fair trade. Without the method, the spec line would make it
   look worse than it is. That's the argument for publishing the method.
 - Most of the carbon is setup, not paper. A bigger run gets cheaper per
   copy. That is a real tension with making only what's needed. Show it.
+
+## The provenance receipt: library.wjerk.shop
+
+What the site already shows (2026-11-30):
+- The whole catalog as open data (library.wjerk.shop/library.json).
+- Where each spine's size came from (**Size from**: a catalog, calipers,
+  an estimate from pages, or a guess).
+- A one-line disclosure on the Bookshop.org affiliate links.
+
+That's a good start. What's missing is where each book came from.
+
+**Fields to add in Notion:**
+
+| Field | Values |
+|---|---|
+| Acquired | new, used, gift, review copy, free table, library sale, found |
+| From | the shop, person or place, in words ("Normals, Baltimore") |
+| Paid | what it cost, or blank. Optional: publish it or not, decide once |
+| When | year acquired, roughly |
+
+**On the site:**
+- **One summary line on the shelf label.** "571 books: X used, Y new,
+  Z gifts, as of [date]." A used book is the lowest-carbon book to own;
+  the line says it without saying it.
+- **The count is always dated.** Never a bare "571 books."
+- **The affiliate links' earnings, published.** A number per year, the
+  way Buffer publishes revenue. A disclosure says a link pays; the number
+  says how much.
+- **The card shows Acquired and From**, small, under the spec, like
+  **Size from**. A book with a story ("found on the free table at MICA")
+  is the best kind of note.
+- **Filter by Acquired.** "Show me everything I bought used" is a shelf
+  worth browsing.
+
+**Kept off the site:** nothing about who gave a gift beyond a first name
+or "a friend", unless they'd want it.
 
 ## Open questions
 
@@ -132,3 +181,8 @@ has.
 - Money: publish rates the way Set Margins does, or only per-project
   costs?
 - A drawn version: which book first?
+- Library: publish the price paid per book, or only the totals?
+- Library: does a collected thing ever get a carbon number (shipping a
+  new book vs walking to a used shop), or is the Acquired field enough?
+- Other collections: the are.na channels and the chair-ness salvage get
+  the same provenance receipt?

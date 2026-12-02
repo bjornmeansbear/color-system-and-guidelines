@@ -1695,6 +1695,87 @@ Z, half letter, published at bjornmeansbook.com/a-library.
   in one row that scrolls sideways, and every file to download, riso
   masters included.
 
+## Book documentation: a finished book on the web
+
+How a made book is shown once it exists: a catalog card, a book page, a
+case study. Bjook's `site` is the book read on screen; this is the book shown
+as an object. Taken from Set Margins' catalog (setmargins.press/books,
+2026-11-30), translated into the kit's tokens.
+
+- **Every book gets a number.** Assigned in order, never reused, never
+  renumbered. It sits top left on the card and hangs in the margin on the
+  book's page, set like a folio. It is the book's ID in URLs and file names
+  too (`/books/007/`, `007-cover.jpg`).
+- **One cover shot: flat, front-on, centered, true proportion.** Every cover
+  sits on the same ground at the same height cap, so a 4.25in book is
+  visibly smaller than an 8.5in one, and a strip stays a strip. The empty
+  space around it absorbs the difference. Not a lifestyle shot, not a hand
+  holding it, not a 3D render.
+- **Depth lives in the photograph, not the page.** If a cover needs to read
+  as an object, the shadow is shot or baked into the image file. The page
+  stays flat: no `box-shadow`, no radius, rules and space as everywhere
+  else (Set Margins' covers carry a soft shadow; their CSS has none).
+- **Then the spreads.** The book page runs cover, then interior spreads at
+  the same angle and ground, in reading order. The spreads are the argument
+  that it is a book and not a poster.
+- **A fixed two-line caption.** Title over author on the left, the fact
+  that changes (price, status, year) over the action on the right. Every
+  card, no exceptions. A title cut with an ellipsis keeps its full text in
+  the markup (`title` attribute is not enough; put it in the link's
+  accessible name).
+- **Status is one word, top right.** *Forthcoming*, *New*, *Out of print*.
+  It is the only color the catalog itself spends, and it uses the accent or
+  a named status token, never a fresh hue. Check it: Set Margins' purple
+  *Forthcoming* (#C241FF on white) is 3.82:1 and fails AA at 16px. Their blue
+  *New!* is 7.61:1. Color is never the only signal; the word carries it.
+- **A spec line, always.** Trim size, pages, binding, paper, printing
+  method, edition and run, year, ISBN when there is one. It reads as a spec
+  sheet, not sales copy, in the order a printer would ask for it.
+- **Keep the original script.** A bilingual or non-Latin title is shown
+  whole, at full weight, not romanized and not demoted to a subtitle.
+- **Alt text describes the cover**, not "book cover": the type, the image,
+  the color, what a sighted reader gets at a glance.
+- **The interface steps back.** The covers carry the color; the chrome is
+  the kit's ground, ink and rules. A catalog page should look calm with the
+  images turned off and loud with them on.
+- **Mobile first, as always.** The card grid is one column at base and
+  wraps by width; the book page stacks image over text. Set Margins'
+  desktop split (images left, text right) is a `55rem` layer, not the
+  starting point.
+- **Lists are type, not thumbnails.** An index of people or titles is large
+  set names between full-width rules, with an A–Z jump bar above
+  (setmargins.press/people). It loads nothing and scans fast.
+
+## Transparency: the receipt
+
+Show what a piece cost, what it's made of, who got paid and what it put
+into the air. The working file is `transparency.md` (ideas, sources, the
+method, the first draft for *A Library*, the library's fields). The rules
+so far:
+
+- **Two receipts.** What I make gets a production receipt (materials,
+  process, run, cost, who got paid, carbon). What I collect gets a
+  provenance receipt (where it came from, how, what it cost, what the
+  collection earns). bjornmeansbook.com and the case studies carry the
+  first; library.wjerk.shop carries the second.
+- **Every count is dated.** "571 books, 2026-11-30", never a bare 571.
+  Catalogs move; a number without a date goes stale and lies.
+
+- **A spec line on the object, not a page in a corner.** Same columns on
+  every book, case study and product, in the order a printer would ask.
+  Patagonia moved theirs onto every product page; that's where it gets
+  read.
+- **One method, published once, linked from every line.** It names its
+  boundary, its emission factors and their sources, and what it leaves out.
+- **Reused material counts as zero fiber.** Its making was charged to its
+  first life. The method should reward printing on paper that's already
+  waiting.
+- **Ranges, not decimals.** And publish the bad numbers too.
+- **The website is an object too.** Its page weight sits in the spec line
+  (see "Images: Weight, shown").
+- **Open about one thing doesn't excuse closed about another.** Carbon
+  numbers next to a hidden balance sheet is a costume.
+
 ## Risograph
 
 A starting ideology for riso printing, from *A Library* (2026-11-26), on
@@ -2103,6 +2184,75 @@ When a breakpoint is needed, `40rem` (tablet / two-column) and `55rem`
 custom-media variables — the kit has no build step and needs to work as a
 plain `<link>`, so these are documented values to reuse by hand, not a
 variable to reference.
+
+## Layout: the spread, two archives side by side
+
+A candidate pattern, not shipped yet. Two columns that scroll on their own
+on a wide screen, read side by side like a newspaper spread. Source:
+haroldbennett.co.uk (looked at 2026-11-30): design work on the left,
+writing on the right, one page, no navigation.
+
+**Use it only when the two columns talk to each other.** Making beside
+writing (the shirt and the essay behind it). Upstream beside downstream
+(the Jones Falls sign: wetland and harbor). Claim beside evidence (a
+syllabus and the student work). In beside out (Wjorth: income and
+spending). Source beside output (a reading list and the issue it fed). Two
+unrelated lists get one column. Same instinct as "Signatures": the layout
+comes from the content's own metaphor, not from wanting two columns.
+
+**The HTML order is the mobile order.** On a phone the spread stacks into
+one long column and the two scrolls go away. Write the HTML in the order a
+phone reader should meet it, and let the grid place the columns on wide
+screens. Never reorder with `order`, `grid-template-areas` or
+`column-reverse` to fake it: screen readers and the Tab key follow the
+HTML, not the screen (WCAG 1.3.2, 2.4.3). `reading-flow` would fix that,
+but it is Chromium-only so far. Put a jump link to the second column at the
+top of the stack so it isn't buried thousands of pixels down.
+
+**Independent scroll only from `55rem`.** Below that, one scroll. Each
+scrolling column is a landmark (`<section aria-labelledby>`) with
+`tabindex="0"`, so a keyboard can reach and scroll it, and it takes the
+kit's focus ring. `overscroll-behavior: contain` stops a column's scroll
+from dragging the page.
+
+```css
+.spread { display: grid; gap: 3rem; } /* 48px, on the 6px grid */
+
+@media (min-width: 55rem) {
+  .spread { grid-template-columns: 1fr 1fr; height: 100dvh; }
+  .spread > section { overflow-y: auto; overscroll-behavior: contain; }
+  /* HTML is in mobile order; place the columns here. */
+  .spread > .first-on-wide  { grid-column: 1; grid-row: 1; }
+  .spread > .second-on-wide { grid-column: 2; grid-row: 1; }
+}
+
+.spread > section:focus-visible {
+  outline: 0.25rem solid var(--color-accent);
+  outline-offset: -0.25rem;
+}
+```
+
+**Captions like a museum label.** Each entry: title, then a spec line
+(format, client or maker, size, year; for objects, material and carbon),
+then the story. The spec line is `.caption-muted`. Matches "Book
+documentation" and "Transparency: the receipt".
+
+**Section heads as rules.** A 1px rule above and below each column's head
+(`border-block: 1px solid var(--color-border)`), per "Structure: rules,
+not chrome".
+
+**Display size: ASK ME.** The source sets its column heads far past the
+type scale, tight-tracked, running off the screen edge. The kit's largest
+rung is `--text-3xl` (48/54), on the 6px baseline grid ("Typography:
+baseline grid"). Options: (a) stay on the scale, `--text-3xl`; (b) add one
+display rung above it, still on the grid; (c) a `clamp()` display size
+outside the grid, only for the spread's column heads. A head that runs off
+the screen clips its own words: keep the full text readable, either by
+letting it wrap below `55rem` or with an `aria-hidden` display copy beside
+the real heading.
+
+Not borrowed from the source: its emoji ("Tells") and its pure black on
+white (the kit's ground is cream and ink).
 
 ## Navigation: one bar, grouped, a second row for the group
 

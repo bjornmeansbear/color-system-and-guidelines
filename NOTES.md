@@ -586,6 +586,28 @@ before starting a session, not just written to at the end of one.
   "Presentations: local files, never hotlinks".
 
 ### 2026-11-30
+- **RULES: "Layout: the spread, two archives side by side".** A candidate
+  pattern from haroldbennett.co.uk, not shipped yet, so not in `kit.css`.
+  Use only when the two columns talk to each other; HTML order is the
+  mobile order; independent scroll from `55rem`. Display size left as ASK ME.
+- **`CHECKLIST.md`.** A new-project checklist for any OOKB, Wjerk or
+  personal project, pointing into RULES.md. Moved here from the private
+  wjerk-notes repo, since it covers every project, not only Wjerk.
+- **RULES: "Book documentation: a finished book on the web".** How a made
+  book is shown as an object (catalog card, book page, case study): a
+  number per book, one flat cover shot at true proportion, depth baked into
+  the photo, a fixed two-line caption, status as one checked word, a spec
+  line. From a read of Set Margins' catalog.
+- **Transparency: the receipt** (`transparency.md`, RULES.md
+  "Transparency"). A spec line with cost, materials, who got paid and
+  kg CO₂e; a draft method (reused paper counts as zero fiber); sources
+  (Set Margins, Buffer, Revoy, Orange Hat, Patagonia, Allbirds, Low-tech
+  Magazine); a first draft for *A Library* with the TKs only Kristian can
+  fill. Same night: two receipts, production for what's made and
+  provenance for what's collected; library.wjerk.shop gets Acquired /
+  From / Paid / When fields, a dated summary line on the shelf label, and
+  its affiliate earnings published. Every count dated (the book drew 439,
+  the repo's sync held 538, the live site said 571).
 - **Wjavelength: why "Most liked" stayed empty, and the fix.** 214 votes had
   landed on 214 different sets. With thousands of possible trios, random
   dealing never repeats one, and one vote per person per set meant two voters

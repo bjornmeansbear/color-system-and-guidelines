@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk deck — prototype</title>
+<!--
+  Talk deck, the image-led layering genre. Prototype, 2026-12-01.
+  Worked out from "What Is Sustainable Graphic Design" (2021, InDesign).
+  Rules: RULES.md "Slide decks: talks vs. teaching support" and the
+  Presentations sections. Sample text is from that deck.
+
+  Keys: → / space / click = next build or slide.  ← = back.
+        Home / End.  F = full screen.  #5 in the URL = slide 5, #5.3 = its 3rd build.
+
+  The pieces:
+  - .slide            one full-window slide. Pick a ground: .g-sage, .g-slate …
+  - .at               a frame placed on a 12 × 8 grid, like an InDesign frame.
+                      Frames may overlap. style="--x:2; --y:3; --w:6; --h:2; --r:-4deg"
+  - data-step="n"     the frame lands on the nth click, and stays.
+  - data-mode="swap"  on a slide: each step replaces the one before.
+  - data-over         this slide lands on top of the previous one, which stays
+                      underneath, faded into the new ground. data-over="id"
+                      ghosts a particular slide instead (a section title).
+  - .section-break    the section break. The same scanned mesh every time.
+  - .engraving.fill   a pattern (mesh, woodgrain) that covers its frame.
+  - .engraving        a bitmap mask (scripts/bitmap.sh). --src: var(--mask-name)
+                      from images/masks.css, never url(x.png): masks load
+                      under CORS and fail from file://. --ink the color.
+                      Add .tonal to sink it into the ground.
+  - .card             an opaque block with its own ground and an offset block
+                      behind it.
+  - .photo            full-bleed photo. .photo.ghost multiplies a gray copy
+                      into a dark ground (dark grounds only: it darkens).
+
+  images/ is not in git (ClipArt ETC terms, and size). Rebuild it with
+  scripts/bitmap.sh from Dropbox/visual-library/etc.usf.edu.
+-->
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="images/masks.css">  <!-- engravings, from scripts/bitmap.sh -->
+<style>
+@font-face { font-family: "Basteleur"; src: url(../tools/slideshow/fonts/Basteleur-Bold.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Young Serif"; src: url(../tools/slideshow/fonts/YoungSerif.woff2) format("woff2"); }
+@font-face { font-family: "Work Sans"; src: url(../tools/slideshow/fonts/WorkSans.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Feroniapi"; src: url(../tools/slideshow/fonts/Feroniapi-MediumItalic.woff2) format("woff2"); font-style: italic; }
+@font-face { font-family: "Le Murmure"; src: url(../tools/slideshow/fonts/LeMurmure.woff2) format("woff2"); }
+@font-face { font-family: "Sligoil"; src: url(../tools/slideshow/fonts/Sligoil-Micro.woff2) format("woff2"); }
+@font-face { font-family: "Spectral"; src: url(../tools/slideshow/fonts/Spectral-300.woff2) format("woff2"); font-weight: 300; }
+@font-face { font-family: "Combat"; src: url(../tools/slideshow/fonts/Combat.woff2) format("woff2"); }
+@font-face { font-family: "Climate Crisis"; src: url(../tools/slideshow/fonts/ClimateCrisis-VF.woff2) format("woff2"); }
+
+/* ---- stage ------------------------------------------------------------ */
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--brown-9); }
+.deck {
+  position: fixed; inset: 0;
+  container-type: size;
+}
+.slide {
+  --u: min(1cqw, 1.7778cqh);           /* RULES.md: fill the window, no letterbox */
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  padding: calc(var(--u) * 4);
+  gap: calc(var(--u) * 1);
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Work Sans", system-ui, sans-serif;
+  visibility: hidden;
+}
+.slide.is-current { visibility: visible; z-index: 2; }
+.slide.is-ghost   { visibility: visible; z-index: 1; }
+/* The new slide's ground is laid over the ghost at 80%, so the old slide
+   shows through tinted by the new color: the 2021 deck's fade. */
+.slide.is-current[data-over] { background: color-mix(in srgb, var(--ground) 80%, transparent); }
+.slide.is-ghost [data-step] { visibility: visible; animation: none; }
+
+/* ---- grounds: every ink/ground pair checked with scripts/contrast.py -- */
+/* --veil: how much of the ground a painted slide lays over its painting.
+   The lowest opacity at which the ink still clears 4.5:1 over the worst
+   pixel a painting can have (pure black under dark ink, pure white under
+   light ink), plus about two points. So type and credit can go anywhere,
+   whatever the painting does. Dark grounds need far more veil; for a
+   section that should show its painting, pick a light ground. */
+.g-paper  { --ground: var(--white-1);  --ink: var(--brown-9); --veil: 52%; }  /* 18.49 */
+.g-sage   { --ground: var(--green-3);  --ink: var(--brown-9); --veil: 65%; }  /* 10.76 */
+.g-mint   { --ground: var(--green-2);  --ink: var(--brown-9); --veil: 58%; }  /* 14.12 */
+.g-olive  { --ground: var(--yellow-4); --ink: var(--brown-9); --veil: 80%; }  /*  7.13 */
+.g-mauve  { --ground: var(--purple-3); --ink: var(--brown-9); --veil: 66%; }  /* 10.37 */
+.g-clay   { --ground: var(--red-3);    --ink: var(--brown-9); --veil: 68%; }  /*  9.98 */
+.g-slate  { --ground: var(--gray-7);   --ink: var(--yellow-3); --veil: 90%; } /*  6.66 */
+.g-forest { --ground: var(--green-7);  --ink: var(--yellow-3); --veil: 90%; } /*  6.56 */
+.g-plum   { --ground: var(--purple-6); --ink: var(--white-1); --veil: 84%; }  /*  7.28 */
+.g-wine   { --ground: var(--red-6);    --ink: var(--white-1); --veil: 80%; }  /*  7.58 */
+.g-ink    { --ground: var(--brown-9);  --ink: var(--yellow-2); --veil: 68%; } /* 14.05 */
+
+/* ---- frames ----------------------------------------------------------- */
+.at {
+  grid-column: var(--x, 1) / span var(--w, 12);
+  grid-row: var(--y, 1) / span var(--h, 8);
+  rotate: var(--r, 0deg);
+  align-self: var(--align, center);
+  justify-self: var(--justify, stretch);
+  margin: 0;
+  position: relative;
+  z-index: var(--z, 1);
+}
+.bleed { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+.card {
+  background: var(--ground);
+  color: var(--ink);
+  padding: calc(var(--u) * 2) calc(var(--u) * 2.5);
+  /* An offset block, not a soft shadow: RULES.md puts offsets before shadows. */
+  box-shadow: calc(var(--u) * .8) calc(var(--u) * .8) 0 var(--brown-9);
+}
+
+/* ---- engravings: bitmap masks, colored by CSS ------------------------- */
+.engraving {
+  background-color: var(--engraving-ink, var(--ink));
+  -webkit-mask: var(--src) var(--pos, center) / contain no-repeat;
+          mask: var(--src) var(--pos, center) / contain no-repeat;
+}
+.engraving.tonal { --engraving-ink: color-mix(in oklab, var(--ground), var(--ink) 16%); }
+
+/* ---- photos ----------------------------------------------------------- */
+.photo { object-fit: cover; }
+.photo.ghost { filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; opacity: .5; }
+.caption {
+  grid-column: 1 / span 6; grid-row: 7 / span 2; align-self: end; justify-self: start;
+  background: var(--white-1); color: var(--brown-9);
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 2);
+  margin: calc(var(--u) * -4) 0 calc(var(--u) * -4) calc(var(--u) * -4);  /* into the corner */
+  position: relative; z-index: 1;
+}
+.credit {
+  position: absolute; right: calc(var(--u) * 1.5); bottom: calc(var(--u) * 1.2);
+  font: 500 calc(var(--u) * 1.1)/1.3 "Work Sans", sans-serif;
+  letter-spacing: .06em; text-transform: uppercase;
+  z-index: 3;
+}
+.caption .credit { position: static; display: block; margin-top: calc(var(--u) * .6); color: var(--gray-6); }
+
+/* ---- painted: a painting holds the whole slide, under its ground ---- */
+/* --img is the slot commons.py resolve writes (tools/commons). The ground
+   is laid over the painting at --veil, so the ground's ink passes AA
+   anywhere on the slide. The credit sits top right, the same spot on
+   every painted slide. */
+.painted {
+  --veil-color: color-mix(in srgb, var(--ground) var(--veil), transparent);
+  background:
+    linear-gradient(var(--veil-color), var(--veil-color)),
+    var(--img) center / cover no-repeat,
+    var(--ground);
+}
+.painted > .credit { top: calc(var(--u) * 1.2); bottom: auto; margin: 0; }
+
+/* ---- the divider ------------------------------------------------------ */
+.section-break { --ground: var(--white-1); --ink: var(--brown-9); padding: 0; }
+/* The mesh from the 2021 deck: Dropbox/visual-library/BM patterns/
+   everything-is-connected.tif, full width from the top, 16:9. */
+.section-break::before {
+  content: ""; position: absolute; inset: 0;
+  background-color: var(--ink);
+  -webkit-mask: var(--mask-mesh) center / cover no-repeat;
+          mask: var(--mask-mesh) center / cover no-repeat;
+}
+/* A pattern fills the slide instead of fitting inside it. */
+.engraving.fill { -webkit-mask-size: cover; mask-size: cover; }
+
+/* ---- type ------------------------------------------------------------- */
+h1, h2, p, blockquote { margin: 0; font-weight: inherit; }
+.t-xl { font-size: calc(var(--u) * 11); line-height: .9; }
+.t-l  { font-size: calc(var(--u) * 7);  line-height: .95; }
+.t-m  { font-size: calc(var(--u) * 4.2); line-height: 1.12; }
+.t-s  { font-size: calc(var(--u) * 2.6); line-height: 1.25; }
+.f-basteleur { font-family: "Basteleur", serif; font-weight: 700; }
+.f-young     { font-family: "Young Serif", serif; }
+.f-work      { font-family: "Work Sans", sans-serif; font-weight: 800; }
+.f-work-thin { font-family: "Work Sans", sans-serif; font-weight: 200; }
+.f-feroniapi { font-family: "Feroniapi", serif; font-style: italic; }
+.f-murmure   { font-family: "Le Murmure", sans-serif; text-transform: uppercase; }
+.f-sligoil   { font-family: "Sligoil", monospace; }
+.f-spectral  { font-family: "Spectral", serif; font-weight: 300; }
+.f-combat    { font-family: "Combat", sans-serif; }
+.f-crisis    { font-family: "Climate Crisis", sans-serif; }
+.cite {
+  display: block; margin-top: calc(var(--u) * 1.6);
+  font: 700 calc(var(--u) * 1.5)/1.2 "Work Sans", sans-serif;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.hang { margin-left: -.42em; }   /* measured for Work Sans; measure again per face */
+.specimen-label { display: block; margin-top: calc(var(--u) * 2); font: 500 calc(var(--u) * 1.3)/1 "Work Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---- builds ----------------------------------------------------------- */
+.is-current [data-step]:not(.is-shown) { visibility: hidden; }
+.is-current .is-new { animation: land .34s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes land {
+  from { opacity: 0; translate: 0 calc(var(--u) * 3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-current .is-new { animation: none; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="deck" aria-roledescription="slide deck" aria-label="Talk deck prototype">
+<p class="sr-only" aria-live="polite" id="status"></p>
+
+<!-- 1 · title ------------------------------------------------------------>
+<section class="slide g-slate">
+  <div class="at engraving tonal" style="--x:6; --w:7; --y:1; --h:8; --src:var(--mask-49545_oak_leaves_BM); --pos:right center; align-self:stretch"></div>
+  <h1 class="at" style="--x:1; --w:9; --y:2; --h:6; --r:-5deg">
+    <span class="f-feroniapi t-l" style="display:block">What is</span>
+    <span class="f-young t-xl" style="display:block">Sustainable</span>
+    <span class="f-work t-l" style="display:block">Graphic Design?</span>
+  </h1>
+  <span class="credit">Image: ClipArt ETC</span>
+</section>
+
+<!-- 2 · divider ---------------------------------------------------------->
+<section class="slide section-break" aria-label="Section break"></section>
+
+<!-- 3 · section title: stays as the ground of the next slides ------------>
+<section class="slide g-sage" id="defining">
+  <div class="at engraving tonal" style="--x:8; --w:5; --y:1; --h:8; --src:var(--mask-seedling_1); align-self:stretch"></div>
+  <h2 class="at" style="--x:1; --w:11; --y:2; --h:5; --r:-7deg">
+    <span class="f-murmure t-l" style="display:block">Defining</span>
+    <span class="f-feroniapi t-xl" style="display:block">Sustainable</span>
+    <span class="f-work t-l" style="display:block">Graphic Design</span>
+  </h2>
+</section>
+
+<!-- 4 · quote, over the section title ------------------------------------>
+<section class="slide g-sage" data-over="defining">
+  <blockquote class="at f-spectral t-m" style="--x:2; --w:9; --y:2; --h:5">
+    <p><span class="hang">“</span>The key to doing something about sustainability is that you first have to say what it is you want to sustain.”</p>
+    <cite class="cite">— John Ehrenfeld</cite>
+  </blockquote>
+</section>
+
+<!-- 5 · ghost build: cards land on the question, one per click ----------->
+<section class="slide g-sage" id="plural" data-over="defining">
+  <div class="at engraving tonal" style="--x:7; --w:6; --y:1; --h:8; --src:var(--mask-45291_eye); align-self:stretch"></div>
+  <h2 class="at f-murmure t-l" style="--x:1; --w:7; --y:1; --h:8">How does a sustainabilitist account for pluralities as to what constitutes “beautiful”?</h2>
+  <p class="at card g-olive t-m f-young" data-step="1" style="--x:8; --w:4; --y:1; --h:3; --r:3deg; --z:2">Sustainable design = beautiful design</p>
+  <p class="at card g-forest t-m f-feroniapi" data-step="2" style="--x:4; --w:5; --y:4; --h:3; --r:-2deg; --z:3">Beauty is in the eye of the beholder.</p>
+  <p class="at card g-slate t-s f-spectral" data-step="3" style="--x:7; --w:5; --y:7; --h:2; --r:1deg; --z:4; font-style:italic">How can both of these statements be true?</p>
+</section>
+
+<!-- 6 · a new slide lands on the whole stack ----------------------------->
+<section class="slide g-sage" data-over>
+  <blockquote class="at card g-paper" style="--x:3; --w:8; --y:2; --h:5; --r:-3deg">
+    <p class="f-sligoil t-m"><span class="hang">“</span>There are as many styles of beauty as there are visions of happiness.”</p>
+    <cite class="cite">— Stendhal</cite>
+  </blockquote>
+</section>
+
+<!-- 7 · divider ---------------------------------------------------------->
+<section class="slide section-break" aria-label="Section break"></section>
+
+<!-- 7½ · a painted section ground: the painting holds the section -------->
+<section class="slide g-paper painted" style="--img:url('images/homer-herring-net.jpg')">
+  <h2 class="at f-young t-xl" style="--x:1; --w:9; --y:5; --h:4; --align:end">What we keep, and what we mend</h2>
+  <p class="credit">Winslow Homer, The Herring Net, 1885. Art Institute of Chicago, public domain</p>
+</section>
+
+<!-- 8 · repetition: one word, a face per click --------------------------->
+<section class="slide g-paper" data-mode="swap">
+  <h2 class="at f-young t-xl" data-step="0" style="--justify:center; text-align:center">How to select a font…<span class="specimen-label">&nbsp;</span></h2>
+  <p class="at f-young t-xl" data-step="1" style="--justify:center">Sustainable<span class="specimen-label">Young Serif</span></p>
+  <p class="at f-work-thin t-xl" data-step="2" style="--justify:center">Sustainable<span class="specimen-label">Work Sans 200</span></p>
+  <p class="at f-basteleur t-xl" data-step="3" style="--justify:center">Sustainable<span class="specimen-label">Basteleur</span></p>
+  <p class="at f-murmure t-xl" data-step="4" style="--justify:center">Sustainable<span class="specimen-label">Le Murmure</span></p>
+  <p class="at f-combat t-xl" data-step="5" style="--justify:center">Sustainable<span class="specimen-label">Combat</span></p>
+  <p class="at f-crisis t-l" data-step="6" style="--justify:center">Sustainable<span class="specimen-label">Climate Crisis</span></p>
+</section>
+
+<!-- 9 · full-bleed photo, caption in the corner -------------------------->
+<section class="slide g-paper">
+  <img class="bleed photo" src="images/cart-weather.jpg" alt="An empty shopping cart left in a wet parking lot.">
+  <p class="caption t-s f-work">Do different tools always mean different outcomes?
+    <span class="credit">Photo: Erik Mclean, Unsplash</span></p>
+</section>
+
+<!-- 10 · quote over a ghosted photo, dark ground ------------------------->
+<section class="slide g-slate">
+  <img class="bleed photo ghost" src="images/cart-still.jpg" alt="">
+  <blockquote class="at f-work t-m" style="--x:2; --w:8; --y:2; --h:5; font-weight:700">
+    <p>Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs.</p>
+    <cite class="cite" style="font-weight:500">— Brundtland Commission, 1987</cite>
+  </blockquote>
+  <span class="credit">Image: Karsten Winegeart, Unsplash</span>
+</section>
+
+<!-- 11 · handshake on a woodgrain table ---------------------------------->
+<section class="slide g-paper">
+  <div class="bleed engraving tonal fill" style="--src:var(--mask-woodgrain-drawn)"></div>
+  <div class="at engraving" style="--x:2; --w:10; --y:2; --h:5; --src:var(--mask-58851_handshake); align-self:stretch"></div>
+  <span class="credit">Image: ClipArt ETC</span>
+</section>
+
+<!-- 12 · everything is connected: the mesh as a ground, not a break ------->
+<section class="slide g-olive">
+  <div class="bleed engraving tonal fill" style="--src:var(--mask-mesh)"></div>
+  <h2 class="at f-murmure t-xl" style="--x:1; --w:12; --y:3; --h:4; --r:-6deg; --justify:center; text-align:center">Everything is connected</h2>
+</section>
+
+<!-- 13 · the end --------------------------------------------------------->
+<section class="slide g-clay">
+  <div class="at engraving tonal" style="--x:4; --w:9; --y:1; --h:8; --src:var(--mask-isogonic_36061_Earth_BM); align-self:stretch"></div>
+  <h2 class="at f-basteleur t-xl" style="--x:2; --w:10; --y:3; --h:4; --r:-12deg; --justify:center">The end?</h2>
+</section>
+
+</main>
+
+<script>
+// ---- deck ----------------------------------------------------------------
+const slides = [...document.querySelectorAll(".slide")];
+const status = document.getElementById("status");
+const maxStep = s => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map(e => +e.dataset.step));
+let at = 0, step = 0;
+
+function render() {
+  slides.forEach(s => {
+    s.classList.remove("is-current", "is-ghost");
+    s.inert = true; s.setAttribute("aria-hidden", "true");
+  });
+  const s = slides[at];
+  s.classList.add("is-current"); s.inert = false; s.removeAttribute("aria-hidden");
+  if (s.hasAttribute("data-over")) {
+    const g = s.dataset.over ? document.getElementById(s.dataset.over) : slides[at - 1];
+    if (g) g.classList.add("is-ghost");
+  }
+  const swap = s.dataset.mode === "swap";
+  s.querySelectorAll("[data-step]").forEach(e => {
+    const n = +e.dataset.step;
+    e.classList.toggle("is-shown", swap ? n === step : n <= step);
+    e.classList.toggle("is-new", n === step && step > 0);
+  });
+  s.setAttribute("aria-label", `Slide ${at + 1} of ${slides.length}`);
+  status.textContent = `Slide ${at + 1} of ${slides.length}`;
+  history.replaceState(null, "", "#" + (at + 1) + (step ? "." + step : ""));
+}
+function next() {
+  if (step < maxStep(slides[at])) step++;
+  else if (at < slides.length - 1) { at++; step = 0; }
+  render();
+}
+function prev() {
+  if (step > 0) step--;
+  else if (at > 0) { at--; step = maxStep(slides[at]); }
+  render();
+}
+addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "Home") { at = 0; step = 0; render(); }
+  else if (e.key === "End") { at = slides.length - 1; step = maxStep(slides[at]); render(); }
+  else if (e.key === "f" || e.key === "F") {
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  }
+});
+addEventListener("click", e => { if (!e.target.closest("a")) next(); });
+const [hs, hb] = location.hash.slice(1).split(".").map(Number);   // #5.3 = slide 5, step 3
+if (hs >= 1 && hs <= slides.length) { at = hs - 1; step = Math.min(hb || 0, maxStep(slides[at])); }
+render();
+</script>
+</body>
+</html>

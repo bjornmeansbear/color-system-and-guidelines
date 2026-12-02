@@ -30,7 +30,7 @@ of shadows, open/libre type, a 6px baseline grid.
 | `RULES.md` | Why each rule exists, by topic, with the sources behind them. Read the section before working in that area. |
 | `NOTES.md` | Open questions and a dated changelog. Read this first when picking work back up. |
 | `showcase.html` | The kit rendered live. Open it in a browser. |
-| `scripts/` | `contrast.py` (WCAG checker), `drift.py` (finds stale pasted colors; `--fix` rewrites them), `sync.py` (re-copies the kit into projects), `pick.py` (adds or removes a picked set in `kit.css`), `package-skill.sh` (builds the claude.ai skill). |
+| `scripts/` | `contrast.py` (WCAG checker), `drift.py` (finds stale pasted colors; `--fix` rewrites them), `sync.py` (re-copies the kit into projects), `pick.py` (adds or removes a picked set in `kit.css`), `package-skill.sh` (builds the claude.ai skill), `bitmap.sh` (turns 1-bit engraving TIFFs into CSS masks you can color with any token). |
 | `print/` | Markdown → pandoc → WeasyPrint PDF pipeline. RULES.md "PDF generation". |
 | `slideshow-template.html` | A one-file unattended slideshow. RULES.md "Slideshows / unattended players". |
 | `tools/slideshow/` | Builds slideshows from an are.na archive. |

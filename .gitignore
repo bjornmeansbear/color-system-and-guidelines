@@ -14,3 +14,6 @@ dist/
 
 # Python bytecode
 __pycache__/
+
+# Talk-deck prototype images: ClipArt ETC masks and photos, rebuilt from Dropbox
+talk-deck/images/

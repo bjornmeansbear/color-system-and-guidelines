@@ -227,7 +227,12 @@ are how he designs generally (draft, 2026-11-26, his words to come):
   dashed outline of itself, waiting to be inked).
 - **The tilted card on its pile.** A card in its own color, rotated about
   -1deg, with a cream card offset behind it instead of a drop shadow.
-  *onething* (pile), *oblique* (tilt) → *library* (book card).
+  The oldest of the signatures: it began in the lecture decks (Figma,
+  AY26–AY27, and the 2021 ghost build before them), where each click lays
+  another tilted card on the pile and the ones underneath stay in view, so
+  the pile is the argument so far. *decks* → *oblique* (tilt) → *onething*
+  (pile) → *wjavelength* (the vote page's deck of sets) → *library* (book
+  card).
 - **Objects keep their own paper and ink.** Things that stand for physical
   objects (book covers, spines, cards, stamps) keep fixed colors in dark mode,
   like the object would. *bjook* → *library*.
@@ -776,7 +781,11 @@ Two sizes of it, from onething (2026-10-07) and oblique:
   tilt — enough to belong to the pile, straight enough to read. Pivot the
   tilt near whatever must stay put (onething: `transform-origin: 25% 0`, by
   the tabs). oblique's single card runs wider (±7deg) because nothing is
-  stacked behind it.
+  stacked behind it. On a slide the pile only grows: every card keeps its
+  full tilt, earlier cards stay visible, and nothing straightens for
+  reading, because each card holds a word or an image rather than a
+  paragraph. On the web the cards come off the pile, so the one being read
+  straightens.
 
 **Stickers** are the one place a non-rectangular shape is at home: content
 that floats, like the quote card. onething's is a 24-point burst in
@@ -1202,6 +1211,21 @@ use these instead:
   paper card with an ink border (tilted a couple of degrees for a beat slide), or
   beside the photo in a split. Contrast is then just ink on paper, 13.73:1, and
   no worst-case scrim math is needed.
+- **The exception: a painting as a section's ground.** When the picture is
+  the mood of a section rather than its evidence, it can hold the whole
+  slide, under a veil of the slide's own ground color, with type set
+  straight on top. This is the move the Figma lecture decks make most
+  (AY26–AY27): one public-domain painting per section, changing when the
+  section does, and the credit always top right. Do the worst-case math
+  instead of eyeballing the veil. Pick the lowest opacity at which the
+  ground's ink still clears 4.5:1 over a pure-black pixel (dark ink) or a
+  pure-white one (light ink), then add a couple of points. In
+  `talk-deck/` that is `--veil` on each ground: paper 52%, mint 58%, sage
+  65%, mauve 66%, clay and ink 68%, olive and wine 80%, plum 84%, slate and
+  forest 90%. Light grounds let the painting show at about half strength;
+  dark ones bury it, so a painted section takes a light ground.
+  `.painted` reads `--img`, the slot `tools/commons` writes, so the credit
+  comes from the source.
 - **Multiply object photos into the ground.** A museum or product shot on white
   gets `mix-blend-mode: multiply` on the paper ground. The studio white turns
   into paper and the object stands on the page, not in a white box. Level the
@@ -1224,6 +1248,13 @@ use these instead:
 - **Page screenshots are not images.** are.na Link-block previews are often a
   screenshot of the page or a bot check. Crop the object out or skip it. Look at
   a contact sheet before any image reaches a slide.
+- **Your own screenshots aren't either.** A slide showing Acrobat or Chrome
+  with the menu bar, toolbar and window frame still on is laziness, not
+  documentation. The 2021 sustainable graphic design deck has about 15 of
+  them, and they're its weakest slides. Show the thing itself. For a book,
+  export the spread from the PDF or photograph the printed copy. For a
+  website, capture the viewport only, with no browser frame, or show a
+  detail. If the slide's point is the URL, set the URL as type.
 
 - **The slide fills the window. No letterboxing.** A fixed 16:9 stage leaves
   bars on any other screen shape. The stage is `100vw × 100vh`, and type is
@@ -1247,6 +1278,15 @@ use these instead:
   so the outline sits under the letters). Paper on ink is 13.73:1 whatever
   the photo does, and an offset outline comes before a shadow in the kit.
 
+- **One giant word breaks the canvas edges.** A single word set bigger than
+  the slide, so its letters run off the edges, reads as a full stop in the
+  talk. From the systems-thinking deck: BREAK and LUNCH (slides 49 and 71) in
+  Syne 800 at `font-size: 20cqw`, centered on brown-8. Size it in `cqw` so the
+  crop is the same on any screen, and check that the word still reads with
+  its first and last letters cut. Use it for one word that marks a change of
+  pace (a break, a section, a turn in the argument), not for a sentence.
+  Kristian picked these two slides out (2026-12-01) as the systems deck at
+  its best.
 - **A word cloud rotates faces, not colors.** On the Chair-ness deck, twelve
   words set in one face read as a sentence, and alternating bold or pink
   wasn't enough. Four libre faces in rotation (Basteleur Moonlight, Work Sans
@@ -1258,6 +1298,19 @@ Layout set for an image-led deck: `.title`, `.bleed`, `.split`, `.lineup`,
 `.repeat`, `.say`, `.list`, `.numbers`. The deck also keeps the di200 slot
 convention (missing images silent, D shows the slot and its brief) and adds A
 for a 25-second auto-advance with a pink progress bar.
+
+## Presentations: reuse before making
+
+Reduce, reuse, recycle, applied to the deck itself. Before making a slide
+or fetching an image, check what already exists: the slide library (the
+HELLO opener with its live CO₂ reading, the "Who are you & why are you
+here?" collage, People Processing Plastic, BauErden, the contact card,
+"The End!?"), the bitmap engravings already turned into masks
+(`scripts/bitmap.sh`), the Dropbox `visual-library`, the deck's are.na
+channel. A slide that has worked in one talk is a module for the next,
+and the personal talks are mostly built from them. New work goes into
+what's missing. For HTML decks this means shared slides and shared image
+caches, not copies (see NOTES.md, "slide sharing between decks").
 
 ## Presentations: sourcing, in this order
 
@@ -1322,8 +1375,58 @@ Image caches stay out of git. `chair-ness` gitignores `images/`,
 `manifest.csv` — id, title, source URL, license, `image_url_large`,
 `local_path`.
 
-The cache should be shared across projects rather than living inside one
-of them; where it lives is an open question (NOTES.md).
+The cache is shared across projects and lives in Dropbox, so it syncs to
+both computers and stays out of every repo:
+
+- **One deck's images**: `~/Library/CloudStorage/Dropbox/2 Teaching/
+  lectureScripts-files/<lecture-folder>/`. The folder name matches the deck's
+  folder in `~/Code/lectureScripts` (`lecture-systems-thinking/images/` and so
+  on).
+- **What gets reused across decks**: `~/Library/CloudStorage/Dropbox/
+  visual-library/`. Most of all `etc.usf.edu/` (about 420 engravings from
+  ClipArt ETC, as TIFFs): line-art books, plants, tools and figures, the
+  white-ground spot illustrations in the 2021 sustainable graphic design deck.
+  Most are 1-bit bitmaps (342 of them; 39 are 8-bit grayscale). In InDesign a
+  bitmap's white drops out and its black takes any swatch, so one engraving
+  serves any ground. The web equivalent is a **mask, not an image**:
+  `scripts/bitmap.sh` writes a 2000px-tall PNG with the engraving in the
+  alpha channel, and CSS supplies the ink:
+  `background-color: var(--yellow-3); mask: var(--mask-oak) center /
+  contain no-repeat`. Never a JPG (the white would come along), never the
+  TIFF. **Never `mask: url(oak.png)` either.** Browsers fetch mask images
+  under CORS, so a deck opened from disk shows nothing where the engraving
+  should be. That's how a projected deck gets opened, so it fails in the
+  room. `bitmap.sh` also writes `masks.css` with each PNG inlined as a data
+  URL in a `--mask-<name>` property. Link that file and it works
+  double-clicked. Found 2026-12-01: the prototype only rendered in a test
+  browser with file access turned on.
+  Grayscale sources mask the same way, with their mid-tones as partial
+  transparency. Tested 2026-12-01 in brown-9 on white-1, yellow-3 on
+  green-6, pink-3 on brown-9, and white-1 on gray-6.
+  **`visual-library/BM patterns/`** holds the 1-bit grounds that get reused:
+  `everything-is-connected.tif` (the warped triangle mesh behind the 2021
+  deck's section breaks, 25000 × 37167; crop the full width from the top to
+  16:9). The mesh is Kristian's own ink drawing, made for "Everything Is
+  Connected" in his 2009 MFA thesis. The master files are in `Dropbox/2
+  Teaching/z Misc/5 Spring 2009/1 GDMFA/1 Thesis Melange/10 Everything is
+  connected/Triangles/`: the scan (`triangles_big_orig.tif`), the 1-bit
+  crop (`triangles_big_crop_BM.tif`, 16063 × 23875) and the InDesign file.
+  It's his, so no license limits and no credit line. Also in the folder: `woodgrain-drawn.tif`, `VoronoiGrid.tif` (too detailed at full
+  size; a center crop at 50% reads), chickenwire, stripes and halftone
+  vignettes. Same treatment as the engravings, with `mask-size: cover` so a
+  pattern fills its frame instead of fitting inside it.
+  **`visual-library/PPSigns-and-Symbols/`** holds 962 1-bit TIFFs, named by
+  book page and quadrant (`SS014TL` = page 14, top left), almost certainly
+  from The Pepin Press *Signs & Symbols* CD. It covers alchemical and
+  planetary glyphs, runes, crosses, stars, arrows, technical symbols, Japanese
+  *mon*, tomoe, zodiac engravings, month banners, trade emblems, heraldry,
+  sports pictograms, road and hazard signs, and pointing hands. Masks like
+  the rest. Confirm Pepin's terms before any commercial use. The frets and
+  crests include hooked-cross forms, and the heraldry includes imperial
+  eagles: choose those deliberately.
+  ClipArt ETC's terms are not public domain: free for non-commercial
+  educational use, up to 50 items per project, with credit. Teaching decks
+  qualify. Anything sold or published commercially needs a different source.
 
 ## PDF generation: Markdown → pandoc → WeasyPrint
 
@@ -1821,6 +1924,9 @@ principle:**
   "vary project to project, license is the constant" ethos as the kit's
   typography rules, applied within a single deck instead of across
   projects.
+- **Not Belgika** (OSP, OFL). Kristian doesn't like it and sees no reason to
+  use it in his decks (2026-12-01). It stays in the library in case a project
+  has a conceptual reason for it someday.
 - All-caps for short punchy labels; word-level color-highlighting for key
   terms within a longer line.
 - Two color modes recur, not blended on one slide: full-color photo

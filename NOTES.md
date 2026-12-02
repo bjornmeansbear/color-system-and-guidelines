@@ -318,18 +318,33 @@ before starting a session, not just written to at the end of one.
   blueprint lanes with an accented dashed line of visibility, built one lane
   per slide) and `.margin` (an object box shrinking across a three-frame
   build). Open: are those archetypes, or one-lecture diagrams?
+  Strongest evidence so far (2026-12-01): "What Is Sustainable Graphic
+  Design" (2021, 157 slides, are.na `what-is-sustainable-graphic-design-2021`),
+  which Kristian calls maybe his peak deck. It runs on about eight recurring
+  moves, listed in the 2026-12-01 changelog. Its lesson is that the layouts
+  vary freely while two things stay fixed: the section divider and the ground
+  palette.
+  The AY26–AY27 Figma decks (2026-12-01 changelog) agree: the fixed parts are
+  a section's ground image and its credit slot, the opener and the closer.
+  The variety comes from one build, the tilted-card pile, more than from
+  layouts. So the "closed set" may be better as a short list of fixed parts
+  (opener, section ground, card pile, giant word, closer) than as a list of
+  templates. Everything outside those parts stays open. He confirmed
+  (2026-12-01) that chair-ness's persistent header and footer and the
+  sliced painting strips were moves made for those talks' ideas, and he
+  wants new moves invented when a lecture's content calls for one. So the
+  fixed parts are a floor, not a ceiling. A new move is judged by whether
+  it carries that talk's argument, and one that proves itself goes into
+  the talk-deck as an option, not into every deck.
 - **Deck archive pending.** Kristian is selecting ~8 favorite decks
   (Figma exports and old PDFs) as evidence for the Presentations rules —
   PDFs, one per deck, year in the filename, with a note on which he'd
   actually defend. To extract: layout archetypes and how many recur,
   words per slide over time, image treatment, type-size clustering, and
   whether the aphoristic register is consistent or grown into. Until
-  this lands, every Presentations rule rests on a single deck.
-- **Where the shared image cache lives.** RULES.md "Presentations: local
-  files, never hotlinks" says the cache should be shared across projects
-  rather than nested in one, but not where. `~/Media/commons/<channel-
-  slug>/` was proposed (outside any repo, backed up, symlinked or
-  build-resolved into each project). Kristian's call.
+  this lands, every Presentations rule rests on a single deck. First one
+  in (2026-12-01): the 2021 sustainable graphic design lecture, as
+  one-image-per-slide on are.na.
 - **Do museum picks get pushed back to are.na?** The sourcing cascade
   searches are.na first, then museum APIs. If a museum pick is written
   back into an are.na channel, step 1 compounds — every choice makes the
@@ -371,6 +386,204 @@ before starting a session, not just written to at the end of one.
   skipped under `prefers-reduced-motion`. See RULES.md "Motion".
 
 ## Changelog
+
+### 2026-12-01
+- **Three of the Figma findings, confirmed by him.**
+  - The tilted-card pile is "a real trope": it's also in oblique, onething,
+    and the Wjavelength vote page. RULES.md "The tilted card on its pile"
+    now names the decks as its oldest source. "Rotation as an accent" now
+    says how a slide pile differs: it only grows, and nothing straightens.
+  - Painted section grounds: yes, as whole-slide images with enough veil to
+    set type on top. Added `.painted` and a per-ground `--veil` to
+    `talk-deck/`, using worst-case AA math (RULES.md "featuring images", the
+    exception). The test slide is Homer's *The Herring Net*, 1885 (AIC,
+    public domain). On a paper ground at 52% it reads well.
+  - Reuse is a principle: "reduce, reuse, recycle… reuse slides, bitmap
+    images, etc." New RULES.md section "Presentations: reuse before
+    making".
+  - Section numbering in frame names is only for keeping the file
+    organized, not a design move.
+- **The moves, first used in a real deck: the Kean Type II talk**
+  (`lectureScripts/lecture-professional-practice/020261202-Kean-Wjerk/
+  kean-deck.html`, outline-driven). There they are three outline keys:
+  - `pile: name` stacks images as tilted cards that stay: art-school
+    photos, paintings, band work, *HR Insights* spreads, PPP, teaching.
+  - `paint:` puts the Light-Space Modulator under the opener and the
+    closer, on paper at a 52% veil.
+  - `giant:` sets one word (PROTOTYPING, PATTERNS).
+
+  The giant word's size is measured, not guessed: center it on the slide
+  (`left/top: 50%; translate: -50% -50%`), because a grid-centered word
+  that overflows sticks out on the right only. Size it by letter count.
+  League Gothic caps run about 0.33em a letter, so `330 / n` units of the
+  16:9 width runs about 110%, losing half a letter at each edge. 380/n
+  lost whole letters; 274/n stayed inside the frame. Rotate it −8deg
+  (the accent tilt).
+- **Open: painted slides and `data-over`.** `.slide.is-current[data-over]`
+  replaces the background, so a painted slide that lands over another loses
+  its painting. Decide on a real deck whether a painted section uses
+  `data-over` at all.
+- **Deck archive, first entry: "What Is Sustainable Graphic Design" (2021).**
+  157 slides, as given 2021-04-14. Slides 1–127 are the talk ("THE END?").
+  128–157 are spare assets and alternate slides. Read from contact sheets.
+  The recurring moves, most-used first:
+  1. **Statement or quote on a colored ground**, with a duotone image ghosted
+     behind it (about 25). The grounds are sage, olive, slate, mauve and
+     terracotta, and the type is yellow-green or ink. The attribution is a
+     small-caps line under an em dash.
+  2. **A section divider, the same every time**: a black triangulated mesh on
+     white, about 10 of them in 127 slides. It's the deck's metronome. Each
+     one is followed by a section title.
+  3. **Section titles in mixed faces, often rotated** ("Picturing
+     Sustainabilitist Aesthetics", "Defining Sustainable Graphic Design",
+     "Signs Signaling Sustainability"). The title stays ghosted as the
+     ground of the slides that follow.
+  4. **Ghost builds**: each slide keeps the one before it faded underneath,
+     and a new card lands on top, offset (slides 83–92, 49–50). The card
+     stack is how the argument moves, with continuity carried by layers
+     rather than by transitions.
+  5. **Full-bleed photo with a bold caption** at bottom-left (project credits,
+     the speaker slide).
+  6. **One word set again and again**: "Sustainable" in six faces, one per
+     slide, on white (56–61). This is the "repetition is a layout" rule
+     ahead of its time.
+  7. **Diagrams**: Venns that build (2, 8–10), the futures cone, a process
+     map.
+  8. **Documentation**: book spreads and project photos, many of them raw
+     Acrobat or Chrome screenshots with the menu bar showing (73–77,
+     113–121). This is the weakest material. Kristian: "that's sort of
+     laziness." It's now a rule in RULES.md: "Your own screenshots aren't
+     either."
+  Against the current rules: every slide carries color or image to all four
+  edges, which agrees with "Full-bleed is a hard rule for talk decks". The
+  ground palette is a muted, earthy set, not the Wjerk ramps. Typefaces
+  change from slide to slide, while ground and divider hold steady, so the
+  variety lives in the faces, not the layout grid. That's an answer to "one deck should
+  not read as five decks": the fixed parts are the divider and the grounds,
+  not a short list of templates.
+- **The AY26–AY27 Figma decks, read.** File "AY26 – AY27 Lectures and
+  Presentations": 21 decks, about 1,700 frames, sampled at 6–12 slides each
+  (about 140 renders). The "FEC: Feb 13 Strategic Plan" page is diagrams, not
+  slides. What recurs, most-used first:
+  1. **The tilted-card pile.** The most common build in the file. A statement
+     sits on a card, a rectangle a few degrees off square. Each click adds
+     another card on top, slightly rotated and offset, and the cards underneath
+     stay visible ("PDFs", then "Portable Document Format", then "Encapsulate
+     ALL…"; AlphaSignal, ParaSignal, InfraSignal; the DI co-major cards). The
+     Figma frames are literally copies with one more rectangle each. It's the
+     2021 ghost build without the fade: the pile *is* the argument so far.
+  2. **A public-domain painting as the ground, with its credit always in the
+     same place.** Rawpixel CC0 engravings and paintings (Kandinsky, Munch,
+     Korin textiles, Library of Congress photos) go full-bleed, usually under a
+     full-frame tint rectangle. The credit is a text box at the same spot on
+     every slide (top right, about a quarter of the width). One image holds a
+     whole section, then changes when the section does.
+  3. **Slides numbered by section.** Frames are named 000, 100–105, 200–203,
+     300–311, 400–407: hundreds for the section, units for the slide. This is
+     only how he keeps the file organized while working. The audience never
+     sees it, so it isn't a design move.
+  4. **A slide library reused across talks.** The personal talks (K "Life and
+     Times", HAM, PPP, CMP, Hopkins, Copyright) share whole slides: the HELLO
+     opener, the "Who are you & why are you here?" poster collage, People
+     Processing Plastic, BauErden, the contact card. They are modules, copied
+     from deck to deck.
+  5. **The HELLO opener carries live data**: current CO₂ in ppm, against 350 ppm
+     ("safe") and the readings a year and ten years earlier. The reading is
+     updated each time (424.81, 426.08, 428.62, 430.93). There's a HALLO
+     variant too. Closers are fixed as well: "The End!?" over a strip collage,
+     or a THANKS / contact card on dark with the same text ghosted behind it.
+  6. **One giant word, often rotated, breaking the edges**: Peirce, Myth!,
+     SEMIOTICS!, GNU, Designers, PIXELS, cat-ness. This confirms the systems
+     deck's BREAK/LUNCH move as a habit of long standing, not a one-off.
+  7. **Persistent navigation** (chair-ness only, the newest): a FORM / CONTENT /
+     CONTEXT header and a SOLID → LIQUID footer, with the current part lit.
+     The talk's structure stays on screen.
+  8. **Slice and offset**: one painting repeated as clipped vertical strips at
+     different offsets ("Mending the Nets", the FEC faculty-meeting decks), and
+     strip collages behind the closers.
+  9. Smaller moves: hand-drawn loops and arrows over cutout objects (the
+     Form/Content/Context Venns), before/after pairs ("1940s / Now…"), an
+     engraving diagram (book → arrow → book), a quadrant of four labeled
+     options, and printed matter photographed in the hand.
+  Weak spots, the same as 2021: web pages screenshotted (Creative Commons
+  license page, Fresh Press site), and one slide still shows a font label
+  ("SportingGrotesque-Bold"). Websites wait for a real case: the next
+  time a talk needs to show one, solve it there (he agreed, 2026-12-01).
+  Genres in this file: lectures (semiotics,
+  futures, file types), personal and portfolio talks built from the slide
+  library, institutional decks (DI co-majors, degree plan, faculty meetings:
+  paintings plus card piles), and one workshop (Risograph).
+  For the HTML side, the gaps against `talk-deck/` are: the card pile (cards
+  that stay, rotated), an image ground for a whole section with a fixed
+  credit slot, a way to share slides between decks, the live-data opener,
+  persistent navigation, and the strip slice.
+- **Where the shared image cache lives: Dropbox, decided.** Each deck's
+  images go in `Dropbox/2 Teaching/lectureScripts-files/<lecture-folder>/`,
+  next to the repo rather than inside it. Reusable stock lives in
+  `Dropbox/visual-library/`, mainly `etc.usf.edu/` (ClipArt ETC engravings,
+  TIFF). That replaces the `~/Media/commons/` proposal. Recorded in RULES.md
+  "Presentations: local files, never hotlinks", along with ClipArt ETC's
+  50-items, non-commercial, credit terms. Still open: how a deck build
+  resolves those paths (symlink, a copy step, or a path setting), and
+  whether the other sources in `visual-library` (RawPixel, Noun Project,
+  BigStock, CreativeMarket) need license notes of their own.
+- **Talk-deck prototype: `talk-deck/index.html`.** It's the HTML/CSS
+  version of the 2021 deck's moves: frames placed on a 12 × 8 grid and
+  allowed to overlap (the InDesign way of working; Kristian finds Figma
+  weaker at overlapping layouts and fiddly type), click-by-click card builds
+  with an offset block, `data-over` ghosting (the slide underneath shows
+  through the new ground at 20%), one generated mesh for every section
+  break, engraving masks, and grounds whose type pairings are all
+  contrast-checked (6.56:1 and up). Sample text from the 2021 deck. Found
+  on the way: kit.css already has `.divider` (an `hr` rule with margins),
+  so the deck's is `.section-break`.
+  **Three genres, not two** (Kristian): (1) the simple unattended slideshow
+  (chair-ness projections, Wjall), (2) the talk decks lectureScripts builds
+  now, which come out type-heavy, and (3) this one: image- and
+  graphics-heavy, layered, with the storyline built alongside the lecture.
+  What makes the 2021 deck his peak is "how much it focuses on images,
+  layering, building a storyline along with the lecture". Open: does (3)
+  replace (2) as the default talk deck, or sit beside it? And should the
+  "closed set of layouts" rule apply to (2) only?
+  The Figma file "AY26 – AY27 Lectures and Presentations" has since been
+  read (two entries up).
+- **How the HTML decks were made (looked up 2026-12-01).** There's no shared
+  template or generator. Each deck is one hand-built HTML file, made in
+  Claude sessions in its own repo, and each started as a copy of the one
+  before (DI200 wk1 → wk2 → wk4 → wk5 → systems share the same
+  section-ground comment block). What guided them: this repo's RULES.md
+  (through the bjorn-design skill and a lectureScripts memory that says
+  slide rules live here, not in a SLIDE-STYLE.md), a lectureScripts memory
+  that DI200 decks must be dark, and the habit of keeping dated
+  `YYYYMMDDHHMM-` copies (chair-ness has 20+). Tools: kit tokens pasted
+  into each file (`drift.py` fixed the stale pinks 2026-10-26),
+  `contrast.py` (the ratios in each header), `figma-slides.py` in
+  lectureScripts (Figma page to markdown), and `fetch_arena`/`commons` for
+  images. All seven load their fonts from Google Fonts, which breaks the
+  self-host and no-hotlink rules. Kristian on which decks are working:
+  "the chairness and the systems thinking decks are really starting to get
+  somewhere."
+- **The 2021 mesh found:** `Dropbox/visual-library/BM patterns/
+  everything-is-connected.tif`. It traces back to Kristian's own ink
+  drawing for "Everything Is Connected" (2009 MFA thesis; masters in the
+  thesis folder, see RULES.md). So it's a mark of his from 2009 to 2021,
+  not stock. The prototype's section breaks now use it
+  (full width from the top, 16:9, 2400 × 1350 mask) instead of a generated
+  stand-in. Also added from that folder: `woodgrain-drawn.tif` (Kristian
+  has used it a lot; a tint behind the handshake slide) and a 50% center
+  crop of `VoronoiGrid.tif`, which he finds too detailed at full size. The
+  crop is made but not used in the deck yet.
+- **PPSigns-and-Symbols: 962 bitmap symbols** ("a folder of wonder").
+  Contents are summarized in RULES.md under "Presentations: local files,
+  never hotlinks". Open: the Pepin Press license terms (not checked), and
+  whether a contact sheet of the folder should live in Dropbox beside it so
+  picking a symbol doesn't mean opening 962 TIFFs.
+- **Engravings are masks, not images.** Kristian's InDesign practice: the
+  ClipArt ETC TIFFs are bitmaps, so white drops out and the black takes any
+  swatch. The web equivalent is a CSS `mask` over a `background-color`. The
+  new `scripts/bitmap.sh` turns a TIFF into a 2000px PNG with the engraving
+  in the alpha channel. Tested in four kit pairings; see RULES.md
+  "Presentations: local files, never hotlinks".
 
 ### 2026-11-30
 - **Wjavelength: why "Most liked" stayed empty, and the fix.** 214 votes had

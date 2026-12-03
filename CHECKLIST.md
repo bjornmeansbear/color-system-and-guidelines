@@ -70,6 +70,9 @@ If Purpose takes more than one sentence, it's two projects.
 - [ ] Brief still true? If the project drifted, update the brief or pull it back.
 - [ ] Keyboard only: everything reachable, focus always visible.
 - [ ] Screen reader: reads in a sensible order.
+- [ ] No state shown by color alone: every error, status and selection has a word or shape too ("States and errors").
+- [ ] Forms: submit with everything empty. A summary at the top, a message under each field, focus lands on the summary.
+- [ ] No disabled buttons. Anything that can't act says why, at full contrast.
 - [ ] `scripts/contrast.py` passes every pair, light and dark.
 - [ ] `scripts/drift.py`: no stale pasted colors.
 - [ ] Phone, slow connection: loads and makes sense.

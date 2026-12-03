@@ -387,6 +387,28 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-02
+- **Accessibility beyond contrast, from Anna E. Cook's Config 2021 talk**
+  ("Auditing design systems for accessibility", Figma community file).
+  The system's contrast work was already well ahead of the talk. What it
+  added was everything else. New RULES.md sections:
+  - "States and errors: never by color alone." Measured while writing it:
+    `--color-danger` against `--color-accent` is 1.13:1 in dark mode
+    (`red-3` / `pink-3`) and 1.64:1 in light (`red-6` / `pink-5`), so
+    error red and link pink differ by hue only. Adds the status-icon
+    labelling rule and a two-layer form error pattern (summary at the
+    top, message under each field).
+  - Disabled states, decided by Kristian: don't disable, explain.
+    Buttons stay live and say what's missing. A control that truly can't
+    act keeps full contrast, a dashed border and a reason in text.
+  - "Auditing: one card per finding" (component, criterion, measured,
+    impact, fix), plus Cook's list of what to check besides contrast.
+  - CHECKLIST.md "Before shipping" gets three matching boxes.
+- **Not yet checked:** whether existing projects (di200-fieldnotes'
+  forms, a.wjerk.shop search, onething) disable buttons or show any
+  state by color alone. Audit them in the new card format when next in
+  those repos.
+
 ### 2026-12-01
 - **Three of the Figma findings, confirmed by him.**
   - The tilted-card pile is "a real trope": it's also in oblique, onething,

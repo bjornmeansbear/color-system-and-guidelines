@@ -487,6 +487,70 @@ Pair a ground word from anywhere with an accent word from anywhere:
 
 **Placeholder text is set, never left to the browser.** Chrome’s default placeholder gray (`#757575`) is 4.35:1 on `white-0`, just under AA. Set `::placeholder` to the ink at 70% opacity, the same tone as figure captions: 5.33:1. Found building a.wjerk.shop’s works.html search box (2026-10-29).
 
+## States and errors: never by color alone
+
+Contrast is one guideline of many. A state or status (error, warning,
+success, selected, required) is always carried by a word or a shape as
+well as a color (WCAG 1.4.1). Measured reason, in this kit: in dark mode
+`--color-danger` (`red-3`) against `--color-accent` (`pink-3`) is 1.13:1,
+and in light mode (`red-6` against `pink-5`) it's 1.64:1. For anyone who
+doesn't see the hue, a pink link and a red error are the same mark.
+
+**Status icons say what they mean.** An icon that carries the status
+gets a text alternative naming it (`aria-label="Error"`, or `alt="Error"`
+on an image), not its shape ("red circle"). When a visible word next to it
+already says it ("Error: city is required"), the icon is decoration:
+`aria-hidden="true"`, so it isn't read twice. Prefer the visible word.
+
+**Form errors come in two layers.** On a failed submit:
+
+1. **A summary at the top of the form.** A short heading ("Fix 3 things
+   before sending"), then a list, each item a link to its field. Move
+   focus to the summary (`tabindex="-1"`) so screen readers read it and
+   keyboard users start there. Drawn the system way: a solid
+   `--color-danger` border, `--color-danger-bg` ground, no radius, no
+   shadow.
+2. **A message under each field.** Icon plus a sentence that says how to
+   fix it ("Enter a city"), tied to the input with `aria-describedby`,
+   and the input marked `aria-invalid="true"`. The field's border gets
+   thicker as well as turning red, so the change shows without hue.
+
+Validate on submit or on leaving a field, never on every keystroke.
+Messages clear as each field is fixed. Pattern from Anna E. Cook,
+"Auditing design systems for accessibility" (Config 2021).
+
+**Don't disable; explain.** Buttons stay live. Pressing submit early
+shows the error summary saying what's missing, instead of a greyed button
+that gives no reason. WCAG exempts disabled controls from contrast, and
+that exemption is how faint, unexplained buttons get shipped. Where a
+control truly can't act (a sold-out size), it keeps full contrast (label
+4.5:1, edge 3:1), shows it with a dashed border, says why in text, and
+uses `aria-disabled="true"` rather than `disabled`, so it stays
+focusable and its reason can be read. Kristian, 2026-12-02.
+
+## Auditing: one card per finding
+
+When auditing a project or a component against WCAG, follow Cook's
+three steps. Pick the scope (one component, a group, a theme, or the
+whole site). Capture every place it exists (Figma, code, live page),
+because they drift apart. Then cross-reference them into an inventory.
+Each finding is logged the same way, so findings can be compared and
+fixed in order:
+
+- **Component**: what and where (`oblique` nav link).
+- **Criterion**: WCAG number, name and level (1.4.11 Non-text Contrast, AA).
+- **Measured**: the number, from `scripts/contrast.py` or a tool, quoted.
+- **Impact**: who it stops and how badly (Blocking, Serious, Minor).
+- **Fix**: the change, and which repo it belongs in.
+
+Contrast is the easiest to measure and the least of it. Also walk the
+rest of Cook's list: copy and readability, headings and page titles,
+link purpose, hover and focus states, forms, layout and reflow, media
+(captions, alt text), tab order and skip links, timing, and type.
+Automated checkers catch some of it; keyboard and screen reader passes
+catch the rest. Full list: the
+[WCAG quick reference](https://www.w3.org/WAI/WCAG22/quickref/).
+
 ## Viewer settings: theirs to set, always honored
 
 The style is the designer's call: colors, type, mood, and whether a page is

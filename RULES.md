@@ -1546,8 +1546,9 @@ Books are built by Bjook, which lives in its own repo, `~/Code/bjook`
 sibling of the `print/` pipeline with the same engine (WeasyPrint) and the
 same reasons: plain text in git, a design that is a CSS file, a rebuild in
 seconds. `kind` in `book.toml` picks the kind of book: `poems` (the
-default), `paper`, a newspaper, and `shelf`, a catalog drawn as spines
-(both below). Like every other project it
+default), `paper`, a newspaper, `shelf`, a catalog drawn as spines, and
+`essays`, chapters whose typesetting is computed from their own prose
+(all three below). Like every other project it
 copies `kit.css` rather than linking here. The rules for books stay in this
 file.
 
@@ -1876,6 +1877,78 @@ the MICA riso.
   gold ink on black paper, mastered black on white; what's white on the
   master is the paper showing. Thin rules go a little heavier (0.6pt)
   for a pale ink on a dark paper.
+
+### Essays (`kind = "essays"`): content picks the typesetting, not a person
+
+Chapters whose typesetting is computed from each chapter's own prose, not
+chosen per chapter by hand. First built as its own standalone pipeline
+against `lectureScripts/booklet-new-design-commons` (nine essays on
+tools, culture and ecology as commons) before the shared bjook machinery
+(fonts, `@page`/margin boxes, the preview, snapshots) made it worth
+folding in as a fourth kind. Unlike poems, essays lean on pandoc for real
+prose — footnotes, blockquotes, tables.
+
+The brief this answers: *typeface and page template should shift chapter
+to chapter, driven by the content itself.* First attempt made every
+numeric property continuous — leading, margin, indent, all lerped between
+two invented endpoints per chapter. Wrong in a specific way: a continuous
+dial only ever produces dial-sized differences. Turning a knob doesn't
+make a different machine. What reads as *meaningfully* different is a
+different **system** — different grid logic, different alignment,
+different relationship between type and page — so the top-level choice
+has to be discrete, and it isn't invented:
+
+- **Manutius** (the Aldine press, Venice, ~1495-1515): justified,
+  hyphenated, tight, serif, single narrow column, a rubricated accent
+  standing in for the hand-colored capitals Aldus's printers left space
+  for. The default — most essay writing is discursive, citation-or-
+  quotation-leaning prose.
+- **Brockmann** (Swiss International Typographic Style — Emil Ruder,
+  Josef Müller-Brockmann, ~1950s-60s): strict grid, flush-left
+  ragged-right — Ruder and Müller-Brockmann both argued justification
+  distorts natural word rhythm, not a fallback choice — sans-serif only,
+  hierarchy from weight alone, a large grid-module numeral as the one
+  structural flourish. Picked when a chapter's instructional-label
+  density outscores its apparatus (footnote + quotation) density.
+
+Five metrics, computed from each chapter's text and normalized against
+the book's own range (not fixed thresholds — the same essay reads
+differently depending what else is in the book with it), decide the
+template and then modulate *within* it:
+
+- **Direct address** (second-person pronoun + question density) → the
+  Manutius h1 rule weight, within-template only.
+- **Sentence rhythm** (average sentence length) → leading; in Brockmann,
+  also the exact paragraph gap (one full line-height, so a paragraph
+  break reads as a real line-return, never a sliver of space — indent
+  and inter-paragraph margin are two different, mutually exclusive ways
+  of marking a new paragraph, not two ends of a dial, and blending them
+  continuously leaves *both* a partial indent and a partial gap at any
+  point between the extremes, which is neither convention).
+- **Chapter length** (word count) → title size.
+- **Instructional density** (`**Bold-lead**` paragraphs per 1000 words)
+  → half the template decision, and within Manutius, the accent color on
+  that leading bold phrase.
+- **Apparatus density** (footnotes + blockquote share) → the other half
+  of the template decision, and within Manutius, outer margin width —
+  Tufte-style space reserved for citation/marginalia, not filled in yet,
+  on the chapters that lean on outside material.
+
+Recurring ideas across chapters (`themes.txt`) get linked back to the
+chapter they started in, once per later chapter — not every repeat, one
+nod per chapter is a signal, ten is noise — with the actual printed page
+number computed at render time via WeasyPrint's `target-counter()`, same
+mechanism as the table of contents.
+
+What this deliberately doesn't do: invent a typeface pairing (the kit's
+OFL-only, self-hosted rule applies here too — Manutius/Brockmann
+differentiate through weight, spacing, margin and column, not by
+swapping in unlicensed display faces); auto-resolve a chapter whose
+`status: canonical-elsewhere` flags an unresolved editorial decision
+about which draft wins (render a placeholder naming where the real text
+lives instead); or hand-pick a chapter's numbers when they look wrong
+(fix why the text scores that way, or move the lerp bounds — don't
+special-case one file).
 
 ## Slideshows / unattended players
 

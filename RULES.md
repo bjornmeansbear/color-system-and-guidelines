@@ -2318,6 +2318,52 @@ the real heading.
 Not borrowed from the source: its emoji ("Tells") and its pure black on
 white (the kit's ground is cream and ink).
 
+## Layout: stacked sheets (candidate, not shipped)
+
+Drafted 2026-12-02. For wide screens. Each sheet is one level, broad to
+specific, and each leaves an edge showing. Source: post.design.
+
+**Use it when levels nest.** Map, then kind, then page. Three at most.
+For two columns that talk side by side, use "the spread" instead.
+
+- Depth means specificity, not click history.
+- Each edge is a real link or button with a visible label, 44px or wider,
+  with the kit focus ring.
+- One ground for every sheet. Square corners. An ink rule marks the edge.
+  No shadow.
+- No motion required. Any transition is off under reduced motion.
+- HTML order is phone order. On a phone, edges become top tabs.
+- Static first: one page per level, plain links, no client JavaScript.
+
+**Huge heads: ASK ME.** Liked on post.design. Open: (a) stay at
+`--text-3xl`; (b) add one display rung on the 6px grid; (c) `clamp()` for
+sheet titles only.
+
+## Notes: marked by kind (candidate, not shipped)
+
+A highlighted phrase says there is more, and what sort. The mark and its
+note share a color. Reuses the kind tints in "Color: tints behind text".
+
+| Kind | Mark fill | Note rule | Label | The note shows |
+|---|---|---|---|---|
+| Someone else's words | yellow-2 | yellow-6 | Quote | quote, who, source |
+| A thing | cornflower-2 | cornflower-6 | Object | image, maker, year, material |
+| A person | orange-2 | orange-6 | Person | name, one line, links |
+| A definition | gray-2 | gray-6 | Term | one or two sentences |
+
+- Your own pages are plain underlined links. Color is for what was brought in.
+- Color never carries the kind alone. The note has a written label, and the
+  mark has the same label in its accessible name.
+- Four kinds is the ceiling.
+- Wide screen: the note sits in the margin. Phone: a sheet from the bottom.
+- Opens by tap, click or keyboard, never hover alone. Esc closes it.
+- Try the native `popover` attribute first (no script). Every note links to
+  its full page.
+
+Measured (`scripts/contrast.py`), light mode: `--wjerk-black` on the fills,
+yellow 10.06, cornflower 9.81, orange 9.44, gray 10.04. Step-6 rules on
+`--wjerk-white`: 7.20, 7.38, 7.71, 7.34. Dark mode: not yet measured.
+
 ## Navigation: one bar, grouped, a second row for the group
 
 An app with more than a few pages gets one site-wide bar in the layout, not

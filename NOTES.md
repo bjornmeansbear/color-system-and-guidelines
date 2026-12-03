@@ -387,6 +387,15 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-03
+- **Two candidate rules from the Bjornpaedia work, not shipped.**
+  RULES.md "Layout: stacked sheets" (from post.design: broad to specific,
+  three sheets at most, an edge left showing, static first) and "Notes:
+  marked by kind" (quote, object, person and term, each with its own tint,
+  never by color alone). Drafted 2026-12-02 in a handoff. Huge heads stay
+  ASK ME. Dark-mode contrast for the kind tints is not measured yet. The
+  brief, the reference and the static-or-live decision went to wjerk-notes.
+
 ### 2026-12-02
 - **Accessibility beyond contrast, from Anna E. Cook's Config 2021 talk**
   ("Auditing design systems for accessibility", Figma community file).

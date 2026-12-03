@@ -1932,7 +1932,12 @@ template and then modulate *within* it:
 - **Apparatus density** (footnotes + blockquote share) → the other half
   of the template decision, and within Manutius, outer margin width —
   Tufte-style space reserved for citation/marginalia, not filled in yet,
-  on the chapters that lean on outside material.
+  on the chapters that lean on outside material. The widening is added
+  to the book's own `[page] outside` margin (0 to 0.6in), never an
+  absolute width, so the same rule holds on a 6×9 booklet and an
+  8.5×11 collected volume. On a letter page the base margin itself has
+  to be wide (1.75in in `lectureScripts/books/encyclopedia`) or a single
+  Manutius column runs to ~100 characters.
 
 Recurring ideas across chapters (`themes.txt`) get linked back to the
 chapter they started in, once per later chapter — not every repeat, one

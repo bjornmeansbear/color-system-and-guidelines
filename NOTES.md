@@ -388,6 +388,19 @@ before starting a session, not just written to at the end of one.
 ## Changelog
 
 ### 2026-12-03
+- **Bjook essays can collect files that were never chapters.** Tested on
+  `lectureScripts/books/encyclopedia`: 25 lecture scripts and workshop
+  pages, read in place from their own folders, 8.5×11, 186 pages, 7
+  Brockmann / 18 Manutius. A title falls back to the file's top `#`
+  heading; `order.txt` takes paths with spaces and `part: Name` lines;
+  same-named files (`compiled-from-tiddlers.md`) no longer collide. The
+  apparatus margin is now added to `[page] outside` instead of being an
+  absolute width tuned for 6×9 (RULES.md, Essays). Fixes found on the
+  way: a note cited twice is two notes in pandoc's output, so the per-chapter
+  count now counts references; labels with dots (`[^BIG.DK]`) are scoped.
+  Also: chapter kickers no longer take the paragraph indent, note numbers
+  don't open the leading, and the Notes pages get their own running head.
+  Open: the Introduction of A New Design Commons prints as "Chapter 1".
 - **Wjerk Design Systems, a field guide to this repo as a Bjook essays
   book** (`~/Code/wjerk-design-systems`, not yet in git). Thirteen
   chapters distilled from RULES.md, each with drawn examples: swatches,

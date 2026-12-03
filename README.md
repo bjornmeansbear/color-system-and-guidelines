@@ -1,4 +1,5 @@
-# color-system-and-guidelines
+# Wjavelength
+## color-system-and-guidelines (Wjerk's Color Systems and Design Guidelines)
 
 The design system for all my projects (OOKB, Wjerk, and the rest): color,
 type, layout, print and presentations, in one place so each new project

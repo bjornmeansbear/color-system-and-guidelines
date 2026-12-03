@@ -388,6 +388,23 @@ before starting a session, not just written to at the end of one.
 ## Changelog
 
 ### 2026-12-03
+- **Wjerk Design Systems, a field guide to this repo as a Bjook essays
+  book** (`~/Code/wjerk-design-systems`, not yet in git). Thirteen
+  chapters distilled from RULES.md, each with drawn examples: swatches,
+  measured pairs, type specimens named in themselves, the stamp, the pile,
+  ink-ruled controls, the error summary. Every ratio printed in it was
+  measured with `contrast.py`. First edition 2026-12-03, from commit
+  2bbaada; 44 pages, 9 Brockmann / 4 Manutius chapters. Correction found
+  on the way: `gray-5` on the White is 4.40:1 today; the 4.35:1 quoted
+  for the muted token is `#757575`, or gray-5 on an older ground.
+- **Bjook essays: editions dated by their source, and three fixes.**
+  RULES.md "Essays": `[essays] source`/`date`, `{date}`/`{commit}`, the
+  dated PDF name; metrics now ignore markup. Fixed in `~/Code/bjook`
+  (uncommitted): `space_dashes` no longer touches `<code>`/`<pre>` (it
+  turned `--color-accent` into an en dash in every kind); footnote
+  grouping matches pandoc 3's `<section id="footnotes">` (it had silently
+  done nothing, so no Notes heading or per-chapter groups); pandoc's ↩
+  back-links are hidden in print.
 - **Two candidate rules from the Bjornpaedia work, not shipped.**
   RULES.md "Layout: stacked sheets" (from post.design: broad to specific,
   three sheets at most, an edge left showing, static first) and "Notes:

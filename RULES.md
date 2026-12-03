@@ -1950,6 +1950,22 @@ lives instead); or hand-pick a chapter's numbers when they look wrong
 (fix why the text scores that way, or move the lerp bounds — don't
 special-case one file).
 
+**A book drawn from a source that keeps changing is dated by its
+source.** `[essays] source` names the git repo the book is drawn from;
+the edition's date is that repo's last commit (or `[essays] date` by
+hand). The date sits under the author on the title page, `{date}` and
+`{commit}` fill in anywhere in a chapter, and the PDF is named
+`<slug>-<date>.pdf`, so editions sit side by side instead of overwriting
+each other. Same idea as *A Library* carrying the date of its catalog.
+First used for *Wjerk Design Systems* (`~/Code/wjerk-design-systems`),
+the field guide to this file, drawn from this repo (2026-12-03).
+
+**Examples in a chapter don't count as its prose.** The five metrics
+read the chapter with fenced code, HTML tags and inline code taken out;
+an example's visible text stays in. Before this, a chapter of drawn
+swatches and specimens scored as 38-word sentences of markup
+(2026-12-03).
+
 ## Slideshows / unattended players
 
 Auto-advancing decks meant to run unattended for hours (a gallery

@@ -6,10 +6,6 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
-- **Linter: one ask left** (2026-12-08). (1) Answered: the 5:1 floor covers
-  all text. (2) Answered: phone numbers must be `tel:` links. (3) Browser's
-  own focus ring (`outline: auto`): the linter passes it, though "Focus"
-  asks for a thick accent ring. Fail it? ASK ME.
 - **/rules/full still looks terrible** (Kristian, 2026-11-30, "for a future
   day"). It's all of RULES.md rendered raw: about 24,000 words on one page,
   written for an agent (ASK ME, skill names, dated decision notes), with a
@@ -400,6 +396,9 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-12-08
 
+- **Linter asks all answered** (Bjorn, 2026-12-08). The browser's own
+  focus ring counts; hiding it with no replacement fails (RULES.md
+  "Contrast", focus). With the 5:1 floor and `tel:`, that closes the three.
 - **Phone numbers are `tel:` links**, a rule now (Bjorn, 2026-12-08). New
   RULES.md section "Phone numbers: tap to call"; `lint.py` fails it instead
   of warning.

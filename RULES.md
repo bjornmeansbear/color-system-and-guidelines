@@ -408,6 +408,14 @@ rendered text under it.
 Focus is always visible — thick, accent-colored outline via
 `:focus-visible`. Never suppressed.
 
+**The browser's own ring counts.** Where a site hasn't styled focus, the
+browser's default outline is good enough (Bjorn, 2026-12-08). What fails is
+hiding it (`outline: none`, `outline: 0`) without putting something visible
+in its place. A ring the site draws itself is 2px or thicker and 3:1 or
+better against the ground. Check: `scripts/lint.py` focuses each link and
+control; nothing visible changing is a failure, and so is a custom ring
+under 2px or 3:1.
+
 **Whatever hover reveals, tap and keyboard reach too.** taste-translator's
 cards showed their rate/translate controls on mouse hover only, so they were
 unreachable on a phone and by keyboard. Now a tap (press and release

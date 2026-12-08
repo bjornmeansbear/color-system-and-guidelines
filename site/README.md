@@ -51,6 +51,14 @@ build time.
 - Results lead with go-to sets (at least 2 yes, no more than one no in four),
   each with its ratios and a Copy tokens button. Lists rank by the Wilson
   lower bound, so a set with one yes doesn't outrank one with forty.
+- `/ab` is a pairwise vote on whole palettes: ground, text, muted, action,
+  link and four kind tints, each set drawn as a small page. The sets come
+  from `scripts/generate.py`, which writes `../tools/candidates-roundN.json`;
+  the newest round is open, older ones show their ranking. Votes go to the
+  `ab_votes` table (migration 0003). Round 1 ran on a test page; its votes
+  are in `../tools/votes-round1.json` and count with the rest. To start a
+  round, run the generator with `--votes` for the last round's votes
+  (export them from `ab_votes` to `tools/votes-roundN.json`), then deploy.
 - [To Really Appreciate Design You](https://trady.ookb.co/) votes on its 13
   color kits through `/api/vote` (CORS allows that origin and localhost).
   `src/lib/trady-kits.ts` lists the kits; it has to match trady's

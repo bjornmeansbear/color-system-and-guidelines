@@ -610,6 +610,21 @@ Validated 2026-12-08 on Kinderplatz: it found every failure from the hand
 review (six section colors, 1.76 to 4.44:1; no `lang`; six photos with no
 alt; no skip link; no `aria-current`; three phone numbers not `tel:`).
 
+## Phone numbers: tap to call
+
+A phone number written on a page is a `tel:` link, so a phone can dial it
+with one tap. The visible text stays the way a person writes it; the
+`href` is the full international number, digits only.
+
+```html
+<a href="tel:+16125551234">(612) 555-1234</a>
+```
+
+Found missing on Kinderplatz (three numbers, 2026-12-08). Decided
+2026-12-08: it costs nothing and it's the shortest way to reach a person.
+Check: `scripts/lint.py` fails any phone number in text that isn't inside a
+`tel:` link (code samples excepted).
+
 ## Viewer settings: theirs to set, always honored
 
 The style is the designer's call: colors, type, mood, and whether a page is

@@ -6,9 +6,8 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
-- **Linter: two asks** (2026-12-08). (1) Answered: the 5:1 floor covers
-  all text. (2) Is `tel:` a rule? It came from the Kinderplatz review
-  and sits in CHECKLIST.md; the linter only warns. ASK ME. (3) Browser's
+- **Linter: one ask left** (2026-12-08). (1) Answered: the 5:1 floor covers
+  all text. (2) Answered: phone numbers must be `tel:` links. (3) Browser's
   own focus ring (`outline: auto`): the linter passes it, though "Focus"
   asks for a thick accent ring. Fail it? ASK ME.
 - **/rules/full still looks terrible** (Kristian, 2026-11-30, "for a future
@@ -401,6 +400,9 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-12-08
 
+- **Phone numbers are `tel:` links**, a rule now (Bjorn, 2026-12-08). New
+  RULES.md section "Phone numbers: tap to call"; `lint.py` fails it instead
+  of warning.
 - **The 5:1 floor covers all text**, not only picked sets (Bjorn,
   2026-12-08). The kit's link pink moves from `pink-5` (4.78:1) to
   `pink-6` (7.33:1), hover to `pink-7`; `pink-5` stays for fills.

@@ -73,7 +73,7 @@ RULES = {
                "Square it. Structure comes from 1–2px borders and whitespace."),
     "gradient": ("ruled", "Gradient on chrome", "Structure: rules, not chrome",
                  "Use a solid fill."),
-    "tel": ("candidate", "Phone number isn't a link", "CHECKLIST.md: Before shipping",
+    "tel": ("ruled", "Phone number isn't a link", "Phone numbers: tap to call",
             'Wrap it: <a href="tel:+16125551234">(612) 555-1234</a>, so a phone can dial it.'),
     "on-image": ("eye", "Text on an image or gradient", "Images",
                  "A script can't measure this. Check it by eye, or move the text off the picture."),

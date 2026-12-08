@@ -2496,9 +2496,8 @@ Check:
   set's tokens. Text inside `<main>` uses only the panel's.
 - Every set states its own `color-scheme`, light or dark, so form controls
   and scrollbars inside a light panel don't inherit a dark frame's.
-  `color-scheme` is inherited. Today `pick.py` writes `dark` on dark sets
-  and nothing on light ones, so Butter-Jam inside Blackout-Neon would get
-  dark form controls. Fix pending in `pick.py`.
+  `color-scheme` is inherited, so without it Butter-Jam inside
+  Blackout-Neon gets dark form controls. `pick.py` writes it (PR 4).
 - The frame is thin: about 6px (`0.375rem`, one grid unit) at every
   width, phone included.
 - **Panel corners: ASK ME.** Tested live with a 14px radius on the panel.

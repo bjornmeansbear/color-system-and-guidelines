@@ -588,6 +588,20 @@ Automated checkers catch some of it; keyboard and screen reader passes
 catch the rest. Full list: the
 [WCAG quick reference](https://www.w3.org/WAI/WCAG22/quickref/).
 
+**First pass: `scripts/lint.py`.** It loads each page at phone width,
+desktop width and in dark mode, and reports every finding as the rule,
+the element, the measured value and the fix. It tests what a script can:
+contrast of every text pair against what is actually painted under it,
+`lang`, alt (including photos set as CSS backgrounds), skip link,
+`aria-current`, focus rings, 44px nav targets on a phone, no radius or
+gradient on chrome, no `disabled`, zoom not locked. Pages with a picked
+set on `<html>` also get the candidate Rooms and Dates checks, as
+warnings. Text on a photo comes back as EYE: a person looks. Run it,
+then do the keyboard and screen reader passes; it doesn't replace them.
+Validated 2026-12-08 on Kinderplatz: it found every failure from the hand
+review (six section colors, 1.76 to 4.44:1; no `lang`; six photos with no
+alt; no skip link; no `aria-current`; three phone numbers not `tel:`).
+
 ## Viewer settings: theirs to set, always honored
 
 The style is the designer's call: colors, type, mood, and whether a page is

@@ -392,6 +392,13 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-08 (later)
+
+- **Frame and panel enter the kit.** `.frame`, `.panel` and `.measure` in
+  `kit.css`, after kristian.bjornard.com shipped them (Blackout-Neon frame,
+  Butter-Jam panel, Fraunces + Libre Franklin, 18/30). Measure moves from
+  `65ch` to `31em`: counted, `65ch` ran ~93 characters in Libre Franklin.
+
 ### 2026-12-08
 
 - **The 5:1 floor covers all text**, not only picked sets (Bjorn,

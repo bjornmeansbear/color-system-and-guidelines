@@ -73,9 +73,19 @@ If Purpose takes more than one sentence, it's two projects.
 - [ ] No state shown by color alone: every error, status and selection has a word or shape too ("States and errors").
 - [ ] Forms: submit with everything empty. A summary at the top, a message under each field, focus lands on the summary.
 - [ ] No disabled buttons. Anything that can't act says why, at full contrast.
+- [ ] `scripts/lint.py <site>` passes. Read the warnings and the EYE lines too.
 - [ ] `scripts/contrast.py` passes every pair, light and dark.
 - [ ] `scripts/drift.py`: no stale pasted colors.
 - [ ] Phone, slow connection: loads and makes sense.
 - [ ] Page weight measured. Carbon per visit stated honestly ("Transparency").
 - [ ] Links between projects work both ways.
 - [ ] No secrets, keys, or personal data in the repo.
+
+What the linter can't judge, by eye:
+
+- [ ] Text on photos reads. The linter flags these as EYE.
+- [ ] Alt text says what a sighted reader gets at a glance, not "photo".
+- [ ] Every element has a job a reader would name. Cut the blanks.
+- [ ] Every claim and number checked against the data.
+- [ ] Motion only where it says something.
+- [ ] Phone numbers are `tel:` links, addresses open a map.

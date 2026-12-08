@@ -6,6 +6,13 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
+- **Linter: three asks** (2026-12-08). (1) Is the 5:1 floor for all text,
+  or only inside picked sets? RULES.md "Picked sets" says sets; the
+  2026-12-07 ruling said "text pairs". The linter uses 5:1 everywhere for
+  now. ASK ME. (2) Is `tel:` a rule? It came from the Kinderplatz review
+  and sits in CHECKLIST.md; the linter only warns. ASK ME. (3) Browser's
+  own focus ring (`outline: auto`): the linter passes it, though "Focus"
+  asks for a thick accent ring. Fail it? ASK ME.
 - **/rules/full still looks terrible** (Kristian, 2026-11-30, "for a future
   day"). It's all of RULES.md rendered raw: about 24,000 words on one page,
   written for an agent (ASK ME, skill names, dated decision notes), with a
@@ -389,6 +396,16 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-12-08
 
+- **`scripts/lint.py`: the rules, checked on the rendered page.** One
+  command, a URL, a folder or a file. Headless Chromium at phone, desktop
+  and dark; checks live in `scripts/lint.js` (also pastes into a browser
+  console). Ruled checks fail the run; candidate Rooms and Dates checks
+  only warn, and only on pages with a picked set on `<html>`. Validated on
+  Kinderplatz: all six section colors match the hand numbers (1.76, 2.67,
+  2.84, 3.32, 3.87, 4.44:1), plus `lang`, alt, skip link, `aria-current`,
+  `tel:`. It also found the photo tiles' labels (1.97 to 3.32:1) and 21px
+  nav links on a phone. Eye-only rules went to CHECKLIST.md, Before
+  shipping.
 - **Picked sets get their own muted tier.** The kit's default muted
   (`gray-6`) leaked onto dark sets in a test on kristian.bjornard.com (2.61:1
   on Blackout-Neon); that site's `kit.css` copy predates the picked sets.

@@ -34,7 +34,7 @@ of shadows, open/libre type, a 6px baseline grid.
 | `catalog.txt` | The Bjorn Means Book numbers, BMB 001 onward, in the order finished. |
 | `transparency.md` | The receipt: spec line, carbon method, sources, and drafts. RULES.md "Transparency". |
 | `showcase.html` | The kit rendered live. Open it in a browser. |
-| `scripts/` | `contrast.py` (WCAG checker), `drift.py` (finds stale pasted colors; `--fix` rewrites them), `sync.py` (re-copies the kit into projects), `pick.py` (adds or removes a picked set in `kit.css`), `package-skill.sh` (builds the claude.ai skill), `bitmap.sh` (turns 1-bit engraving TIFFs into CSS masks you can color with any token). |
+| `scripts/` | `contrast.py` (WCAG checker), `lint.py` (loads pages in a headless browser and checks them against RULES.md), `drift.py` (finds stale pasted colors; `--fix` rewrites them), `sync.py` (re-copies the kit into projects), `pick.py` (adds or removes a picked set in `kit.css`), `package-skill.sh` (builds the claude.ai skill), `bitmap.sh` (turns 1-bit engraving TIFFs into CSS masks you can color with any token). |
 | `print/` | Markdown → pandoc → WeasyPrint PDF pipeline. RULES.md "PDF generation". |
 | `slideshow-template.html` | A one-file unattended slideshow. RULES.md "Slideshows / unattended players". |
 | `tools/slideshow/` | Builds slideshows from an are.na archive. |

@@ -46,9 +46,10 @@ MORE_CONTRAST = re.compile(r"/\* ---- more contrast ----.*?/\* ---- end more con
 # [data-set="..."], so they aren't the default palette either. They're
 # audited on their own by report_picks().
 PICKED = re.compile(r"/\* ---- picked sets ----.*?/\* ---- end picked sets ---- \*/", re.S)
-# Every role in a picked set (text, muted, accent) clears this on its own
-# ground: AA plus a margin, for legibility (Kristian, 2026-12-07).
-PICK_FLOOR = 5.0
+# The legibility floor: AA plus a margin. Every role in a picked set clears
+# it on its own ground (Kristian, 2026-12-07), and so does all other text
+# (2026-12-08). scripts/lint.py uses the same number.
+FLOOR = PICK_FLOOR = 5.0
 PICK = re.compile(r'\[data-set="([\w-]+)"\]\s*\{([^}]*)\}')
 
 
@@ -182,9 +183,9 @@ def report(mode, tokens, overrides):
             seen.add(key)
             r = ratio(fg, bg)
             g = grade(r)
-            flag = "  <-- fails AA" if r < 4.5 else ""
+            flag = "  <-- fails AA" if r < 4.5 else ("  <-- under the 5:1 floor" if r < FLOOR else "")
             print(f"  {fgname:<20} on {ground:<16} {r:6.2f}:1  {g}{flag}")
-            if r < 4.5:
+            if r < FLOOR:
                 worst.append((fgname, ground, r))
         print()
     for fgname, panel in PANELS:
@@ -193,9 +194,9 @@ def report(mode, tokens, overrides):
         except KeyError:
             continue
         r = ratio(fg, bg)
-        flag = "  <-- fails AA" if r < 4.5 else ""
+        flag = "  <-- fails AA" if r < 4.5 else ("  <-- under the 5:1 floor" if r < FLOOR else "")
         print(f"  {fgname:<20} on {panel:<16} {r:6.2f}:1  {grade(r)}{flag}")
-        if r < 4.5:
+        if r < FLOOR:
             worst.append((fgname, panel, r))
     print()
     return worst
@@ -204,8 +205,8 @@ def report(mode, tokens, overrides):
 def cmd_find(bg_arg, aaa):
     tokens = parse_kit()
     bg = to_rgb(bg_arg, tokens)
-    floor = 7.0 if aaa else 4.5
-    label = "AAA" if aaa else "AA"
+    floor = 7.0 if aaa else FLOOR
+    label = "AAA" if aaa else "the floor"
     print(f"\nScale tokens reaching {label} ({floor}:1) on {bg_arg}:\n")
     hits = []
     for name, value in tokens.items():
@@ -234,8 +235,9 @@ def main():
         print(f"  normal text  AA {'pass' if r >= 4.5 else 'FAIL'}   "
               f"AAA {'pass' if r >= 7.0 else 'FAIL'}")
         print(f"  large text   AA {'pass' if r >= 3.0 else 'FAIL'}   "
-              f"AAA {'pass' if r >= 4.5 else 'FAIL'}\n")
-        return 0 if r >= 4.5 else 1
+              f"AAA {'pass' if r >= 4.5 else 'FAIL'}")
+        print(f"  5:1 floor    {'pass' if r >= FLOOR else 'FAIL'}  (all text, RULES.md \"Contrast\")\n")
+        return 0 if r >= FLOOR else 1
 
     if args and args[0] == "find":
         if len(args) < 2:
@@ -252,11 +254,11 @@ def main():
     failures += report_picks(tokens)
 
     if failures:
-        print(f"{len(failures)} pair(s) below AA:")
+        print(f"{len(failures)} pair(s) under the 5:1 floor:")
         for fg, bg, r in failures:
             print(f"  {fg} on {bg} — {r:.2f}:1")
         return 1
-    print("All semantic pairs pass WCAG AA for normal text.")
+    print("All semantic pairs clear the 5:1 floor.")
     return 0
 
 

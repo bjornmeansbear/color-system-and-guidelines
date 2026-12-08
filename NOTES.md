@@ -6,10 +6,8 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
-- **Linter: three asks** (2026-12-08). (1) Is the 5:1 floor for all text,
-  or only inside picked sets? RULES.md "Picked sets" says sets; the
-  2026-12-07 ruling said "text pairs". The linter uses 5:1 everywhere for
-  now. ASK ME. (2) Is `tel:` a rule? It came from the Kinderplatz review
+- **Linter: two asks** (2026-12-08). (1) Answered: the 5:1 floor covers
+  all text. (2) Is `tel:` a rule? It came from the Kinderplatz review
   and sits in CHECKLIST.md; the linter only warns. ASK ME. (3) Browser's
   own focus ring (`outline: auto`): the linter passes it, though "Focus"
   asks for a thick accent ring. Fail it? ASK ME.
@@ -396,6 +394,11 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-12-08
 
+- **The 5:1 floor covers all text**, not only picked sets (Bjorn,
+  2026-12-08). The kit's link pink moves from `pink-5` (4.78:1) to
+  `pink-6` (7.33:1), hover to `pink-7`; `pink-5` stays for fills.
+  `contrast.py` now fails pairs under 5:1; `pair` prints a floor line.
+  RULES.md "Contrast" and "Accent color".
 - **`scripts/lint.py`: the rules, checked on the rendered page.** One
   command, a URL, a folder or a file. Headless Chromium at phone, desktop
   and dark; checks live in `scripts/lint.js` (also pastes into a browser

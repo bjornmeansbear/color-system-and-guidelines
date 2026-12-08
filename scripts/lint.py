@@ -10,7 +10,7 @@ file drives the browser and writes the report.
     lint.py <url> [<url> ...]     pages on the web
     lint.py <folder>              serve a built site, lint every .html in it
     lint.py page.html             one file
-    --floor 4.5                   contrast floor (default 5:1, ruled 2026-12-07)
+    --floor 4.5                   contrast floor (default 5:1 for all text, ruled 2026-12-08)
     --candidates                  run the candidate checks on every page
     --strict                      candidate checks fail instead of warn
     --json                        findings as JSON
@@ -43,7 +43,7 @@ DATES = "Dates and places"
 RULES = {
     "contrast-aa": ("ruled", "Text fails WCAG AA", CONTRAST,
                     "Darken the text or lighten the ground. `contrast.py find <ground>` lists tokens that pass."),
-    "contrast-floor": ("ruled", "Text passes AA, misses the 5:1 floor", CONTRAST + " (floor ruled 2026-12-07)",
+    "contrast-floor": ("ruled", "Text passes AA, misses the 5:1 floor", CONTRAST + " (5:1 for all text, 2026-12-08)",
                        "Move one step darker or lighter. `contrast.py find <ground>` lists tokens that pass."),
     "placeholder": ("ruled", "Placeholder text too pale", CONTRAST + " (placeholder)",
                     "Set ::placeholder to the ink at 70% opacity."),

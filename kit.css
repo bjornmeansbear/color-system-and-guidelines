@@ -66,8 +66,9 @@
   /* pink — the Wjerk accent, see RULES.md "Accent color". Rebuilt 2026-09-11
      at the original Wjerk Pink's softer chroma (#DB4F7A, OKLCH C 0.178 vs the
      old scale's 0.226): same lightness and hue per step, dustier throughout.
-     The original sits between steps 4 and 5; pink-5 still carries small text
-     (4.78:1 on the White). */
+     The original sits between steps 4 and 5. Small text, links and the
+     focus ring use pink-6 (7.33:1 on the White): the 5:1 floor covers all
+     text (2026-12-08), and pink-5 is 4.78:1. pink-5 stays for fills. */
   --pink-0: rgb(248,207,230); --pink-1: rgb(246,192,216); --pink-2: rgb(243,171,197);
   --pink-3: rgb(240,141,170); --pink-4: rgb(232,103,138); --pink-5: rgb(197,57,101);
   --pink-6: rgb(150,41,70);   --pink-7: rgb(106,26,42);   --pink-8: rgb(62,12,16);
@@ -169,8 +170,8 @@
      this work. Not "brand pink for onething only" — the kit default.
      A project can override it (see RULES.md "Accent color"), but pink is
      the answer unless there's a specific reason to change it. */
-  --color-accent: var(--pink-5);
-  --color-accent-hover: var(--pink-6);
+  --color-accent: var(--pink-6);
+  --color-accent-hover: var(--pink-7);
   --color-accent-subtle: var(--pink-0);
 
   --color-success: var(--green-6);

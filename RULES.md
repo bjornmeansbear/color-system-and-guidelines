@@ -397,6 +397,14 @@ on onething shipped a "muted" text token that actually failed WCAG AA
 "subtle" token gets its computed contrast checked against the real
 background it sits on before it ships — don't trust the name.
 
+**The floor is 5:1 for all text**, not only inside picked sets: body, muted,
+links, buttons, labels, placeholders, large type included. AA is 4.5:1; the
+extra half point is for legibility. Decided 2026-12-08, extending the
+picked-set floor of 2026-12-07. That moved the kit's link pink from
+`pink-5` (4.78:1) to `pink-6` (7.33:1). Check: `scripts/contrast.py`
+fails any semantic pair under 5:1, and `scripts/lint.py` fails any
+rendered text under it.
+
 Focus is always visible — thick, accent-colored outline via
 `:focus-visible`. Never suppressed.
 
@@ -735,8 +743,9 @@ with `data-theme="light"` keeps the light set.
 Which pink: the original Wjerk Pink's, softer and dustier than the hot pink
 the kit carried until 2026-09-11. The scale was rebuilt at the original's
 chroma so one family covers both roles by step — around `pink-4` for display
-type and fills, `pink-5` (4.78:1 on the White) wherever pink carries small
-text: links, buttons, the focus ring. One accent, not two pinks.
+type and fills, `pink-6` (7.33:1 on the White) wherever pink carries small
+text: links, buttons, the focus ring. `pink-5` (4.78:1) carried text until
+the 5:1 floor covered all text (2026-12-08). One accent, not two pinks.
 
 ## Color: yellowish-gray background, dark brown line work
 

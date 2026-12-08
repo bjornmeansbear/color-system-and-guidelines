@@ -2542,8 +2542,10 @@ Check:
   "Structure: rules, not chrome" and the stacked sheets. Decided
   2026-12-07. Check: no `border-radius` on `main` or the frame.
 
-**Frame: ASK ME.** (a) Blackout-Neon frame, Butter-Jam panel, the leading
-candidate; (b) Kiln-Spark, the warm alternative.
+**Frame: Blackout-Neon to start.** Blackout-Neon frame, Butter-Jam
+panel: panel edge 18.97:1. Kiln-Spark (`red-6`) stays the warm
+alternative, 7.77:1 around Butter-Jam. Decided 2026-12-07, as a place to
+start, not a final answer.
 
 **One loud face, one quiet face.** A room uses one display face for heads
 and one text face for reading, both from the roster and self-hosted. A

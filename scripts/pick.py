@@ -22,8 +22,9 @@ the accent's thing second, lowercase, joined with a hyphen (notepad-eraser).
 Things, not adjectives; no color words, no numbers. The script refuses a
 name with digits, a third word, a color word, or one that's already taken.
 
-Tokens are kit.css names without the dashes. A set must clear AA (4.5:1)
-for text, muted and accent on its ground, or it isn't written.
+Tokens are kit.css names without the dashes. A set must clear 5:1
+(PICK_FLOOR, AA plus a margin) for text, muted and accent on its ground,
+or it isn't written.
 
 Muted, when not given: the step in the text's own scale that sits lowest
 while still clearing MUTED_FLOOR on the ground. If the text itself is under
@@ -34,13 +35,13 @@ RULES.md "Picked sets: a muted tier per set".
 import re
 import sys
 
-# A muted tone must clear AA with a margin: it's used small (--text-sm,
+from contrast import KIT, PICK_FLOOR, PICKED, luminance, parse_kit, parse_picks, ratio, to_rgb
+
+# Muted clears the same 5:1 as text and accent. It's used small (--text-sm,
 # --text-xs), where thin strokes read lighter than the number says.
-MUTED_FLOOR = 5.0
+MUTED_FLOOR = PICK_FLOOR
 # Under this, the text has no room above AA for a second, quieter tier.
 ROOM = 7.0
-
-from contrast import KIT, PICKED, luminance, parse_kit, parse_picks, ratio, to_rgb
 
 START = "/* ---- picked sets ----"
 END = "/* ---- end picked sets ---- */"
@@ -49,8 +50,8 @@ HEADER = f"""{START}
    format: the script and Wjavelength both parse it). Put one on any
    element, usually <html>: <html data-set="notepad-eraser">. A set is fixed
    colors, like an object, so it holds in dark mode too; every border
-   follows its text, the way trady's kits do. Muted is its own step,
-   checked to 5:1 on the set's ground (pick.py MUTED_FLOOR). */"""
+   follows its text, the way trady's kits do. Muted is its own step.
+   Text, muted and accent each clear 5:1 on the set's ground. */"""
 
 
 # Color words a name can't use: every scale in kit.css, plus the usual ones.
@@ -144,14 +145,14 @@ def main():
             rt, ra = ratio(to_rgb(t, tokens), gr), ratio(to_rgb(a, tokens), gr)
         except KeyError as e:
             sys.exit(f"no token --{e.args[0]} in kit.css")
-        if rt < 4.5 or ra < 4.5:
-            sys.exit(f"not picked: text {rt:.2f}:1, accent {ra:.2f}:1 on {g}; both need 4.5:1")
+        if rt < PICK_FLOOR or ra < PICK_FLOOR:
+            sys.exit(f"not picked: text {rt:.2f}:1, accent {ra:.2f}:1 on {g}; both need {PICK_FLOOR}:1")
         m = args[5].lstrip("-") if len(args) == 6 else auto_muted(g, t, tokens)
         try:
             rm = ratio(to_rgb(m, tokens), gr)
         except KeyError as e:
             sys.exit(f"no token --{e.args[0]} in kit.css")
-        if rm < MUTED_FLOOR and m != t:
+        if rm < MUTED_FLOOR:
             sys.exit(f"not picked: muted {m} is {rm:.2f}:1 on {g}; needs {MUTED_FLOOR}:1")
         if name in picks:
             sys.exit(f"{name} is already a picked set ({'/'.join(picks[name].values())}); pick another name, or remove it first")
@@ -175,7 +176,7 @@ def main():
                 rm = ratio(to_rgb(m, tokens), gr)
             except KeyError as e:
                 sys.exit(f"no token --{e.args[0]} in kit.css")
-            if rm < MUTED_FLOOR and m != p["text"]:
+            if rm < MUTED_FLOOR:
                 sys.exit(f"{name}: muted {m} is {rm:.2f}:1 on {p['ground']}; needs {MUTED_FLOOR}:1")
             p["muted"] = m
             print(f"  {name:<20} muted {m} {rm:5.2f}:1")

@@ -399,6 +399,9 @@ before starting a session, not just written to at the end of one.
 - **Kiln-Spark deepened.** Ground `--wjerk-red` to `red-6`: text 4.82 to
   7.86:1, accent 4.79 to 7.82:1, and it gains a muted tier (`white-9`,
   5.56:1).
+- **Picked sets clear 5:1, every role.** `PICK_FLOOR` in `contrast.py`;
+  `pick.py` refuses less. Lifted: Notepad-Eraser accent to `pink-6`,
+  Parade-Confetti ground to `pink-6`, Seance-Ink text to `purple-gray-9`.
 
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on

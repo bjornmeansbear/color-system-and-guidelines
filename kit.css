@@ -488,8 +488,8 @@ select:focus-visible {
    format: the script and Wjavelength both parse it). Put one on any
    element, usually <html>: <html data-set="notepad-eraser">. A set is fixed
    colors, like an object, so it holds in dark mode too; every border
-   follows its text, the way trady's kits do. Muted is its own step,
-   checked to 5:1 on the set's ground (pick.py MUTED_FLOOR). */
+   follows its text, the way trady's kits do. Muted is its own step.
+   Text, muted and accent each clear 5:1 on the set's ground. */
 [data-set="coal-lantern"] {
   --color-bg: var(--black-3); --color-surface: var(--black-3); --color-surface-2: var(--black-3);
   --color-text: var(--light-gray-1); --color-text-muted: var(--light-gray-1); --color-text-subtle: var(--light-gray-1);
@@ -529,7 +529,7 @@ select:focus-visible {
   --color-bg: var(--yellow-0); --color-surface: var(--yellow-0); --color-surface-2: var(--yellow-0);
   --color-text: var(--black-9); --color-text-muted: var(--black-0); --color-text-subtle: var(--black-0);
   --color-border: var(--black-9); --color-border-subtle: var(--black-9); --color-frame: var(--black-9);
-  --color-accent: var(--pink-5); --color-accent-hover: var(--pink-5);
+  --color-accent: var(--pink-6); --color-accent-hover: var(--pink-6);
   background: var(--color-bg); color: var(--color-text); color-scheme: light;
 }
 [data-set="almanac-stamp"] {
@@ -540,16 +540,16 @@ select:focus-visible {
   background: var(--color-bg); color: var(--color-text); color-scheme: light;
 }
 [data-set="parade-confetti"] {
-  --color-bg: var(--pink-5); --color-surface: var(--pink-5); --color-surface-2: var(--pink-5);
-  --color-text: var(--white-0); --color-text-muted: var(--white-0); --color-text-subtle: var(--white-0);
+  --color-bg: var(--pink-6); --color-surface: var(--pink-6); --color-surface-2: var(--pink-6);
+  --color-text: var(--white-0); --color-text-muted: var(--white-9); --color-text-subtle: var(--white-9);
   --color-border: var(--white-0); --color-border-subtle: var(--white-0); --color-frame: var(--white-0);
   --color-accent: var(--yellow-0); --color-accent-hover: var(--yellow-0);
   background: var(--color-bg); color: var(--color-text); color-scheme: dark;
 }
 [data-set="seance-ink"] {
   --color-bg: var(--wjerk-purple); --color-surface: var(--wjerk-purple); --color-surface-2: var(--wjerk-purple);
-  --color-text: var(--black-9); --color-text-muted: var(--black-9); --color-text-subtle: var(--black-9);
-  --color-border: var(--black-9); --color-border-subtle: var(--black-9); --color-frame: var(--black-9);
+  --color-text: var(--purple-gray-9); --color-text-muted: var(--purple-gray-9); --color-text-subtle: var(--purple-gray-9);
+  --color-border: var(--purple-gray-9); --color-border-subtle: var(--purple-gray-9); --color-frame: var(--purple-gray-9);
   --color-accent: var(--pink-8); --color-accent-hover: var(--pink-8);
   background: var(--color-bg); color: var(--color-text); color-scheme: light;
 }

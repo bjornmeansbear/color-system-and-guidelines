@@ -402,6 +402,15 @@ before starting a session, not just written to at the end of one.
 - **Picked sets clear 5:1, every role.** `PICK_FLOOR` in `contrast.py`;
   `pick.py` refuses less. Lifted: Notepad-Eraser accent to `pink-6`,
   Parade-Confetti ground to `pink-6`, Seance-Ink text to `purple-gray-9`.
+- **Rooms, frame and panel, dates and places (candidates).** New RULES.md
+  sections from the Robin Sloan study: "Rooms: one shell, many rooms"
+  (nested frame and panel sets, one loud face and one quiet face, 65ch
+  measure, hyphenation on body text only) and "Dates and places"
+  (five-digit years in text, ISO in `datetime`; a place on journals,
+  essays and the colophon; the ` · ` separator). Each rule says how to
+  check it. Body text in a room is 18/30 and panel corners are square
+  (both decided). Open, marked ASK ME: which frame. Untested: how screen
+  readers read `02026`.
 
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on

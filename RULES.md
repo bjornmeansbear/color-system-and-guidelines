@@ -2495,6 +2495,129 @@ Measured (`scripts/contrast.py`), light mode: `--wjerk-black` on the fills,
 yellow 10.06, cornflower 9.81, orange 9.44, gray 10.04. Step-6 rules on
 `--wjerk-white`: 7.20, 7.38, 7.71, 7.34. Dark mode: not yet measured.
 
+## Rooms: one shell, many rooms (candidate, not shipped)
+
+Drafted 2026-12-07 from a study of robinsloan.com. The skeleton is the
+same on every page: header, three nav items at most, `<main>`, footer.
+What changes from room to room is its color set and its display face.
+A room is a section of a site with one kind of content (the journal, the
+essays, the index). Being tested first on kristian.bjornard.com (risky)
+and then teaching.kristianbjornard.com (stable).
+
+**A page is a surface on a ground.** The frame is a picked set on
+`<html>`; the panel is a second picked set on `<main>`. It reads like
+paper on a desk. The frame is thin. Nav lives on the ground, outside the
+panel. Each region keeps its own contrast, so nothing on the panel is
+checked against the frame, and the reverse.
+
+**Every element has a job a reader would name.** If the reader couldn't
+say what a thing is for ("the date", "the way home"), it goes. Sloan's
+home page has three nav items and one directory. Check: list each
+element on the page with its job; a blank is a cut.
+
+```html
+<html lang="en" data-set="blackout-neon">
+  …
+  <main data-set="butter-jam">…</main>
+```
+
+Check:
+
+- Both sets are picked sets (`pick.py list`). Their text, muted and
+  accent pass on their own grounds (`contrast.py`).
+- The panel's ground against the frame's ground clears **3:1**, so the
+  panel's edge reads without a shadow (WCAG 1.4.11, non-text contrast).
+  `contrast.py pair <panel-ground> <frame-ground>`. Blackout-Neon around
+  Butter-Jam: 18.97:1. Kiln-Spark (`red-6`) around Butter-Jam: 7.77:1.
+- Text that sits on the frame (header, nav, footer) uses only the frame
+  set's tokens. Text inside `<main>` uses only the panel's.
+- Every set states its own `color-scheme`, light or dark, so form controls
+  and scrollbars inside a light panel don't inherit a dark frame's.
+  `color-scheme` is inherited, so without it Butter-Jam inside
+  Blackout-Neon gets dark form controls. `pick.py` writes it.
+- The frame is thin: about 6px (`0.375rem`, one grid unit) at every
+  width, phone included.
+- **Panel corners are square.** Tested live at 14px; a radius made the
+  panel read as an app card, not paper on a desk. Square matches
+  "Structure: rules, not chrome" and the stacked sheets. Decided
+  2026-12-07. Check: no `border-radius` on `main` or the frame.
+
+**Frame: ASK ME.** (a) Blackout-Neon frame, Butter-Jam panel, the leading
+candidate; (b) Kiln-Spark, the warm alternative.
+
+**One loud face, one quiet face.** A room uses one display face for heads
+and one text face for reading, both from the roster and self-hosted. A
+monospace face is allowed for code only. Check: count the families in the
+room's `@font-face` rules and `font-family` stacks. Two, or three with a
+mono.
+
+- First room, kristian.bjornard.com (2026-12-07): **Fraunces** heads in
+  the Butter-Jam accent `red-6` (`#8E2A2F`, 7.77:1 on `goldenrod-0`),
+  **Libre Franklin** body. Tried and dropped: Bowlby One (too loud for an
+  index page) and Playfair (too common).
+- A head in the panel's accent is fine, because every picked accent clears
+  4.5:1 on its own ground.
+
+**Reading measure and hyphenation.**
+
+- Body measure is 60 to 70 characters a line. Start prose blocks at
+  `max-inline-size: 65ch`; not the page, which has no width cap
+  ("Layout: mobile-first"). Check: count the characters in one rendered
+  full line of body text, at desktop width. `ch` is the width of a zero,
+  so the real count varies by face.
+- `hyphens: auto` on body paragraphs inside `<main>` only. Never on heads,
+  nav, links, labels, code, URLs or table cells. It needs `lang` on `<html>`: no
+  `lang`, no hyphenation.
+- Check: `grep -n 'hyphens' *.css` finds it only on the body-text
+  selector, and `<html>` has a `lang` attribute.
+
+**Body leading: 18/30.** The Sloan study liked line-height 1.6. At 16px
+that's 25.6px, off the 6px grid ("Typography: baseline grid"). The
+nearest grid fit: body text in a room at `--text-md` (18px) with
+`--leading-lg` (30px), 1.67. Decided 2026-12-07. Check: body paragraphs
+in `<main>` compute to 18px / 30px. Only reading text: labels, captions
+and nav keep their own steps.
+
+## Dates and places (candidate, not shipped)
+
+**Every published page carries a date.** Show the year with five digits,
+the Long Now way. Keep machine-readable values standard ISO.
+
+```html
+<time datetime="2026-12">December 02026</time>
+```
+
+- Five digits are for text a person reads. Never put a five-digit year in
+  an attribute: `datetime`, URLs, file names, feeds and metadata stay ISO
+  (`2026-12`, `2026-12-07`).
+- Check: every page has at least one `<time datetime>` whose value matches
+  `^\d{4}(-\d{2}){0,2}$`, and every year shown in text matches `0\d{4}`.
+- Not yet tested: how VoiceOver, NVDA and TalkBack read `02026`. A screen
+  reader reads the text, not the `datetime`. If one reads it badly, add
+  visually hidden text with the plain year and hide the five-digit form
+  from it (`aria-hidden`), rather than `aria-label` on `<time>`, which
+  readers ignore unevenly.
+
+**A place, by content type.** Journals, essays, case studies and the
+colophon carry month, year and place. Everywhere else the place is
+optional. A content-type default is checkable; "when the place matters"
+isn't. The place comes from the page's front matter.
+
+- Check: every page of those types has a dateline with a month, a year
+  and a place.
+- The dateline separator is a middle dot with a space on each side, the
+  first a no-break space so the dot never starts a line:
+  `December 02026&nbsp;· Baltimore`. Check: `grep -nP '\S·|·\S'` finds
+  nothing in rendered text. Found missing on the teaching site
+  ("Spring 2027· Maryland"), 2026-12-07.
+
+**The colophon gives a reason.** Each typeface (name set in itself, with
+designer and license), tool and style rule on the page gets one line of
+why. Check: every family in the site's `@font-face` rules is named in the
+colophon. Fonts are self-hosted, and each license is checked in
+`libreFontLibrary/fonts.toml` before it ships; the license file ships
+beside the font.
+
 ## Navigation: one bar, grouped, a second row for the group
 
 An app with more than a few pages gets one site-wide bar in the layout, not

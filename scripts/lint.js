@@ -210,7 +210,7 @@
 
   // ---------- contrast ----------
   // Anything under WCAG AA (4.5:1, 3:1 large) fails outright. Between AA
-  // and the floor (5:1, ruled 2026-12-07) is its own finding.
+  // and the floor (5:1 for all text, ruled 2026-12-08) is its own finding.
   const pairs = new Map();
   const texts = [...document.querySelectorAll("body *")].filter(el =>
     ownText(el) && !el.closest("script, style, noscript, svg") && seen(el));

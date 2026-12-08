@@ -1,0 +1,656 @@
+{
+"_about": "Round 2 A/B votes from wjavelength.wjerk.shop/ab (one voter, Bjorn), exported 2026-12-08, second export. pick: a, b, both (both good) or neither.",
+"round": 2,
+"votes": [
+{
+"a": "ledger-ribbon",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "peony-beet",
+"b": "butter-jam",
+"pick": "a"
+},
+{
+"a": "canvas-saddle",
+"b": "pewter-moss",
+"pick": "both"
+},
+{
+"a": "seaglass-cranberry",
+"b": "lichen-cherry",
+"pick": "both"
+},
+{
+"a": "canvas-saddle",
+"b": "wisteria-garnet",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "pewter-moss",
+"pick": "b"
+},
+{
+"a": "butter-jam",
+"b": "ledger-ribbon",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "canvas-saddle",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "seashell-clay",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "wisteria-garnet",
+"pick": "both"
+},
+{
+"a": "pewter-moss",
+"b": "seashell-clay",
+"pick": "both"
+},
+{
+"a": "airmail-postmark",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "ledger-ribbon",
+"b": "lichen-cherry",
+"pick": "both"
+},
+{
+"a": "seaglass-cranberry",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "canvas-saddle",
+"b": "seashell-clay",
+"pick": "both"
+},
+{
+"a": "peony-beet",
+"b": "pewter-moss",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "canvas-saddle",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "seashell-clay",
+"pick": "both"
+},
+{
+"a": "ledger-ribbon",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "pewter-moss",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "peony-beet",
+"pick": "a"
+},
+{
+"a": "butter-jam",
+"b": "lichen-cherry",
+"pick": "a"
+},
+{
+"a": "butter-jam",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "seashell-clay",
+"pick": "b"
+},
+{
+"a": "canvas-saddle",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "ledger-ribbon",
+"b": "pewter-moss",
+"pick": "both"
+},
+{
+"a": "seashell-clay",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "peony-beet",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "pewter-moss",
+"b": "lichen-cherry",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "canvas-saddle",
+"pick": "both"
+},
+{
+"a": "frost-pollen",
+"b": "pewter-moss",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "airmail-postmark",
+"b": "butter-jam",
+"pick": "a"
+},
+{
+"a": "seashell-clay",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "peony-beet",
+"b": "wisteria-garnet",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "lichen-cherry",
+"pick": "b"
+},
+{
+"a": "butter-jam",
+"b": "pewter-moss",
+"pick": "a"
+},
+{
+"a": "ledger-ribbon",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "wisteria-garnet",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "frost-pollen",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "lichen-cherry",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "seaglass-cranberry",
+"b": "pewter-moss",
+"pick": "a"
+},
+{
+"a": "seaglass-cranberry",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "butter-jam",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "frost-pollen",
+"b": "lichen-cherry",
+"pick": "both"
+},
+{
+"a": "seashell-clay",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "airmail-postmark",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "canvas-saddle",
+"b": "peony-beet",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "ledger-ribbon",
+"b": "seashell-clay",
+"pick": "a"
+},
+{
+"a": "canvas-saddle",
+"b": "butter-jam",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "lichen-cherry",
+"pick": "both"
+},
+{
+"a": "pewter-moss",
+"b": "seashell-clay",
+"pick": "both"
+},
+{
+"a": "frost-pollen",
+"b": "butter-jam",
+"pick": "both"
+},
+{
+"a": "peony-beet",
+"b": "seaglass-cranberry",
+"pick": "b"
+},
+{
+"a": "wisteria-garnet",
+"b": "pewter-moss",
+"pick": "b"
+},
+{
+"a": "airmail-postmark",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "airmail-postmark",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "airmail-postmark",
+"b": "butter-jam",
+"pick": "both"
+},
+{
+"a": "seashell-clay",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "pewter-moss",
+"b": "lichen-cherry",
+"pick": "both"
+},
+{
+"a": "canvas-saddle",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "pewter-moss",
+"pick": "a"
+},
+{
+"a": "seashell-clay",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "wisteria-garnet",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "lichen-cherry",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "pewter-moss",
+"b": "peony-beet",
+"pick": "a"
+},
+{
+"a": "wisteria-garnet",
+"b": "seaglass-cranberry",
+"pick": "both"
+},
+{
+"a": "ledger-ribbon",
+"b": "airmail-postmark",
+"pick": "both"
+},
+{
+"a": "lichen-cherry",
+"b": "airmail-postmark",
+"pick": "both"
+},
+{
+"a": "pewter-moss",
+"b": "seaglass-cranberry",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "peony-beet",
+"b": "seashell-clay",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "canvas-saddle",
+"b": "ledger-ribbon",
+"pick": "a"
+},
+{
+"a": "wisteria-garnet",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "lichen-cherry",
+"b": "butter-jam",
+"pick": "a"
+},
+{
+"a": "pewter-moss",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "seaglass-cranberry",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "airmail-postmark",
+"b": "seashell-clay",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "frost-pollen",
+"b": "lichen-cherry",
+"pick": "a"
+},
+{
+"a": "pewter-moss",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "seaglass-cranberry",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "wisteria-garnet",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "peony-beet",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "airmail-postmark",
+"b": "pewter-moss",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "lichen-cherry",
+"pick": "a"
+},
+{
+"a": "seaglass-cranberry",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "wisteria-garnet",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "canvas-saddle",
+"pick": "a"
+},
+{
+"a": "seaglass-cranberry",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "peony-beet",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "pewter-moss",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "airmail-postmark",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "butter-jam",
+"b": "seaglass-cranberry",
+"pick": "a"
+},
+{
+"a": "canvas-saddle",
+"b": "peony-beet",
+"pick": "a"
+},
+{
+"a": "frost-pollen",
+"b": "peony-beet",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "canvas-saddle",
+"pick": "both"
+},
+{
+"a": "pewter-moss",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "lichen-cherry",
+"b": "seashell-clay",
+"pick": "a"
+},
+{
+"a": "peony-beet",
+"b": "seaglass-cranberry",
+"pick": "b"
+},
+{
+"a": "butter-jam",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "lichen-cherry",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "airmail-postmark",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "seaglass-cranberry",
+"pick": "both"
+},
+{
+"a": "pewter-moss",
+"b": "seashell-clay",
+"pick": "both"
+},
+{
+"a": "canvas-saddle",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "canvas-saddle",
+"b": "butter-jam",
+"pick": "both"
+},
+{
+"a": "wisteria-garnet",
+"b": "peony-beet",
+"pick": "a"
+},
+{
+"a": "ledger-ribbon",
+"b": "seashell-clay",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "frost-pollen",
+"pick": "a"
+},
+{
+"a": "pewter-moss",
+"b": "lichen-cherry",
+"pick": "b"
+},
+{
+"a": "seaglass-cranberry",
+"b": "pewter-moss",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "canvas-saddle",
+"pick": "b"
+},
+{
+"a": "seashell-clay",
+"b": "wisteria-garnet",
+"pick": "a"
+},
+{
+"a": "lichen-cherry",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "airmail-postmark",
+"pick": "both"
+}
+]
+}

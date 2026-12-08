@@ -2491,7 +2491,7 @@ Check:
 - The panel's ground against the frame's ground clears **3:1**, so the
   panel's edge reads without a shadow (WCAG 1.4.11, non-text contrast).
   `contrast.py pair <panel-ground> <frame-ground>`. Blackout-Neon around
-  Butter-Jam: 18.97:1. Kiln-Spark (`wjerk-red`) around Butter-Jam: 4.77:1.
+  Butter-Jam: 18.97:1. Kiln-Spark (`red-6`) around Butter-Jam: 7.77:1.
 - Text that sits on the frame (header, nav, footer) uses only the frame
   set's tokens. Text inside `<main>` uses only the panel's.
 - Every set states its own `color-scheme`, light or dark, so form controls

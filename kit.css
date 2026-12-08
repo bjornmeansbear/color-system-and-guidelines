@@ -512,8 +512,8 @@ select:focus-visible {
   background: var(--color-bg); color: var(--color-text); color-scheme: light;
 }
 [data-set="kiln-spark"] {
-  --color-bg: var(--wjerk-red); --color-surface: var(--wjerk-red); --color-surface-2: var(--wjerk-red);
-  --color-text: var(--white-0); --color-text-muted: var(--white-0); --color-text-subtle: var(--white-0);
+  --color-bg: var(--red-6); --color-surface: var(--red-6); --color-surface-2: var(--red-6);
+  --color-text: var(--white-0); --color-text-muted: var(--white-9); --color-text-subtle: var(--white-9);
   --color-border: var(--white-0); --color-border-subtle: var(--white-0); --color-frame: var(--white-0);
   --color-accent: var(--yellow-0); --color-accent-hover: var(--yellow-0);
   background: var(--color-bg); color: var(--color-text); color-scheme: dark;

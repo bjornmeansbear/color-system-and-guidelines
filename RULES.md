@@ -461,7 +461,7 @@ Reach for a picked set before composing a new trio (2026-11-30).
 **Picked sets: a muted tier per set.** Every picked set carries its own
 `--color-text-muted` (and `-subtle`, the same value). The kit's default
 muted, `gray-6` (`#535348`), is tuned for the cream ground and fails on dark
-sets: 2.61:1 on Blackout-Neon, 1.52:1 on Kiln-Spark. Found 2026-12-07 when a
+sets: 2.61:1 on Blackout-Neon, 1.07:1 on Kiln-Spark. Found 2026-12-07 when a
 set was tried on kristian.bjornard.com, whose copy of `kit.css` predated the
 picked sets, so the default muted leaked through. Checkable:
 
@@ -473,12 +473,19 @@ picked sets, so the default muted leaked through. Checkable:
   color.
 - If the text is under **7:1**, there's no room for a quieter tier: muted is
   the text. Hierarchy comes from size, italics or the label style instead.
-  Today that's Coal-Lantern, Kiln-Spark, Parade-Confetti and Seance-Ink.
+  Today that's Coal-Lantern, Parade-Confetti and Seance-Ink.
 - `pick.py` derives it on `add` (or takes a sixth argument), and
   `pick.py muted <name> [token]` or `muted --all` re-derives it.
   `contrast.py` audits text, muted and accent for every set.
 - A project that copies `kit.css` gets the muted tier only after
   `sync.py`. A stale copy is how the leak above happened.
+
+**Kiln-Spark's ground is `red-6`** (`#8E2A2F`), not `--wjerk-red`
+(`#9F5B59`). On the old ground its text was 4.82:1, AA by a hair and no
+room for a muted tier. On `red-6`: text 7.86:1, muted `white-9` 5.56:1,
+accent 7.82:1. The same red as the Fraunces heads in the first room, so
+frame and heads share one red. Decided 2026-12-07. Wjavelength keys votes
+by trio, so the old trio's votes stay with the old trio.
 
 **Naming a picked set.** Two words: the ground's thing first, the accent's
 thing second, lowercase, joined with a hyphen (`notepad-eraser`: a yellow

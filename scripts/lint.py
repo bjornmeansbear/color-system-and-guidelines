@@ -48,7 +48,7 @@ RULES = {
     "placeholder": ("ruled", "Placeholder text too pale", CONTRAST + " (placeholder)",
                     "Set ::placeholder to the ink at 70% opacity."),
     "focus": ("ruled", "Focus can't be seen", CONTRAST + " (focus)",
-              "Add a thick accent outline on :focus-visible. Never outline: none."),
+              "Remove outline: none so the browser ring shows, or draw your own on :focus-visible (2px+, 3:1+)."),
     "focus-weak": ("ruled", "Focus ring too thin or too pale", CONTRAST + " (focus)",
                    "2px or thicker, in the accent, 3:1 or better against the ground."),
     "lang": ("ruled", "No language on the page", "Auditing: one card per finding (WCAG 3.1.1)",

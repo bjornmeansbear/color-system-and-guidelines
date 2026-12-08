@@ -88,4 +88,4 @@ What the linter can't judge, by eye:
 - [ ] Every element has a job a reader would name. Cut the blanks.
 - [ ] Every claim and number checked against the data.
 - [ ] Motion only where it says something.
-- [ ] Phone numbers are `tel:` links, addresses open a map.
+- [ ] Addresses open a map. (Phone numbers as `tel:` links: the linter checks.)

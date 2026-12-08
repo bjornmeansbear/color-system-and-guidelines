@@ -451,11 +451,34 @@ Contrast is a property of the pair too. Wjavelength's results and its map
 Kristian has chosen lives in `kit.css` as a named block, so any project that
 links the kit can use it by name: `<html data-set="name">`, or on any one
 element. A set is fixed colors, like an object, so it holds in dark mode;
-its borders and muted tones follow its text. Sets are added only with
-`scripts/pick.py add <name> <ground> <text> <accent>`, which refuses
+its borders follow its text, and its muted tone is its own step (below).
+Sets are added only with
+`scripts/pick.py add <name> <ground> <text> <accent> [muted]`, which refuses
 anything under 4.5:1 for text or accent, never from Wjavelength's public
 page. The results page stamps them USE THIS and keeps showing their votes.
 Reach for a picked set before composing a new trio (2026-11-30).
+
+**Picked sets: a muted tier per set.** Every picked set carries its own
+`--color-text-muted` (and `-subtle`, the same value). The kit's default
+muted, `gray-6` (`#535348`), is tuned for the cream ground and fails on dark
+sets: 2.61:1 on Blackout-Neon, 1.52:1 on Kiln-Spark. Found 2026-12-07 when a
+set was tried on kristian.bjornard.com, whose copy of `kit.css` predated the
+picked sets, so the default muted leaked through. Checkable:
+
+- Muted clears **5:1** on the set's own ground (`MUTED_FLOOR` in
+  `pick.py`). AA is 4.5:1; the extra half point is for small type, where
+  muted text lives (`--text-sm`, `--text-xs`).
+- Muted comes from the text's own scale: the quietest step that still
+  clears 5:1. Same hue as the text, so it reads as quieter, not as another
+  color.
+- If the text is under **7:1**, there's no room for a quieter tier: muted is
+  the text. Hierarchy comes from size, italics or the label style instead.
+  Today that's Coal-Lantern, Kiln-Spark, Parade-Confetti and Seance-Ink.
+- `pick.py` derives it on `add` (or takes a sixth argument), and
+  `pick.py muted <name> [token]` or `muted --all` re-derives it.
+  `contrast.py` audits text, muted and accent for every set.
+- A project that copies `kit.css` gets the muted tier only after
+  `sync.py`. A stale copy is how the leak above happened.
 
 **Naming a picked set.** Two words: the ground's thing first, the accent's
 thing second, lowercase, joined with a hyphen (`notepad-eraser`: a yellow

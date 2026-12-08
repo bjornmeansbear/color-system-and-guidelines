@@ -387,6 +387,16 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-08
+
+- **Picked sets get their own muted tier.** The kit's default muted
+  (`gray-6`) leaked onto dark sets in a test on kristian.bjornard.com (2.61:1
+  on Blackout-Neon); that site's `kit.css` copy predates the picked sets.
+  `pick.py` now writes a per-set `--color-text-muted`: the quietest step in
+  the text's scale that clears 5:1, or the text itself when the text is under
+  7:1. `contrast.py` audits it. RULES.md "Picked sets: a muted tier per set".
+  From the Robin Sloan study.
+
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on
   `lectureScripts/books/encyclopedia`: 25 lecture scripts and workshop

@@ -2509,7 +2509,7 @@ Measured (`scripts/contrast.py`), light mode: `--wjerk-black` on the fills,
 yellow 10.06, cornflower 9.81, orange 9.44, gray 10.04. Step-6 rules on
 `--wjerk-white`: 7.20, 7.38, 7.71, 7.34. Dark mode: not yet measured.
 
-## Rooms: one shell, many rooms (candidate, not shipped)
+## Rooms: one shell, many rooms
 
 Drafted 2026-12-07 from a study of robinsloan.com. The skeleton is the
 same on every page: header, three nav items at most, `<main>`, footer.
@@ -2517,6 +2517,10 @@ What changes from room to room is its color set and its display face.
 A room is a section of a site with one kind of content (the journal, the
 essays, the index). Being tested first on kristian.bjornard.com (risky)
 and then teaching.kristianbjornard.com (stable).
+
+**Shipped** on kristian.bjornard.com, 2026-12-08: `.frame` and `.panel`
+in `kit.css` ("frame and panel"). The rest of this section stays a
+candidate until a second room uses it.
 
 **A page is a surface on a ground.** The frame is a picked set on
 `<html>`; the panel is a second picked set on `<main>`. It reads like
@@ -2576,11 +2580,12 @@ mono.
 
 **Reading measure and hyphenation.**
 
-- Body measure is 60 to 70 characters a line. Start prose blocks at
-  `max-inline-size: 65ch`; not the page, which has no width cap
-  ("Layout: mobile-first"). Check: count the characters in one rendered
-  full line of body text, at desktop width. `ch` is the width of a zero,
-  so the real count varies by face.
+- Body measure is 60 to 70 characters a line. Use `.measure` from
+  `kit.css` (`31em`); not the page, which has no width cap ("Layout:
+  mobile-first"). Check: count the characters in one rendered full line of
+  body text, at desktop width. Not `ch`: it's the width of a zero, and in
+  Libre Franklin `65ch` ran to about 93 characters (2026-12-08). Recount
+  for another face and set `--measure`.
 - `hyphens: auto` on body paragraphs inside `<main>` only. Never on heads,
   nav, links, labels, code, URLs or table cells. It needs `lang` on `<html>`: no
   `lang`, no hyphenation.

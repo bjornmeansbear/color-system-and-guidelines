@@ -473,6 +473,29 @@ select:focus-visible {
   font-style: italic;
 }
 
+/* ---- frame and panel ----
+   A page as a sheet on a desk (RULES.md "Rooms"). Put the frame's set on
+   <html> and .frame on <body>; the panel's set and .panel on <main>:
+     <html lang="en" data-set="blackout-neon"><body class="frame">
+     <main class="panel" data-set="butter-jam">
+   Square corners, no shadow, 6px of frame at every width. Nav and footer
+   sit on the frame, outside <main>. First shipped on kristian.bjornard.com,
+   2026-12-08. */
+.frame { margin: 0; padding: 0.375rem; }
+.panel {
+  padding: 1.5rem 1.125rem 3rem;
+  font-size: var(--text-md);       /* body 18/30, on the 6px grid */
+  line-height: var(--leading-lg);
+}
+@media (min-width: 40rem) {
+  .panel { padding: 3rem 2.25rem 4.5rem; }
+}
+/* Reading measure: about 65 characters a line. In em, not ch: ch is the
+   width of a zero, and in Libre Franklin 65ch ran to ~93 characters.
+   31em is ~66 there; recount for another face and override --measure.
+   Hyphenation on prose only; it needs lang on <html>. */
+.measure { max-inline-size: var(--measure, 31em); hyphens: auto; }
+
 /* ---- breakpoint convention ----
    No custom media query variables — this file has no build step and needs
    to work as a plain <link>. Use these two values directly in @media rules

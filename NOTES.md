@@ -389,14 +389,28 @@ before starting a session, not just written to at the end of one.
 
 ### 2026-12-08
 
+- **Picked sets get their own muted tier.** The kit's default muted
+  (`gray-6`) leaked onto dark sets in a test on kristian.bjornard.com (2.61:1
+  on Blackout-Neon); that site's `kit.css` copy predates the picked sets.
+  `pick.py` now writes a per-set `--color-text-muted`: the quietest step in
+  the text's scale that clears 5:1, or the text itself when the text is under
+  7:1. `contrast.py` audits it. RULES.md "Picked sets: a muted tier per set".
+  From the Robin Sloan study.
+- **Kiln-Spark deepened.** Ground `--wjerk-red` to `red-6`: text 4.82 to
+  7.86:1, accent 4.79 to 7.82:1, and it gains a muted tier (`white-9`,
+  5.56:1).
+- **Picked sets clear 5:1, every role.** `PICK_FLOOR` in `contrast.py`;
+  `pick.py` refuses less. Lifted: Notepad-Eraser accent to `pink-6`,
+  Parade-Confetti ground to `pink-6`, Seance-Ink text to `purple-gray-9`.
 - **Rooms, frame and panel, dates and places (candidates).** New RULES.md
   sections from the Robin Sloan study: "Rooms: one shell, many rooms"
   (nested frame and panel sets, one loud face and one quiet face, 65ch
   measure, hyphenation on body text only) and "Dates and places"
   (five-digit years in text, ISO in `datetime`; a place on journals,
   essays and the colophon; the ` · ` separator). Each rule says how to
-  check it. Body text in a room is 18/30 (decided). Panel corners square (decided).
-  Open, marked ASK ME: which frame. Untested: how screen readers read `02026`.
+  check it. Body text in a room is 18/30 and panel corners are square
+  (both decided). Open, marked ASK ME: which frame. Untested: how screen
+  readers read `02026`.
 
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on

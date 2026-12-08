@@ -46,6 +46,9 @@ MORE_CONTRAST = re.compile(r"/\* ---- more contrast ----.*?/\* ---- end more con
 # [data-set="..."], so they aren't the default palette either. They're
 # audited on their own by report_picks().
 PICKED = re.compile(r"/\* ---- picked sets ----.*?/\* ---- end picked sets ---- \*/", re.S)
+# Every role in a picked set (text, muted, accent) clears this on its own
+# ground: AA plus a margin, for legibility (Kristian, 2026-12-07).
+PICK_FLOOR = 5.0
 PICK = re.compile(r'\[data-set="([\w-]+)"\]\s*\{([^}]*)\}')
 
 
@@ -62,23 +65,24 @@ def parse_picks():
     picks = {}
     for name, body in PICK.findall(block.group(0)):
         t = {k: re.sub(r"var\(\s*--([\w-]+)\s*\)", r"\1", v).strip() for k, v in TOKEN.findall(body)}
-        picks[name] = {"ground": t["color-bg"], "text": t["color-text"], "accent": t["color-accent"]}
+        picks[name] = {"ground": t["color-bg"], "text": t["color-text"], "accent": t["color-accent"],
+                       "muted": t.get("color-text-muted", t["color-text"])}
     return picks
 
 
 def report_picks(tokens):
-    """Each picked set's text and accent on its own ground."""
+    """Each picked set's text, muted and accent on its own ground."""
     failures = []
     picks = parse_picks()
     if not picks:
         return failures
-    print("\n  picked sets (text / accent on ground)")
+    print("\n  picked sets (text / muted / accent on ground)")
     for name, p in picks.items():
         g = to_rgb(p["ground"], tokens)
-        rt, ra = ratio(to_rgb(p["text"], tokens), g), ratio(to_rgb(p["accent"], tokens), g)
-        print(f"  {name:<20} {rt:5.2f}:1 {grade(rt)}  {ra:5.2f}:1 {grade(ra)}")
-        for role, r in (("text", rt), ("accent", ra)):
-            if r < 4.5:
+        rt, rm, ra = (ratio(to_rgb(p[k], tokens), g) for k in ("text", "muted", "accent"))
+        print(f"  {name:<20} {rt:5.2f}:1 {grade(rt)}  {rm:5.2f}:1 {grade(rm)}  {ra:5.2f}:1 {grade(ra)}")
+        for role, r in (("text", rt), ("muted", rm), ("accent", ra)):
+            if r < PICK_FLOOR:
                 failures.append((f"{name} {role}", p["ground"], r))
     return failures
 

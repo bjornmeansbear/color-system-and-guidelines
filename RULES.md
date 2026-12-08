@@ -451,11 +451,48 @@ Contrast is a property of the pair too. Wjavelength's results and its map
 Kristian has chosen lives in `kit.css` as a named block, so any project that
 links the kit can use it by name: `<html data-set="name">`, or on any one
 element. A set is fixed colors, like an object, so it holds in dark mode;
-its borders and muted tones follow its text. Sets are added only with
-`scripts/pick.py add <name> <ground> <text> <accent>`, which refuses
-anything under 4.5:1 for text or accent, never from Wjavelength's public
+its borders follow its text, and its muted tone is its own step (below).
+Sets are added only with
+`scripts/pick.py add <name> <ground> <text> <accent> [muted]`, which refuses
+anything under 5:1 for text, muted or accent (below), never from Wjavelength's public
 page. The results page stamps them USE THIS and keeps showing their votes.
 Reach for a picked set before composing a new trio (2026-11-30).
+
+**Picked sets: a muted tier per set.** Every picked set carries its own
+`--color-text-muted` (and `-subtle`, the same value). The kit's default
+muted, `gray-6` (`#535348`), is tuned for the cream ground and fails on dark
+sets: 2.61:1 on Blackout-Neon, 1.07:1 on Kiln-Spark. Found 2026-12-07 when a
+set was tried on kristian.bjornard.com, whose copy of `kit.css` predated the
+picked sets, so the default muted leaked through. Checkable:
+
+- **Every role in a set clears 5:1** on the set's own ground: text, muted
+  and accent (`PICK_FLOOR` in `contrast.py`). AA is 4.5:1; the extra half
+  point is for legibility, above all in small type, where muted text lives
+  (`--text-sm`, `--text-xs`). It narrows the palette; that's the trade.
+  Decided 2026-12-07.
+- Muted comes from the text's own scale: the quietest step that still
+  clears 5:1. Same hue as the text, so it reads as quieter, not as another
+  color.
+- If the text is under **7:1**, there's no room for a quieter tier: muted is
+  the text. Hierarchy comes from size, italics or the label style instead.
+  Today that's Coal-Lantern and Seance-Ink.
+- `pick.py` derives it on `add` (or takes a sixth argument), and
+  `pick.py muted <name> [token]` or `muted --all` re-derives it.
+  `contrast.py` audits text, muted and accent for every set.
+- A project that copies `kit.css` gets the muted tier only after
+  `sync.py`. A stale copy is how the leak above happened.
+
+**Kiln-Spark's ground is `red-6`** (`#8E2A2F`), not `--wjerk-red`
+(`#9F5B59`). On the old ground its text was 4.82:1, AA by a hair and no
+room for a muted tier. On `red-6`: text 7.86:1, muted `white-9` 5.56:1,
+accent 7.82:1. The same red as the Fraunces heads in the first room, so
+frame and heads share one red. Decided 2026-12-07.
+
+**Lifted to 5:1** the same day: Notepad-Eraser's accent `pink-5` to
+`pink-6` (4.76 to 7.30:1); Parade-Confetti's ground `pink-5` to `pink-6`
+(text 4.78 to 7.33:1, accent 7.30:1); Seance-Ink's text `black-9` to
+`purple-gray-9` (4.77 to 6.67:1, the ground's own hue). Wjavelength keys
+votes by trio, so each old trio keeps its votes.
 
 **Naming a picked set.** Two words: the ground's thing first, the accent's
 thing second, lowercase, joined with a hyphen (`notepad-eraser`: a yellow

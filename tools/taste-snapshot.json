@@ -1,0 +1,847 @@
+{
+"_about": "Wjavelength /api/taste on 2026-12-08: 493 votes from 3 people, 67% yes. Each pair is 'fg scale|ground scale': [yes share, weighted votes]. Votes halve in weight every 180 days. Only pairs with about 2+ votes kept. Refresh by fetching /api/taste.",
+"base_rate": 0.67,
+"pairs": {
+"accent": {
+"cornflower|blue": [
+0,
+1.9
+],
+"cornflower|brown": [
+0.24,
+3.8
+],
+"cornflower|cornflower": [
+0.6,
+4.8
+],
+"cornflower|dark-gray": [
+0.49,
+3.8
+],
+"cornflower|goldenrod": [
+0.72,
+6.6
+],
+"cornflower|gray": [
+0,
+1.9
+],
+"cornflower|green": [
+0.6,
+4.7
+],
+"cornflower|light-gray": [
+0.62,
+4.7
+],
+"cornflower|orange": [
+0.21,
+4.7
+],
+"cornflower|originals": [
+0.44,
+8.5
+],
+"cornflower|pink": [
+0.28,
+6.7
+],
+"cornflower|purple": [
+0.34,
+2.9
+],
+"cornflower|purple-gray": [
+0.25,
+3.8
+],
+"cornflower|red": [
+0.24,
+3.9
+],
+"cornflower|white": [
+0.74,
+3.8
+],
+"cornflower|yellow": [
+0.67,
+2.9
+],
+"goldenrod|black": [
+1,
+11.6
+],
+"goldenrod|cornflower": [
+1,
+2.9
+],
+"goldenrod|dark-gray": [
+1,
+6.6
+],
+"goldenrod|goldenrod": [
+0.67,
+2.7
+],
+"goldenrod|green": [
+1,
+3.8
+],
+"goldenrod|originals": [
+0.66,
+2.8
+],
+"goldenrod|pink": [
+0.74,
+3.8
+],
+"orange|black": [
+1,
+5.8
+],
+"orange|brown": [
+0,
+1.9
+],
+"orange|cornflower": [
+0,
+1.9
+],
+"orange|dark-gray": [
+0.49,
+1.9
+],
+"orange|goldenrod": [
+1,
+2.8
+],
+"orange|gray": [
+0.82,
+5.5
+],
+"orange|light-gray": [
+0.57,
+6.6
+],
+"orange|orange": [
+0.44,
+8.7
+],
+"orange|originals": [
+0.41,
+4.7
+],
+"orange|pink": [
+0.26,
+3.8
+],
+"orange|purple": [
+0.66,
+2.8
+],
+"orange|purple-gray": [
+0.8,
+4.7
+],
+"orange|red": [
+0.81,
+4.8
+],
+"orange|white": [
+0.66,
+2.8
+],
+"orange|yellow": [
+0.44,
+8.5
+],
+"originals|brown": [
+0.86,
+6.7
+],
+"originals|cornflower": [
+1,
+1.9
+],
+"originals|green": [
+0,
+2.7
+],
+"originals|light-gray": [
+0.86,
+6.6
+],
+"originals|pink": [
+1,
+2.9
+],
+"originals|purple-gray": [
+1,
+2
+],
+"originals|red": [
+1,
+3.9
+],
+"originals|white": [
+1,
+2.9
+],
+"pink|blue": [
+0,
+2.8
+],
+"pink|brown": [
+1,
+4.9
+],
+"pink|cornflower": [
+0.34,
+2.8
+],
+"pink|dark-gray": [
+0.51,
+3.8
+],
+"pink|goldenrod": [
+1,
+1.9
+],
+"pink|gray": [
+0.33,
+2.8
+],
+"pink|light-gray": [
+0.8,
+4.8
+],
+"pink|orange": [
+0.8,
+4.9
+],
+"pink|originals": [
+0.33,
+14.4
+],
+"pink|pink": [
+0.54,
+10.5
+],
+"pink|purple": [
+0.25,
+3.9
+],
+"pink|purple-gray": [
+0.5,
+3.7
+],
+"pink|red": [
+0.34,
+2.8
+],
+"pink|white": [
+0.92,
+12.6
+],
+"pink|yellow": [
+0.7,
+6.6
+],
+"red|black": [
+1,
+2.9
+],
+"red|blue": [
+0.37,
+7.5
+],
+"red|brown": [
+0.5,
+2
+],
+"red|cornflower": [
+0.65,
+2.8
+],
+"red|dark-gray": [
+0.32,
+5.7
+],
+"red|goldenrod": [
+0.93,
+14.2
+],
+"red|green": [
+1,
+2.9
+],
+"red|orange": [
+0.33,
+5.7
+],
+"red|originals": [
+0.8,
+4.8
+],
+"red|pink": [
+0.18,
+5.6
+],
+"red|purple": [
+0.62,
+7.6
+],
+"red|purple-gray": [
+0,
+1.9
+],
+"red|red": [
+0.7,
+6.5
+],
+"red|yellow": [
+0.83,
+5.8
+],
+"yellow|black": [
+1,
+17.3
+],
+"yellow|blue": [
+0.91,
+10.6
+],
+"yellow|dark-gray": [
+1,
+3.8
+],
+"yellow|goldenrod": [
+0.75,
+3.9
+],
+"yellow|gray": [
+0.81,
+4.7
+],
+"yellow|orange": [
+0.75,
+7.7
+],
+"yellow|originals": [
+0.89,
+8.7
+],
+"yellow|pink": [
+0.7,
+9.6
+],
+"yellow|purple": [
+0.87,
+7.8
+],
+"yellow|purple-gray": [
+1,
+1.9
+],
+"yellow|red": [
+0.85,
+6.6
+],
+"yellow|white": [
+1,
+4.6
+]
+},
+"text": {
+"black|cornflower": [
+0.66,
+2.9
+],
+"black|gray": [
+0.65,
+2.8
+],
+"black|light-gray": [
+1,
+2.9
+],
+"black|orange": [
+0,
+2.9
+],
+"black|originals": [
+0.57,
+6.8
+],
+"black|pink": [
+0.25,
+3.8
+],
+"black|purple": [
+0.48,
+1.9
+],
+"black|white": [
+0.48,
+1.9
+],
+"blue|black": [
+1,
+1.9
+],
+"blue|gray": [
+0.49,
+1.9
+],
+"blue|light-gray": [
+0.67,
+2.9
+],
+"blue|originals": [
+0.2,
+4.7
+],
+"blue|pink": [
+0,
+2.8
+],
+"blue|red": [
+0.49,
+3.8
+],
+"blue|yellow": [
+0.48,
+1.9
+],
+"brown|black": [
+1,
+1.9
+],
+"brown|brown": [
+1,
+2.9
+],
+"brown|gray": [
+1,
+1.9
+],
+"brown|light-gray": [
+1,
+1.9
+],
+"brown|orange": [
+0.6,
+4.8
+],
+"brown|originals": [
+1,
+1.9
+],
+"brown|pink": [
+0.51,
+1.9
+],
+"brown|purple": [
+0.33,
+2.9
+],
+"brown|red": [
+0,
+2.9
+],
+"cornflower|black": [
+1,
+3.9
+],
+"cornflower|blue": [
+0.68,
+2.8
+],
+"cornflower|dark-gray": [
+0.49,
+1.9
+],
+"cornflower|goldenrod": [
+0.85,
+6.7
+],
+"cornflower|gray": [
+0,
+1.9
+],
+"cornflower|orange": [
+0.66,
+5.7
+],
+"cornflower|originals": [
+0.48,
+1.9
+],
+"cornflower|pink": [
+0.34,
+2.8
+],
+"cornflower|purple": [
+0.75,
+3.9
+],
+"cornflower|yellow": [
+0.66,
+2.9
+],
+"dark-gray|black": [
+1,
+3.9
+],
+"dark-gray|brown": [
+1,
+1.9
+],
+"dark-gray|goldenrod": [
+1,
+3.8
+],
+"dark-gray|green": [
+0.51,
+1.8
+],
+"dark-gray|light-gray": [
+1,
+1.9
+],
+"dark-gray|orange": [
+0.51,
+3.8
+],
+"dark-gray|yellow": [
+0.24,
+3.8
+],
+"goldenrod|black": [
+1,
+4.8
+],
+"goldenrod|light-gray": [
+0,
+2
+],
+"goldenrod|orange": [
+0.5,
+2
+],
+"goldenrod|originals": [
+0,
+1.9
+],
+"goldenrod|pink": [
+0,
+1.8
+],
+"goldenrod|purple-gray": [
+1,
+1.9
+],
+"gray|black": [
+1,
+1.9
+],
+"gray|blue": [
+1,
+1.9
+],
+"gray|dark-gray": [
+0,
+1.9
+],
+"gray|originals": [
+0.24,
+3.8
+],
+"gray|pink": [
+0.6,
+4.8
+],
+"gray|purple": [
+0.5,
+3.7
+],
+"gray|red": [
+1,
+3.9
+],
+"green|cornflower": [
+0.68,
+2.8
+],
+"green|dark-gray": [
+0.62,
+7.6
+],
+"green|goldenrod": [
+1,
+2.8
+],
+"green|orange": [
+0,
+1.9
+],
+"green|originals": [
+1,
+1.9
+],
+"green|pink": [
+0.51,
+2
+],
+"light-gray|black": [
+1,
+7.6
+],
+"light-gray|blue": [
+0.75,
+3.9
+],
+"light-gray|brown": [
+0,
+1.9
+],
+"light-gray|goldenrod": [
+1,
+1.9
+],
+"light-gray|green": [
+1,
+2.9
+],
+"light-gray|light-gray": [
+0,
+1.8
+],
+"light-gray|red": [
+0.5,
+1.9
+],
+"light-gray|yellow": [
+1,
+1.9
+],
+"orange|black": [
+1,
+1.9
+],
+"orange|blue": [
+0.49,
+1.9
+],
+"orange|brown": [
+1,
+2.9
+],
+"orange|cornflower": [
+1,
+2.9
+],
+"orange|dark-gray": [
+0.66,
+2.9
+],
+"orange|goldenrod": [
+0.52,
+1.9
+],
+"orange|green": [
+0.24,
+3.7
+],
+"orange|light-gray": [
+0.68,
+2.8
+],
+"orange|orange": [
+0,
+1.9
+],
+"orange|originals": [
+0,
+1.9
+],
+"orange|purple-gray": [
+0.52,
+1.9
+],
+"originals|blue": [
+0.24,
+3.7
+],
+"originals|brown": [
+0.49,
+1.9
+],
+"originals|pink": [
+0.5,
+3.9
+],
+"originals|purple": [
+0.51,
+1.9
+],
+"originals|red": [
+1,
+7.6
+],
+"originals|white": [
+1,
+5.8
+],
+"originals|yellow": [
+0,
+1.8
+],
+"pink|blue": [
+0.66,
+2.9
+],
+"pink|brown": [
+1,
+1.9
+],
+"pink|gray": [
+0.51,
+1.8
+],
+"pink|pink": [
+0.66,
+2.8
+],
+"pink|white": [
+1,
+1.9
+],
+"purple-gray|goldenrod": [
+1,
+4.8
+],
+"purple-gray|orange": [
+1,
+2.9
+],
+"purple-gray|purple-gray": [
+0.67,
+2.9
+],
+"purple-gray|white": [
+1,
+2.8
+],
+"purple|black": [
+1,
+2
+],
+"purple|blue": [
+0,
+1.9
+],
+"purple|dark-gray": [
+1,
+5.6
+],
+"purple|originals": [
+0.4,
+4.8
+],
+"purple|purple": [
+0.49,
+3.8
+],
+"purple|red": [
+0.68,
+2.8
+],
+"purple|white": [
+0.83,
+5.8
+],
+"red|black": [
+1,
+1.9
+],
+"red|goldenrod": [
+0.66,
+2.8
+],
+"red|gray": [
+0,
+1.9
+],
+"red|light-gray": [
+0.68,
+2.8
+],
+"red|originals": [
+0.75,
+3.8
+],
+"red|pink": [
+0.8,
+4.7
+],
+"white|black": [
+0.83,
+5.8
+],
+"white|brown": [
+1,
+1.9
+],
+"white|cornflower": [
+0.65,
+2.8
+],
+"white|gray": [
+1,
+1.9
+],
+"white|originals": [
+0.86,
+6.8
+],
+"white|pink": [
+0.89,
+8.6
+],
+"white|purple": [
+1,
+2.9
+],
+"white|purple-gray": [
+0.75,
+3.8
+],
+"white|red": [
+0.65,
+2.8
+],
+"white|yellow": [
+1,
+3.9
+],
+"yellow|goldenrod": [
+1,
+1.9
+],
+"yellow|purple": [
+0.51,
+1.9
+],
+"yellow|white": [
+1,
+5.8
+],
+"yellow|yellow": [
+0.66,
+5.6
+]
+}
+},
+"taken": "2026-12-08"
+}

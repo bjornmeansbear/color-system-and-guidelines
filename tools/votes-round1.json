@@ -1,0 +1,361 @@
+{
+"_about": "Round 1 A/B votes from the Palette A/B page (one voter, Bjorn), 2026-12-08. pick: a, b, both (both good) or neither.",
+"round": 1,
+"votes": [
+{
+"a": "manila-wax",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "flowerpot-ticket",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "hedge-radish",
+"b": "chalkboard-lipstick",
+"pick": "b"
+},
+{
+"a": "cellar-lamp",
+"b": "blackout-neon",
+"pick": "a"
+},
+{
+"a": "darkroom-brass",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "harbor-buoy",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "airmail-postmark",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "cellar-lamp",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "manila-wax",
+"b": "hedge-radish",
+"pick": "a"
+},
+{
+"a": "harbor-buoy",
+"b": "flowerpot-ticket",
+"pick": "b"
+},
+{
+"a": "ledger-ribbon",
+"b": "chalkboard-lipstick",
+"pick": "a"
+},
+{
+"a": "blackout-neon",
+"b": "darkroom-brass",
+"pick": "b"
+},
+{
+"a": "cellar-lamp",
+"b": "manila-wax",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "blackout-neon",
+"b": "hedge-radish",
+"pick": "a"
+},
+{
+"a": "chalkboard-lipstick",
+"b": "flowerpot-ticket",
+"pick": "b"
+},
+{
+"a": "harbor-buoy",
+"b": "blackout-neon",
+"pick": "neither"
+},
+{
+"a": "cellar-lamp",
+"b": "darkroom-brass",
+"pick": "neither"
+},
+{
+"a": "ledger-ribbon",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "darkroom-brass",
+"b": "manila-wax",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "airmail-postmark",
+"b": "flowerpot-ticket",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "chalkboard-lipstick",
+"b": "blackout-neon",
+"pick": "neither"
+},
+{
+"a": "manila-wax",
+"b": "flowerpot-ticket",
+"pick": "both"
+},
+{
+"a": "harbor-buoy",
+"b": "hedge-radish",
+"pick": "neither"
+},
+{
+"a": "harbor-buoy",
+"b": "chalkboard-lipstick",
+"pick": "b"
+},
+{
+"a": "flowerpot-ticket",
+"b": "cellar-lamp",
+"pick": "neither"
+},
+{
+"a": "frost-pollen",
+"b": "airmail-postmark",
+"pick": "both"
+},
+{
+"a": "chalkboard-lipstick",
+"b": "darkroom-brass",
+"pick": "neither"
+},
+{
+"a": "darkroom-brass",
+"b": "flowerpot-ticket",
+"pick": "b"
+},
+{
+"a": "cellar-lamp",
+"b": "chalkboard-lipstick",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "cellar-lamp",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "manila-wax",
+"pick": "both"
+},
+{
+"a": "frost-pollen",
+"b": "manila-wax",
+"pick": "both"
+},
+{
+"a": "darkroom-brass",
+"b": "harbor-buoy",
+"pick": "neither"
+},
+{
+"a": "cellar-lamp",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "darkroom-brass",
+"b": "hedge-radish",
+"pick": "a"
+},
+{
+"a": "flowerpot-ticket",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "manila-wax",
+"b": "blackout-neon",
+"pick": "a"
+},
+{
+"a": "butter-jam",
+"b": "manila-wax",
+"pick": "both"
+},
+{
+"a": "ledger-ribbon",
+"b": "flowerpot-ticket",
+"pick": "both"
+},
+{
+"a": "chalkboard-lipstick",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "harbor-buoy",
+"b": "cellar-lamp",
+"pick": "a"
+},
+{
+"a": "blackout-neon",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "harbor-buoy",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "hedge-radish",
+"b": "cellar-lamp",
+"pick": "a"
+},
+{
+"a": "airmail-postmark",
+"b": "hedge-radish",
+"pick": "a"
+},
+{
+"a": "darkroom-brass",
+"b": "butter-jam",
+"pick": "b"
+},
+{
+"a": "frost-pollen",
+"b": "blackout-neon",
+"pick": "a"
+},
+{
+"a": "blackout-neon",
+"b": "flowerpot-ticket",
+"pick": "b"
+},
+{
+"a": "harbor-buoy",
+"b": "manila-wax",
+"pick": "b"
+},
+{
+"a": "darkroom-brass",
+"b": "frost-pollen",
+"pick": "both"
+},
+{
+"a": "chalkboard-lipstick",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "darkroom-brass",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "hedge-radish",
+"b": "flowerpot-ticket",
+"pick": "b"
+},
+{
+"a": "blackout-neon",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "manila-wax",
+"b": "chalkboard-lipstick",
+"pick": "a"
+},
+{
+"a": "harbor-buoy",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "butter-jam",
+"b": "hedge-radish",
+"pick": "a"
+},
+{
+"a": "cellar-lamp",
+"b": "ledger-ribbon",
+"pick": "b"
+},
+{
+"a": "harbor-buoy",
+"b": "airmail-postmark",
+"pick": "b"
+},
+{
+"a": "hedge-radish",
+"b": "frost-pollen",
+"pick": "b"
+},
+{
+"a": "butter-jam",
+"b": "blackout-neon",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "chalkboard-lipstick",
+"pick": "both"
+},
+{
+"a": "ledger-ribbon",
+"b": "hedge-radish",
+"pick": "both"
+},
+{
+"a": "blackout-neon",
+"b": "harbor-buoy",
+"pick": "neither"
+},
+{
+"a": "flowerpot-ticket",
+"b": "manila-wax",
+"pick": "both"
+},
+{
+"a": "cellar-lamp",
+"b": "chalkboard-lipstick",
+"pick": "neither"
+},
+{
+"a": "airmail-postmark",
+"b": "ledger-ribbon",
+"pick": "both"
+},
+{
+"a": "butter-jam",
+"b": "frost-pollen",
+"pick": "both"
+}
+]
+}

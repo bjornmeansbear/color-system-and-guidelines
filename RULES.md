@@ -2500,10 +2500,10 @@ Check:
   Blackout-Neon gets dark form controls. `pick.py` writes it (PR 4).
 - The frame is thin: about 6px (`0.375rem`, one grid unit) at every
   width, phone included.
-- **Panel corners: ASK ME.** Tested live with a 14px radius on the panel.
-  "Structure: rules, not chrome" says no radius on structural chrome, and
-  a panel is chrome. (a) Square, per the rule; (b) 14px, and the rule gets
-  a dated exception for the panel; (c) a radius only at desktop width.
+- **Panel corners are square.** Tested live at 14px; a radius made the
+  panel read as an app card, not paper on a desk. Square matches
+  "Structure: rules, not chrome" and the stacked sheets. Decided
+  2026-12-07. Check: no `border-radius` on `main` or the frame.
 
 **Frame: ASK ME.** (a) Blackout-Neon frame, Butter-Jam panel, the leading
 candidate; (b) Kiln-Spark, the warm alternative.

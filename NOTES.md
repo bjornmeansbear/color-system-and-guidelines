@@ -395,8 +395,8 @@ before starting a session, not just written to at the end of one.
   measure, hyphenation on body text only) and "Dates and places"
   (five-digit years in text, ISO in `datetime`; a place on journals,
   essays and the colophon; the ` · ` separator). Each rule says how to
-  check it. Body text in a room is 18/30 (decided). Open, marked ASK ME:
-  which frame, and panel corners. Untested: how screen readers read `02026`.
+  check it. Body text in a room is 18/30 (decided). Panel corners square (decided).
+  Open, marked ASK ME: which frame. Untested: how screen readers read `02026`.
 
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on

@@ -387,6 +387,17 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-08
+
+- **Rooms, frame and panel, dates and places (candidates).** New RULES.md
+  sections from the Robin Sloan study: "Rooms: one shell, many rooms"
+  (nested frame and panel sets, one loud face and one quiet face, 65ch
+  measure, hyphenation on body text only) and "Dates and places"
+  (five-digit years in text, ISO in `datetime`; a place on journals,
+  essays and the colophon; the ` · ` separator). Each rule says how to
+  check it. Open, marked ASK ME: which frame, and body leading against
+  the 6px grid. Untested: how screen readers read `02026`.
+
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on
   `lectureScripts/books/encyclopedia`: 25 lecture scripts and workshop

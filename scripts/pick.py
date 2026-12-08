@@ -93,7 +93,9 @@ def auto_muted(g, t, tokens):
 
 
 def block(name, g, t, a, m, dark):
-    scheme = " color-scheme: dark;" if dark else ""
+    # Always stated: color-scheme is inherited, so a light set nested in a
+    # dark one (a panel in a frame) would otherwise get dark form controls.
+    scheme = f" color-scheme: {'dark' if dark else 'light'};"
     return (
         f'[data-set="{name}"] {{\n'
         f"  --color-bg: var(--{g}); --color-surface: var(--{g}); --color-surface-2: var(--{g});\n"

@@ -38,6 +38,12 @@ Usage:
     generate.py                     ten candidates, JSON to stdout
     generate.py --n 20 --out tools/candidates.json
     generate.py --set blackout-neon extend a picked set to six jobs
+    generate.py --keep tools/candidates-round1.json:ledger-ribbon,butter-jam \
+        --votes tools/votes-round1.json --mode light --n 12 \
+        --out tools/candidates-round2.json
+                                    next round: carry winners over, fold the
+                                    A/B votes into taste, skip last round's
+                                    sets, light sheets only
 """
 
 import argparse
@@ -69,6 +75,8 @@ KIND_L_SPREAD_DARK = 0.20  # dark tints carry little chroma, so lightness
                       # has to do more of the work (ASK ME)
 HUE_ACCENTS = 50      # degrees between action and link
 ROOM = 7.0            # text needs this much for a muted tier to exist
+ACCENT_L = (0.30, 0.92)  # OKLab lightness band where an accent still reads as a hue
+AB_WEIGHT = 3         # one A/B vote counts as this many Wjavelength votes
 
 
 # ---- color math ----------------------------------------------------------
@@ -143,6 +151,11 @@ class Color:
         self.family = m.group(1) if m else "originals"
         self.step = int(m.group(2)) if m else None
 
+    @staticmethod
+    def family_of(name):
+        m = STEP.fullmatch(name)
+        return m.group(1) if m else "originals"
+
     def d(self, other, view="normal"):
         return dE(self.v[view], other.v[view])
 
@@ -154,7 +167,7 @@ def load_kit():
     tokens = parse_kit()
     colors = {}
     for name in tokens:
-        if STEP.fullmatch(name) or name.startswith("wjerk-"):
+        if (STEP.fullmatch(name) and not name.startswith(("color-", "space-", "text-", "leading-"))) or name.startswith("wjerk-"):
             if name in ("wjerk-white", "wjerk-black"):
                 continue  # aliases of white-0 and black-9
             try:
@@ -164,11 +177,31 @@ def load_kit():
     return colors
 
 
-def load_taste():
-    if not TASTE.exists():
-        return {"accent": {}, "text": {}}, 0.67
-    t = json.loads(TASTE.read_text())
-    return t["pairs"], t["base_rate"]
+def load_taste(rounds=()):
+    """Wjavelength's pair shares, then A/B rounds folded in on top.
+
+    An A/B vote says more than a yes/no on a random trio: it's one person
+    choosing between two whole pages. Each one counts AB_WEIGHT times.
+    The winner's pairs (text, action, link on its ground) score a yes,
+    the loser's a no; both good is a yes for each, neither a no for each."""
+    pairs, base = {"accent": {}, "text": {}}, 0.67
+    if TASTE.exists():
+        t = json.loads(TASTE.read_text())
+        pairs, base = t["pairs"], t["base_rate"]
+    pairs = {k: {p: list(v) for p, v in d.items()} for k, d in pairs.items()}
+    for path in rounds:
+        r = json.loads(Path(path).read_text())
+        sets = {s["name"]: s["roles"] for s in json.loads(Path(path.replace("votes-", "candidates-")).read_text())}
+        for v in r["votes"]:
+            verdict = {"a": (1, 0), "b": (0, 1), "both": (1, 1), "neither": (0, 0)}[v["pick"]]
+            for name, liked in zip((v["a"], v["b"]), verdict):
+                ro = sets[name]
+                g = Color.family_of(ro["ground"])
+                for role, fg in (("text", ro["text"]), ("accent", ro["action"]), ("accent", ro["link"])):
+                    key = f"{Color.family_of(fg)}|{g}"
+                    share, n = pairs[role].get(key, (base, 0))
+                    pairs[role][key] = [(share * n + liked * AB_WEIGHT) / (n + AB_WEIGHT), n + AB_WEIGHT]
+    return pairs, base
 
 
 # ---- scoring -------------------------------------------------------------
@@ -294,12 +327,16 @@ def accents_ok(ground, text, action, link):
             and action.d(link) >= D_ACCENTS and action.worst(link) >= D_ACCENTS_CVD
             and action.d(text) >= D_TEXT and link.d(text) >= D_LINK_TEXT
             and hue_gap(action.h, link.h) >= HUE_ACCENTS
-            and action.C > link.C and action.C >= 0.08 and link.C >= 0.07)
+            and action.C > link.C and action.C >= 0.08 and link.C >= 0.07
+            # an accent reads as a color only away from black and white
+            and all(ACCENT_L[0] <= c.L <= ACCENT_L[1] for c in (action, link)))
 
 
-def candidates(colors, pairs, base, per_ground=3):
+def candidates(colors, pairs, base, per_ground=3, mode=None):
     out = []
     for g in colors.values():
+        if mode and (g.L < 0.55) != (mode == "dark"):
+            continue
         on = [c for c in colors.values() if c is not g and ratio(c.rgb, g.rgb) >= PICK_FLOOR]
         texts = sorted((c for c in on if ratio(c.rgb, g.rgb) >= ROOM and c.C < 0.06),
                        key=lambda c: -taste_of(pairs, base, "text", c, g))[:4]
@@ -317,26 +354,29 @@ def candidates(colors, pairs, base, per_ground=3):
     return out
 
 
-def diverse(sets, colors, n, given=()):
+def diverse(sets, colors, n, given=(), mode=None, avoid=()):
     """Best-first, but no two alike: grounds apart, a mix of light and dark."""
     chosen = list(given)
     n += len(chosen)
-    want_dark = n // 2
+    n_given = len(chosen)
+    want_dark = {"dark": n, "light": 0}.get(mode, n // 2)
     for s in sorted(sets, key=lambda s: -s["score"]):
         g = colors[s["roles"]["ground"]]
         a = colors[s["roles"]["action"]]
-        mode = s["measured"]["balance"]["mode"]
-        if sum(c["measured"]["balance"]["mode"] == mode for c in chosen) >= (want_dark if mode == "dark" else n - want_dark):
+        m = s["measured"]["balance"]["mode"]
+        if sum(c["measured"]["balance"]["mode"] == m for c in chosen) >= (want_dark if m == "dark" else n - want_dark):
             continue
-        clash = any(colors[c["roles"]["ground"]].d(g) < 0.06 and colors[c["roles"]["action"]].d(a) < 0.10
-                    or colors[c["roles"]["ground"]].family == g.family
-                    for c in chosen)
+        G = lambda c: colors[c["roles"]["ground"]]
+        A = lambda c: colors[c["roles"]["action"]]
+        near = lambda c: G(c).d(g) < 0.06 and A(c).d(a) < 0.10
+        clash = (any(near(c) or G(c).family == g.family for c in chosen)
+                 or any(near(c) for c in avoid))
         if clash:
             continue
         chosen.append(s)
         if len(chosen) == n:
             break
-    return chosen[len(given):]
+    return chosen[n_given:]
 
 
 def extend_pick(name, colors, pairs, base):
@@ -358,20 +398,36 @@ def main():
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--out")
     ap.add_argument("--set", action="append", default=[], help="extend a picked set (repeatable)")
+    ap.add_argument("--keep", help="carry sets over by name from a candidates file: file:name,name")
+    ap.add_argument("--votes", action="append", default=[], help="fold an A/B round into taste (tools/votes-roundN.json)")
+    ap.add_argument("--mode", choices=("light", "dark"), help="only light or only dark sheets")
     args = ap.parse_args()
     colors = load_kit()
-    pairs, base = load_taste()
+    pairs, base = load_taste(args.votes)
     result = []
+    if args.keep:
+        path, names = args.keep.split(":")
+        prev = {s["name"]: s for s in json.loads(Path(path).read_text())}
+        seen_before = {json.dumps(s["roles"], sort_keys=True) for s in prev.values()}
+        for name in names.split(","):
+            s = dict(prev[name])
+            s["kept_from"] = Path(path).name
+            result.append(s)
     for name in args.set:
         s = extend_pick(name, colors, pairs, base)
         print(f"{name}: {'extended' if s else 'no six-job set passes'}", file=sys.stderr)
         if s:
             result.append(s)
-    pool = candidates(colors, pairs, base)
+    pool = candidates(colors, pairs, base, mode=args.mode)
     print(f"{len(pool)} full sets pass every check", file=sys.stderr)
     taken = {json.dumps(s["roles"], sort_keys=True) for s in result}
+    if args.keep:
+        taken |= seen_before  # sets voted on last round come back only by --keep
     pool = [s for s in pool if json.dumps(s["roles"], sort_keys=True) not in taken]
-    result += diverse(pool, colors, args.n - len(result), result)
+    # last round's sets count as already chosen, so new ones differ from them too
+    before = [s for s in prev.values() if s["name"] not in names.split(",")] if args.keep else []
+    new = diverse(pool, colors, args.n - len(result), result, args.mode, before)
+    result += new
     text = json.dumps(result, indent=1)
     if args.out:
         Path(args.out).write_text(text + "\n")

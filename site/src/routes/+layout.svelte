@@ -12,6 +12,7 @@
 		{ href: '/contrast', label: 'Contrast' },
 		{ href: '/map', label: 'Map' },
 		{ href: '/vote', label: 'Vote' },
+		{ href: '/ab', label: 'A/B' },
 		{ href: '/results', label: 'Results' },
 		{ href: '/rules', label: 'Rules' }
 	];

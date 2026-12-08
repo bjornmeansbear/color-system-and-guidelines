@@ -1,0 +1,919 @@
+[
+ {
+  "score": 0.957,
+  "taste": {
+   "text": 0.89,
+   "action": 0.87,
+   "link": 0.83
+  },
+  "roles": {
+   "ground": "white-5",
+   "text": "yellow-8",
+   "muted": "yellow-6",
+   "action": "pink-7",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-1",
+    "object": "cornflower-2",
+    "person": "orange-2",
+    "term": "gray-1"
+   }
+  },
+  "hex": {
+   "ground": "#E9E5BF",
+   "text": "#1D1600",
+   "muted": "#5C5500",
+   "action": "#6A1A2A",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#F1EEAB",
+    "object": "#BED5FF",
+    "person": "#FFC2B3",
+    "term": "#EAEAE0"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 14.07,
+    "muted": 5.96,
+    "action": 9.16,
+    "link": 7.91,
+    "text_on_kinds": [
+     15.05,
+     12.13,
+     11.67,
+     14.86
+    ]
+   },
+   "distance": {
+    "action_link": 0.159,
+    "action_link_cvd": 0.116,
+    "action_text": 0.19,
+    "link_text": 0.212,
+    "muted_text": 0.245,
+    "kinds_min": 0.072,
+    "kinds_min_cvd": 0.069,
+    "kind_ground_min": 0.041
+   },
+   "hue": {
+    "action_link": 110,
+    "action": 14,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.112,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "warm",
+    "warm_share": 0.62,
+    "ground_L": 0.915,
+    "mode": "light"
+   }
+  },
+  "name": "ledger-ribbon",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.112,
+   "ground_chroma": 0.05,
+   "text_contrast": 14.07
+  },
+  "ask": [],
+  "kept_from": "candidates-round1.json"
+ },
+ {
+  "score": 0.934,
+  "taste": {
+   "text": 0.87,
+   "action": 0.88,
+   "link": 0.7
+  },
+  "roles": {
+   "ground": "goldenrod-0",
+   "text": "purple-gray-9",
+   "muted": "purple-gray-6",
+   "action": "red-6",
+   "link": "cornflower-6",
+   "kinds": {
+    "quote": "yellow-1",
+    "object": "cornflower-2",
+    "person": "orange-2",
+    "term": "gray-1"
+   }
+  },
+  "hex": {
+   "ground": "#FFF7DE",
+   "text": "#050411",
+   "muted": "#505066",
+   "action": "#8E2A2F",
+   "link": "#355188",
+   "kinds": {
+    "quote": "#F1EEAB",
+    "object": "#BED5FF",
+    "person": "#FFC2B3",
+    "term": "#EAEAE0"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 19.0,
+    "muted": 7.32,
+    "action": 7.77,
+    "link": 7.31,
+    "text_on_kinds": [
+     17.02,
+     13.71,
+     13.2,
+     16.81
+    ]
+   },
+   "distance": {
+    "action_link": 0.201,
+    "action_link_cvd": 0.148,
+    "action_text": 0.351,
+    "link_text": 0.328,
+    "muted_text": 0.321,
+    "kinds_min": 0.072,
+    "kinds_min_cvd": 0.069,
+    "kind_ground_min": 0.047
+   },
+   "hue": {
+    "action_link": 119,
+    "action": 22,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.135,
+    "link_chroma": 0.097
+   },
+   "balance": {
+    "ground": "warm",
+    "warm_share": 0.5,
+    "ground_L": 0.976,
+    "mode": "light"
+   }
+  },
+  "from_pick": "butter-jam",
+  "name": "butter-jam",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.135,
+   "ground_chroma": 0.034,
+   "text_contrast": 19.0
+  },
+  "ask": [],
+  "kept_from": "candidates-round1.json"
+ },
+ {
+  "score": 0.91,
+  "taste": {
+   "text": 0.88,
+   "action": 0.9,
+   "link": 0.67
+  },
+  "roles": {
+   "ground": "dark-gray-0",
+   "text": "purple-8",
+   "muted": "purple-6",
+   "action": "goldenrod-6",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-1",
+    "object": "cornflower-2",
+    "person": "orange-2",
+    "term": "gray-1"
+   }
+  },
+  "hex": {
+   "ground": "#F2F8F8",
+   "text": "#1D1023",
+   "muted": "#5E4967",
+   "action": "#655000",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#F1EEAB",
+    "object": "#BED5FF",
+    "person": "#FFC2B3",
+    "term": "#EAEAE0"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 17.0,
+    "muted": 7.45,
+    "action": 7.24,
+    "link": 9.42,
+    "text_on_kinds": [
+     15.26,
+     12.3,
+     11.84,
+     15.07
+    ]
+   },
+   "distance": {
+    "action_link": 0.177,
+    "action_link_cvd": 0.164,
+    "action_text": 0.27,
+    "link_text": 0.189,
+    "muted_text": 0.239,
+    "kinds_min": 0.072,
+    "kinds_min_cvd": 0.069,
+    "kind_ground_min": 0.043
+   },
+   "hue": {
+    "action_link": 172,
+    "action": 91,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.09,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "neutral",
+    "warm_share": 0.38,
+    "ground_L": 0.975,
+    "mode": "light"
+   }
+  },
+  "name": "frost-pollen",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.09,
+   "ground_chroma": 0.006,
+   "text_contrast": 17.0
+  },
+  "ask": [
+   "goldenrod-6/yellow-6 read olive (RULES.md accent sets): ASK ME"
+  ],
+  "kept_from": "candidates-round1.json"
+ },
+ {
+  "score": 0.888,
+  "taste": {
+   "text": 0.83,
+   "action": 0.8,
+   "link": 0.83
+  },
+  "roles": {
+   "ground": "cornflower-0",
+   "text": "orange-9",
+   "muted": "orange-6",
+   "action": "wjerk-dark-cornflower",
+   "link": "goldenrod-6",
+   "kinds": {
+    "quote": "yellow-1",
+    "object": "cornflower-2",
+    "person": "orange-2",
+    "term": "gray-1"
+   }
+  },
+  "hex": {
+   "ground": "#F3F7FF",
+   "text": "#1A0000",
+   "muted": "#82392B",
+   "action": "#3E5F9A",
+   "link": "#655000",
+   "kinds": {
+    "quote": "#F1EEAB",
+    "object": "#BED5FF",
+    "person": "#FFC2B3",
+    "term": "#EAEAE0"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 18.74,
+    "muted": 7.61,
+    "action": 5.91,
+    "link": 7.24,
+    "text_on_kinds": [
+     16.82,
+     13.56,
+     13.05,
+     16.61
+    ]
+   },
+   "distance": {
+    "action_link": 0.198,
+    "action_link_cvd": 0.197,
+    "action_text": 0.381,
+    "link_text": 0.314,
+    "muted_text": 0.307,
+    "kinds_min": 0.072,
+    "kinds_min_cvd": 0.069,
+    "kind_ground_min": 0.048
+   },
+   "hue": {
+    "action_link": 170,
+    "action": 261,
+    "link": 91
+   },
+   "loudness": {
+    "action_chroma": 0.103,
+    "link_chroma": 0.09
+   },
+   "balance": {
+    "ground": "neutral",
+    "warm_share": 0.5,
+    "ground_L": 0.975,
+    "mode": "light"
+   }
+  },
+  "name": "airmail-postmark",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.103,
+   "ground_chroma": 0.011,
+   "text_contrast": 18.74
+  },
+  "ask": [
+   "goldenrod-6/yellow-6 read olive (RULES.md accent sets): ASK ME"
+  ],
+  "kept_from": "candidates-round1.json"
+ },
+ {
+  "score": 0.835,
+  "taste": {
+   "text": 0.8,
+   "action": 0.8,
+   "link": 0.8
+  },
+  "roles": {
+   "ground": "purple-gray-2",
+   "text": "goldenrod-8",
+   "muted": "goldenrod-6",
+   "action": "yellow-6",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-3",
+    "object": "cornflower-3",
+    "person": "orange-3",
+    "term": "gray-2"
+   }
+  },
+  "hex": {
+   "ground": "#D2D2E8",
+   "text": "#1D1500",
+   "muted": "#655000",
+   "action": "#5C5500",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#C3BF71",
+    "object": "#9EBBF3",
+    "person": "#F0A595",
+    "term": "#D7D7CC"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 12.18,
+    "muted": 5.23,
+    "action": 5.13,
+    "link": 6.81,
+    "text_on_kinds": [
+     9.5,
+     9.36,
+     9.07,
+     12.49
+    ]
+   },
+   "distance": {
+    "action_link": 0.179,
+    "action_link_cvd": 0.168,
+    "action_text": 0.248,
+    "link_text": 0.214,
+    "muted_text": 0.245,
+    "kinds_min": 0.115,
+    "kinds_min_cvd": 0.039,
+    "kind_ground_min": 0.045
+   },
+   "hue": {
+    "action_link": 159,
+    "action": 104,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.093,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "cool",
+    "warm_share": 0.5,
+    "ground_L": 0.871,
+    "mode": "light"
+   }
+  },
+  "name": "pewter-moss",
+  "features": {
+   "dark": 0,
+   "warm": 0,
+   "loud": 0.093,
+   "ground_chroma": 0.03,
+   "text_contrast": 12.18
+  },
+  "ask": [
+   "goldenrod-6/yellow-6 read olive (RULES.md accent sets): ASK ME"
+  ]
+ },
+ {
+  "score": 0.829,
+  "taste": {
+   "text": 0.8,
+   "action": 0.77,
+   "link": 0.76
+  },
+  "roles": {
+   "ground": "gray-0",
+   "text": "brown-8",
+   "muted": "brown-6",
+   "action": "orange-7",
+   "link": "yellow-6",
+   "kinds": {
+    "quote": "yellow-1",
+    "object": "cornflower-2",
+    "person": "orange-2",
+    "term": "gray-1"
+   }
+  },
+  "hex": {
+   "ground": "#F7F8EE",
+   "text": "#191513",
+   "muted": "#58514E",
+   "action": "#591B11",
+   "link": "#5C5500",
+   "kinds": {
+    "quote": "#F1EEAB",
+    "object": "#BED5FF",
+    "person": "#FFC2B3",
+    "term": "#EAEAE0"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 16.94,
+    "muted": 7.26,
+    "action": 12.34,
+    "link": 7.12,
+    "text_on_kinds": [
+     15.16,
+     12.22,
+     11.76,
+     14.98
+    ]
+   },
+   "distance": {
+    "action_link": 0.165,
+    "action_link_cvd": 0.125,
+    "action_text": 0.148,
+    "link_text": 0.258,
+    "muted_text": 0.241,
+    "kinds_min": 0.072,
+    "kinds_min_cvd": 0.069,
+    "kind_ground_min": 0.041
+   },
+   "hue": {
+    "action_link": 72,
+    "action": 32,
+    "link": 104
+   },
+   "loudness": {
+    "action_chroma": 0.094,
+    "link_chroma": 0.093
+   },
+   "balance": {
+    "ground": "neutral",
+    "warm_share": 0.5,
+    "ground_L": 0.976,
+    "mode": "light"
+   }
+  },
+  "name": "canvas-saddle",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.094,
+   "ground_chroma": 0.013,
+   "text_contrast": 16.94
+  },
+  "ask": [
+   "goldenrod-6/yellow-6 read olive (RULES.md accent sets): ASK ME"
+  ]
+ },
+ {
+  "score": 0.806,
+  "taste": {
+   "text": 0.8,
+   "action": 0.75,
+   "link": 0.67
+  },
+  "roles": {
+   "ground": "wjerk-light-green-gray",
+   "text": "green-8",
+   "muted": "green-7",
+   "action": "red-6",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-2",
+    "object": "cornflower-2",
+    "person": "orange-2",
+    "term": "gray-3"
+   }
+  },
+  "hex": {
+   "ground": "#C5D3BD",
+   "text": "#0D1B00",
+   "muted": "#273911",
+   "action": "#8E2A2F",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#DDDA93",
+    "object": "#BED5FF",
+    "person": "#FFC2B3",
+    "term": "#BBBBB0"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 11.44,
+    "muted": 7.99,
+    "action": 5.32,
+    "link": 6.47,
+    "text_on_kinds": [
+     12.37,
+     12.05,
+     11.6,
+     9.24
+    ]
+   },
+   "distance": {
+    "action_link": 0.194,
+    "action_link_cvd": 0.104,
+    "action_text": 0.288,
+    "link_text": 0.215,
+    "muted_text": 0.118,
+    "kinds_min": 0.098,
+    "kinds_min_cvd": 0.041,
+    "kind_ground_min": 0.065
+   },
+   "hue": {
+    "action_link": 119,
+    "action": 22,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.135,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "cool",
+    "warm_share": 0.38,
+    "ground_L": 0.85,
+    "mode": "light"
+   }
+  },
+  "name": "lichen-cherry",
+  "features": {
+   "dark": 0,
+   "warm": 0,
+   "loud": 0.135,
+   "ground_chroma": 0.034,
+   "text_contrast": 11.44
+  },
+  "ask": []
+ },
+ {
+  "score": 0.802,
+  "taste": {
+   "text": 0.67,
+   "action": 0.76,
+   "link": 0.79
+  },
+  "roles": {
+   "ground": "red-1",
+   "text": "purple-8",
+   "muted": "purple-6",
+   "action": "orange-7",
+   "link": "yellow-6",
+   "kinds": {
+    "quote": "yellow-2",
+    "object": "cornflower-2",
+    "person": "orange-3",
+    "term": "gray-2"
+   }
+  },
+  "hex": {
+   "ground": "#FFCFCC",
+   "text": "#1D1023",
+   "muted": "#5E4967",
+   "action": "#591B11",
+   "link": "#5C5500",
+   "kinds": {
+    "quote": "#DDDA93",
+    "object": "#BED5FF",
+    "person": "#F0A595",
+    "term": "#D7D7CC"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 13.08,
+    "muted": 5.73,
+    "action": 9.47,
+    "link": 5.46,
+    "text_on_kinds": [
+     12.62,
+     12.3,
+     9.14,
+     12.59
+    ]
+   },
+   "distance": {
+    "action_link": 0.165,
+    "action_link_cvd": 0.125,
+    "action_text": 0.151,
+    "link_text": 0.275,
+    "muted_text": 0.239,
+    "kinds_min": 0.076,
+    "kinds_min_cvd": 0.072,
+    "kind_ground_min": 0.058
+   },
+   "hue": {
+    "action_link": 72,
+    "action": 32,
+    "link": 104
+   },
+   "loudness": {
+    "action_chroma": 0.094,
+    "link_chroma": 0.093
+   },
+   "balance": {
+    "ground": "warm",
+    "warm_share": 0.62,
+    "ground_L": 0.895,
+    "mode": "light"
+   }
+  },
+  "name": "seashell-clay",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.094,
+   "ground_chroma": 0.055,
+   "text_contrast": 13.08
+  },
+  "ask": [
+   "goldenrod-6/yellow-6 read olive (RULES.md accent sets): ASK ME"
+  ]
+ },
+ {
+  "score": 0.751,
+  "taste": {
+   "text": 0.67,
+   "action": 0.57,
+   "link": 0.83
+  },
+  "roles": {
+   "ground": "pink-2",
+   "text": "orange-9",
+   "muted": "orange-7",
+   "action": "pink-7",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-3",
+    "object": "cornflower-3",
+    "person": "orange-3",
+    "term": "gray-2"
+   }
+  },
+  "hex": {
+   "ground": "#F3ABC5",
+   "text": "#1A0000",
+   "muted": "#591B11",
+   "action": "#6A1A2A",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#C3BF71",
+    "object": "#9EBBF3",
+    "person": "#F0A595",
+    "term": "#D7D7CC"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 10.96,
+    "muted": 7.2,
+    "action": 6.38,
+    "link": 5.51,
+    "text_on_kinds": [
+     10.55,
+     10.4,
+     10.08,
+     13.87
+    ]
+   },
+   "distance": {
+    "action_link": 0.159,
+    "action_link_cvd": 0.116,
+    "action_text": 0.227,
+    "link_text": 0.27,
+    "muted_text": 0.187,
+    "kinds_min": 0.115,
+    "kinds_min_cvd": 0.039,
+    "kind_ground_min": 0.063
+   },
+   "hue": {
+    "action_link": 110,
+    "action": 14,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.112,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "warm",
+    "warm_share": 0.62,
+    "ground_L": 0.817,
+    "mode": "light"
+   }
+  },
+  "name": "peony-beet",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.112,
+   "ground_chroma": 0.09,
+   "text_contrast": 10.96
+  },
+  "ask": []
+ },
+ {
+  "score": 0.725,
+  "taste": {
+   "text": 0.72,
+   "action": 0.63,
+   "link": 0.67
+  },
+  "roles": {
+   "ground": "purple-3",
+   "text": "cornflower-9",
+   "muted": "cornflower-7",
+   "action": "red-7",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-3",
+    "object": "cornflower-3",
+    "person": "orange-3",
+    "term": "gray-2"
+   }
+  },
+  "hex": {
+   "ground": "#C7B2D1",
+   "text": "#010517",
+   "muted": "#1A315E",
+   "action": "#620915",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#C3BF71",
+    "object": "#9EBBF3",
+    "person": "#F0A595",
+    "term": "#D7D7CC"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 10.35,
+    "muted": 6.52,
+    "action": 6.83,
+    "link": 5.16,
+    "text_on_kinds": [
+     10.64,
+     10.49,
+     10.16,
+     13.99
+    ]
+   },
+   "distance": {
+    "action_link": 0.18,
+    "action_link_cvd": 0.139,
+    "action_text": 0.245,
+    "link_text": 0.258,
+    "muted_text": 0.202,
+    "kinds_min": 0.115,
+    "kinds_min_cvd": 0.039,
+    "kind_ground_min": 0.068
+   },
+   "hue": {
+    "action_link": 118,
+    "action": 22,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.12,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "cool",
+    "warm_share": 0.38,
+    "ground_L": 0.791,
+    "mode": "light"
+   }
+  },
+  "name": "wisteria-garnet",
+  "features": {
+   "dark": 0,
+   "warm": 0,
+   "loud": 0.12,
+   "ground_chroma": 0.049,
+   "text_contrast": 10.35
+  },
+  "ask": []
+ },
+ {
+  "score": 0.675,
+  "taste": {
+   "text": 0.72,
+   "action": 0.46,
+   "link": 0.67
+  },
+  "roles": {
+   "ground": "blue-3",
+   "text": "light-gray-8",
+   "muted": "light-gray-7",
+   "action": "red-7",
+   "link": "wjerk-navy",
+   "kinds": {
+    "quote": "yellow-3",
+    "object": "cornflower-3",
+    "person": "orange-3",
+    "term": "gray-2"
+   }
+  },
+  "hex": {
+   "ground": "#ACBFBD",
+   "text": "#10190B",
+   "muted": "#2B3725",
+   "action": "#620915",
+   "link": "#2C416B",
+   "kinds": {
+    "quote": "#C3BF71",
+    "object": "#9EBBF3",
+    "person": "#F0A595",
+    "term": "#D7D7CC"
+   }
+  },
+  "measured": {
+   "contrast": {
+    "text": 9.38,
+    "muted": 6.53,
+    "action": 6.97,
+    "link": 5.27,
+    "text_on_kinds": [
+     9.44,
+     9.31,
+     9.02,
+     12.42
+    ]
+   },
+   "distance": {
+    "action_link": 0.18,
+    "action_link_cvd": 0.139,
+    "action_text": 0.18,
+    "link_text": 0.205,
+    "muted_text": 0.12,
+    "kinds_min": 0.115,
+    "kinds_min_cvd": 0.039,
+    "kind_ground_min": 0.083
+   },
+   "hue": {
+    "action_link": 118,
+    "action": 22,
+    "link": 263
+   },
+   "loudness": {
+    "action_chroma": 0.12,
+    "link_chroma": 0.077
+   },
+   "balance": {
+    "ground": "neutral",
+    "warm_share": 0.38,
+    "ground_L": 0.79,
+    "mode": "light"
+   }
+  },
+  "name": "seaglass-cranberry",
+  "features": {
+   "dark": 0,
+   "warm": 1,
+   "loud": 0.12,
+   "ground_chroma": 0.021,
+   "text_contrast": 9.38
+  },
+  "ask": []
+ }
+]

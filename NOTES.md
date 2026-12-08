@@ -429,6 +429,24 @@ before starting a session, not just written to at the end of one.
   (both decided). Open, marked ASK ME: which frame. Untested: how screen
   readers read `02026`.
 
+### 2026-12-07
+- **Filter chips (candidate, not yet on a live site).** A wrapping row,
+  `.filters .filter`, kept apart from `.tag`: 0.375rem gap, 2.75rem min
+  height, 0.875rem side padding, 1px text-color border, full pill, 14px.
+  Selected (`aria-pressed` / `aria-current`) swaps text and ground, so the
+  ratio holds; hover underlines; focus is the usual accent outline. One
+  color, no rainbow. Seen in a 360px preview of Bjørnpaedia's essays, where
+  five chips took two rows. Idea from harmonylabs.org/work.
+
+### 2026-12-03
+- **Redline and category tags, first use (a local document reader).** Redline:
+  added text underlined on `green-1`, removed text struck through on `red-0`,
+  `--wjerk-black` on both, in light and dark (own paper and ink), so line
+  style carries the meaning and color only reinforces. Category tags: written
+  labels with a 1px `--wjerk-black` rule on `cornflower-2`, `orange-2`,
+  `goldenrod-1`; untagged states on `white-0`. All pairs pass AAA. A
+  five-minute version; not yet promoted to a rule.
+
 ### 2026-12-03
 - **Bjook essays can collect files that were never chapters.** Tested on
   `lectureScripts/books/encyclopedia`: 25 lecture scripts and workshop

@@ -2534,11 +2534,12 @@ mono.
 - Check: `grep -n 'hyphens' *.css` finds it only on the body-text
   selector, and `<html>` has a `lang` attribute.
 
-**Body leading: ASK ME.** The Sloan study liked line-height 1.6. At 16px
-that's 25.6px, which is off the 6px grid ("Typography: baseline grid").
-(a) Stay on the grid: 16/24, 1.5. (b) The nearest grid fit to 1.6: body at
-`--text-md` with `--leading-lg`, 18/30, 1.67. (c) Unitless 1.6, off the
-grid, for this room only.
+**Body leading: 18/30.** The Sloan study liked line-height 1.6. At 16px
+that's 25.6px, off the 6px grid ("Typography: baseline grid"). The
+nearest grid fit: body text in a room at `--text-md` (18px) with
+`--leading-lg` (30px), 1.67. Decided 2026-12-07. Check: body paragraphs
+in `<main>` compute to 18px / 30px. Only reading text: labels, captions
+and nav keep their own steps.
 
 ## Dates and places (candidate, not shipped)
 

@@ -387,6 +387,71 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-10 (Bjook makes photo books)
+
+- **Bjook should make any kind of book or publication.** A photo book had
+  been laid out with its own script; it became Bjook's `photos` kind instead.
+  See RULES.md "Bjook".
+- **No border around photos** in a book, replacing the 1.5pt ink rule of the
+  2026-12-09 field-guide pages. Maps keep their rules. Not yet seen on paper.
+
+### 2026-12-10 (photo book: back matter tab, bare cover)
+
+- **Photos hang from one top margin** rather than centering on the page. He
+  means to firm up the grid in a more modernist way; caption type is still
+  open.
+- **Back matter gets a gray tab.** The pages that aren't a year take one more
+  step down the fore edge in gray-3 (ink on it passes AAA), his ask for a
+  mid gray in tone with the year fills.
+- **The cover map is bare:** filled states only, no dots, no words. Names,
+  dots and page numbers stay on the contents spread inside.
+
+### 2026-12-09 (a photo book starter)
+
+- **Field-guide pages** picked over full bleed and a wandering-path layout for
+  an 8.5 x 11 photo book: one photo a page on cream, a 1.5pt ink rule tight
+  around it, name, place and date under it.
+- **Year tabs** on the fore edge in each group's step-2 fill, stepping down by
+  year (ink on all five passes). Added in the draft; not yet reviewed or seen
+  on paper.
+- **Plain pages are paper, not cream.** The first draft printed the cream
+  ground on every plain page and the map; he asked for white. Same call as
+  newsprint and the poem book: in print the paper is the ground.
+- **One typeface per writer.** In a book written by four people, each gets a
+  face for their pieces and byline: Work Sans, EB Garamond, Instrument Sans,
+  Instrument Serif. Everything that isn't someone's writing stays Work Sans.
+  Faces are credited on a last page inside. Not yet seen on paper.
+- **The map wraps the cover** of the stapled book: back and front are one
+  sheet, so one drawing crosses both. He adds his own title and mark. Not yet seen on paper.
+- **A locator band on each chapter opener**, which he liked: the same map
+  zoomed to that year's states, full bleed between two ink rules, on the
+  year's color.
+- **The map is the contents.** Inside, each place on the map carries its page
+  number, and pages carry small numbers in the outside foot corner. The same
+  map on the cover has none. (Cover since made bare, 2026-12-10.)
+- **Check a font file has the weights it claims.** The map's Work Sans woff2
+  was a static Medium, so every weight rendered as Medium until swapped for
+  the variable file.
+
+### 2026-12-09 (a printed map spread)
+
+- **Hue per group on maps.** Step-2 fills and step-6 dots, picked over pale
+  step-0 fills, dots alone and a single pink. See RULES.md "Data on screen".
+  Not yet seen on paper.
+
+### 2026-12-08 (libreFontLibrary)
+
+- **A shelf for interface icons.** New RULES.md section "Interface icons:
+  where to find them": Lucide as the default, five others by need, SVG over
+  icon fonts. None used in a project yet, so the default is untested.
+- **Wjould you use it?** The review screen is named, with a family mark ("W?"
+  on pink-1) and the footer order. The pink fill is a first pick.
+- **The stamp pair, again.** libreFontLibrary's local review screen reuses the
+  yes/no stamps (cream on navy 9.55:1, cream on red-7 12.63:1) in Basteleur,
+  with a straight card on a tilted goldenrod pile, so the specimen being
+  judged stays level. The card keeps its own paper in dark mode. The red NO
+  is a first pick, not yet confirmed.
+
 ### 2026-12-08 (later)
 
 - **Frame and panel enter the kit.** `.frame`, `.panel` and `.measure` in

@@ -224,7 +224,9 @@ are how he designs generally (draft, 2026-11-26, his words to come):
   2px rule; lands with a quick scale-down. For the one loud action. *wjavelength*
   (yes/no votes) → *library* ("Show all the books", cream on navy) →
   *wjall* (PLAY, after the setup sentence; before a channel is named it's a
-  dashed outline of itself, waiting to be inked).
+  dashed outline of itself, waiting to be inked) → *libreFontLibrary*'s
+  review screen (NO in cream on red-7, MAYBE in ink on goldenrod, YES in cream on navy, SOURCE in ink on cornflower-2, over a card on a
+  goldenrod pile: would I use this typeface?).
 - **The tilted card on its pile.** A card in its own color, rotated about
   -1deg, with a cream card offset behind it instead of a drop shadow.
   The oldest of the signatures: it began in the lecture decks (Figma,
@@ -889,6 +891,9 @@ rather than an unrestricted libre one. That is not a reason to avoid it, and
 the politics are probably congenial, but it is a different category from the
 rest of this roster, where "the constant is the license" has meant OFL. Read
 the CUTE terms before PicNic goes into anything shared or client-facing.
+
+Added 2026-12-09, from a family photo book, his picks: **Instrument Sans**
+and **Instrument Serif** (Rodrigo Fuenzalida, OFL).
 
 Friz Quadrata, a longtime personal pick, deliberately stays off this
 list — it's proprietary, so it can't be self-hosted or shared across
@@ -1624,14 +1629,16 @@ shell environment.
 
 ## Bjook: books → HTML → WeasyPrint
 
-Books are built by Bjook, which lives in its own repo, `~/Code/bjook`
+Books are built by Bjook, which is meant to grow to make any kind of book or
+publication: look there first, and add a kind rather than writing a one-off
+script (2026-12-10). It lives in its own repo, `~/Code/bjook`
 (moved out of `tools/bjook/` here on 2026-11-17, with its history). It is a
 sibling of the `print/` pipeline with the same engine (WeasyPrint) and the
 same reasons: plain text in git, a design that is a CSS file, a rebuild in
 seconds. `kind` in `book.toml` picks the kind of book: `poems` (the
 default), `paper`, a newspaper, `shelf`, a catalog drawn as spines, and
 `essays`, chapters whose typesetting is computed from their own prose
-(all three below). Like every other project it
+(all three below), and `photos`, a photo book with bleed. Like every other project it
 copies `kit.css` rather than linking here. The rules for books stay in this
 file.
 
@@ -1750,6 +1757,17 @@ Typesetting defaults, each one a line in `book.toml` or `book.css`:
   already opens with its own title, and a head above it is a second title.
   It earns its place in a prose book, where pages have no other label.
   `[head]` turns it on: author on the left page, title on the right.
+
+### Photo books (`kind = "photos"`)
+
+- **The book is one list.** `order.txt` holds photos, text and made pages in
+  reading order, so moving a line moves a page, as with poems.
+- **One line, one page.** Page numbers are known before layout, so a contents
+  or a map can carry them.
+- **Photos have no border**, and hang from one top margin with the caption as
+  wide as the photo.
+- **The cover is its own file**, since printers take it apart from the inside.
+- **Plain pages are bare paper.** An edge tab marks each part of the book.
 
 ### Newspapers (`kind = "paper"`)
 
@@ -2948,6 +2966,13 @@ rather than prose:
   with onething's state marks. Opacity fades stay on the *lines* (a disliked
   edge at 35%), never on text someone has to read — a 45%-opacity card is
   how the previous version quietly failed AA.
+- **A printed map groups places with hue, and the pale step is too pale.**
+  Where color says which trip, season or set a place belongs to, give each
+  group its own Wjerk hue: step `2` fills, step `6` dots, labels in ink
+  with the year or name written out, so nothing rides on color alone. Step
+  `0` fills (cornflower, green, goldenrod) all but vanished into the White.
+  Ink on the step-2 fills runs 7.93:1 or better (green, goldenrod, orange,
+  cornflower, pink). Chosen from a drawn lineup, 2026-12-09.
 
 ## Data portability: plain text as the canonical form
 
@@ -3155,6 +3180,9 @@ toreallyappreciatedesignyou (2026-11-09) takes `yellow-1` (#F1EEAB, the brown
 at 15.16:1) and swaps the monogram for three dots, the ellipsis in its
 sentence. A mark drawn from shapes skips the outlining step.
 
+Wjould you use it? (2026-12-08, libreFontLibrary) takes `pink-1` (#F6C0D8) and
+a "W?" outlined from Basteleur Bold (OFL), the face its stamps are set in.
+
 **Export, all from one SVG**
 
 | Where | File | Notes |
@@ -3168,6 +3196,30 @@ On macOS the PNGs render straight from the SVG with Quick Look —
 `qlmanage -t -s 180 -o . icon.svg`, repeated for 192 and 512. Check the result
 is fully opaque: Quick Look writes an alpha channel even when no pixel is
 transparent.
+
+## Interface icons: where to find them
+
+For icons inside a page or app (the site's own mark is "Icons: one family",
+above). A shelf to reach for, checked 2026-12-08. Nothing here has been used
+in a project yet.
+
+**A word first.** Stock icons nobody asked for are a tell ("Tells: defaults
+nobody asked for"). Add one where a word won't do.
+
+**SVG, not an icon font.** Easier to make accessible, and only the icons used
+get shipped. An icon that carries meaning needs a text label or accessible
+name; a decorative one gets `aria-hidden="true"`.
+
+| Set | License | Reach for it when |
+|---|---|---|
+| [Lucide](https://lucide.dev/) | ISC | The default. General interface icons, grown from Feather. SvelteKit: `npm install @lucide/svelte` |
+| [Phosphor](https://phosphoricons.com/) | MIT | The icons need several weights |
+| [Tabler](https://tabler.io/icons) | MIT | Lucide doesn't have it; very large set |
+| [Octicons](https://primer.style/octicons/) | MIT | GitHub's set, small and consistent |
+| [Weather Icons](https://erikflowers.github.io/weather-icons/) | OFL | Weather symbols (wjeather). No updates since 2023 |
+| [Devicon](https://devicon.dev/) | MIT | Programming and tool logos. The logos remain trademarks |
+
+Not Remix Icon: it moved from an open license to its own in January 2026.
 
 ## Color: the original Wjerk palette
 

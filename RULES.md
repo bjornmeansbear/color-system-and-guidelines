@@ -3167,6 +3167,24 @@ What the migration found, kept as rules:
   button's icon to ink on green (5.18:1). `pink-6` on the ink buttons is
   1.87:1 — don't put it there.
 
+## Capture screens: the screen is the physical thing
+
+A page whose job is to record what's in front of you (library /scan: add a
+book, walk a shelf) is composed around the camera, not a form. Camera first,
+full width, in the dark panel; the controls sit around it.
+
+- **Show the physical thing as it's captured.** Walking a shelf draws the
+  shelf as scanned: one spine per book, in scan order. Don't draw what the
+  database already knows (that answers "where is it", not "what's missing").
+- **Quiet for agreement, loud for news.** A match is a short outlined spine
+  and stamps itself; the books that need a decision (moved, new) are full
+  height, ink and accent. A shelf with nothing to fix looks calm. Encode by
+  height and fill as well as color, and say the same in the tally.
+- **Stop only for the exception.** Auto-confirm what matches; pause the
+  camera for the one thing that needs a person, then resume.
+- **One load, then local.** Fetch the whole catalog once so each scan is
+  answered instantly; only unknowns call out.
+
 ## Icons: one family across sites and apps
 
 Every site and app gets a mark from one family (2026-09-11: onething, oblique

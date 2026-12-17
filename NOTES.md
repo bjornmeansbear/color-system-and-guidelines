@@ -392,7 +392,12 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
-### 2026-12-17 (library gets favicons)
+### 2026-12-17 (library gets favicons, then a capture screen)
+
+- **Capture screens**: the library's /scan is camera-first, and Walk a shelf
+  draws the shelf as scanned, quiet for matches and loud for moved or new
+  books. See RULES.md "Capture screens". Open: whether a wide-screen version
+  needs a different composition (it's a phone tool, so unanswered).
 
 - **A favicon rule**: one mark per surface, a letter in the shared frame,
   light ground inside the icon. See RULES.md "Images" > "Favicons".

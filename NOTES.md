@@ -6,6 +6,11 @@ before starting a session, not just written to at the end of one.
 
 ## Open questions / next steps
 
+- **Variable books need a paper proof** (2026-12-11). The axis ranges in
+  Bjook's `variable` template were chosen on screen. Look for pages where thin
+  strokes drop out (low YOPQ, high opsz) or heavy wide pages clog. Also open:
+  whether the axis values stay at the foot.
+
 - **/rules/full still looks terrible** (Kristian, 2026-11-30, "for a future
   day"). It's all of RULES.md rendered raw: about 24,000 words on one page,
   written for an agent (ASK ME, skill names, dated decision notes), with a
@@ -386,6 +391,16 @@ before starting a session, not just written to at the end of one.
   skipped under `prefers-reduced-motion`. See RULES.md "Motion".
 
 ## Changelog
+
+### 2026-12-17 (library gets favicons)
+
+- **A favicon rule**: one mark per surface, a letter in the shared frame,
+  light ground inside the icon. See RULES.md "Images" > "Favicons".
+
+### 2026-12-11 (Bjook sets a different font on every page)
+
+- **A `variable` kind**: plain text in Amstelvar, every page its own instance.
+  See RULES.md "Bjook" > "Variable books".
 
 ### 2026-12-10 (Bjook makes photo books)
 

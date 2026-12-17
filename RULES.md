@@ -1067,6 +1067,21 @@ a to-do list and not only a statement. Put a size label on a page itself
 only where the visitor chooses to load something heavier; on every figure
 it is noise.
 
+**Favicons: one mark per surface, a letter in the family's frame.** A site's
+tab icon is the project's own drawn mark, not a default or an emoji. When a
+site has more than one surface (a reading side and a working side), give
+each its own letter in the same frame, so the tab says which one you are on
+and the two still read as one project (library, 2026-12-17: an "L" for the
+public shelf, an "A+" for the add-a-book page, same stacked-pages frame, same
+purple ground, ink #191513 on #A38DA1 at 5.94:1). Ship an SVG, a 32px PNG,
+and a 180px PNG for iOS's home screen (which ignores SVG). Set a light
+ground (brown-0, #FBF5F2) *inside* the icon and not a transparent one,
+because the ink outlines vanish on a dark tab and iOS fills transparency
+with black. Pick the icon in one place (the layout, by route) so a page never
+carries two `rel="icon"` links. Draw it for 16 to 32px: the letter and the
+frame survive, fine detail (the text lines) turns to a smudge, and that's
+fine.
+
 ## Motion
 
 Not part of the base kit — `kit.css` ships no animation utilities.
@@ -1638,7 +1653,8 @@ same reasons: plain text in git, a design that is a CSS file, a rebuild in
 seconds. `kind` in `book.toml` picks the kind of book: `poems` (the
 default), `paper`, a newspaper, `shelf`, a catalog drawn as spines, and
 `essays`, chapters whose typesetting is computed from their own prose
-(all three below), and `photos`, a photo book with bleed. Like every other project it
+(all three below), `photos`, a photo book with bleed, and `variable`, text
+pages in a variable font (below). Like every other project it
 copies `kit.css` rather than linking here. The rules for books stay in this
 file.
 
@@ -2071,6 +2087,21 @@ read the chapter with fenced code, HTML tags and inline code taken out;
 an example's visible text stays in. Before this, a chapter of drawn
 swatches and specimens scored as 38-word sentences of markup
 (2026-12-03).
+
+### Variable books (`kind = "variable"`)
+
+Plain text pages in a variable font, a different instance on every page
+(first try 2026-12-11, not yet seen on paper). Half letter, Amstelvar at
+10/14pt, ragged right, no pictures, the axis values printed at the foot.
+
+- **Each axis cycles on its own**, `[low, page one, high, pages per cycle]`,
+  with unequal cycle lengths, so neighboring pages are close and the book
+  drifts rather than jumps.
+- **Size, leading and margins hold still.** Only the font moves, so line
+  length and the words on a page change because of it.
+- **Chrome sets this kind, not WeasyPrint.** A page's axes have to be known
+  before its lines break. It prints a static cut of the font per page:
+  Chrome writes a variable font into a PDF as Type 3, which printers refuse.
 
 ## Slideshows / unattended players
 

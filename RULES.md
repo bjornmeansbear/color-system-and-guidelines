@@ -2475,6 +2475,26 @@ custom-media variables — the kit has no build step and needs to work as a
 plain `<link>`, so these are documented values to reuse by hand, not a
 variable to reference.
 
+## Layout: a record as one table
+
+For a long list of like things (a teaching record), one full-width table,
+newest first, one line per entry, beats grouped lists: type, date and place
+become columns, and links sit beside the title, not in a mostly empty column
+of their own. Rules fall between years, not rows. Under `55rem` each row
+stacks, title first; because that changes `display`, keep explicit
+`role="table"`/`row`/`cell` so it stays a table to screen readers. First used
+on teaching.kristianbjornard.com (2026-12-19), after designforthe.net.
+
+## Layout: a talk as an essay with slides
+
+A talk turned into a page reads as running text, with the slides alongside as
+illustration, not one row or card per slide. A short measure (about 38rem) on
+the left; on a wide screen each passage's slides float into the remaining
+width, the lead slide of a long passage large and the rest small. A slide with
+no words joins the passage before it, short passages merge, and headings start
+new ruled sections. On a phone the slides sit above their words. First used on
+teaching.kristianbjornard.com talk pages (2026-12-19).
+
 ## Layout: the spread, two archives side by side
 
 A candidate pattern, not shipped yet. Two columns that scroll on their own

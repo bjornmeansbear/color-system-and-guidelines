@@ -392,6 +392,13 @@ before starting a session, not just written to at the end of one.
 
 ## Changelog
 
+### 2026-12-19 (the teaching record becomes a table)
+
+- teaching.kristianbjornard.com moved from lists grouped by type to one
+  table. See RULES.md "Layout: a record as one table".
+- Its talk pages became essays with slides alongside. See RULES.md "Layout:
+  a talk as an essay with slides".
+
 ### 2026-12-17 (library gets favicons, then a capture screen)
 
 - **Capture screens**: the library's /scan is camera-first, and Walk a shelf

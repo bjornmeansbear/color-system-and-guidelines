@@ -14,8 +14,9 @@
 
 <h1>Rules</h1>
 <p class="lede">
-	The rules I design with, short. Every decision behind them, with its reasons and its date, is in
-	<a href="/rules/full">the full rules</a>.
+	The color and type rules I design with, short. Every decision behind them, with its reasons and
+	its date, is in <a href="/rules/full">the full rules</a>. The rest of my design rules are on
+	<a href="https://bjornpaedia.wjerk.shop/static/Design%2520Rules.html">Bjornpaedia</a>.
 </p>
 
 <section class="section rule">
@@ -165,7 +166,11 @@
 			<a href="https://github.com/bjornmeansbear/color-system-and-guidelines">the repo</a>. It's all
 			public domain.
 		</p>
-		<p><a href="/rules/full">Every rule, in full</a></p>
+		<p><a href="/rules/full">Every color and type rule, in full</a></p>
+		<p>
+			The rules for interfaces, books, talks and how I decide are on
+			<a href="https://bjornpaedia.wjerk.shop/static/Design%2520Rules.html">Bjornpaedia</a>.
+		</p>
 	</div>
 </section>
 

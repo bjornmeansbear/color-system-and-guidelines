@@ -13,8 +13,8 @@ Jobs, in order:
     muted    datelines, captions: the quietest step of text's scale >= 5:1
     action   the one loud accent: buttons, stamps, focus
     link     the second accent: references, underlined links
-    kinds    four tints behind text, one per kind of note (RULES.md
-             "Notes: marked by kind"); each has a written label too
+    kinds    four tints behind text, one per kind of note (wjerk-notes
+             public/interfaces.md, "Notes: marked by kind"); each has a written label too
 
 Checks (all measured, numbers in the JSON):
     contrast   text, muted, action, link on ground >= 5:1 (PICK_FLOOR);
@@ -227,7 +227,7 @@ def muted_for(text, ground, colors):
     return None
 
 
-# RULES.md "Notes: marked by kind": a kind keeps its family on every sheet,
+# wjerk-notes public/interfaces.md, "Notes: marked by kind": a kind keeps its family on every sheet,
 # so a quote is yellow wherever it appears. Only the step changes.
 KIND_FAMILIES = {"quote": "yellow", "object": "cornflower", "person": "orange", "term": "gray"}
 

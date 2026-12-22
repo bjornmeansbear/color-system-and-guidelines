@@ -3,7 +3,7 @@
 #
 # The local skill is a symlink to this repo, so it always reads the live files.
 # The web version can't do that — it has to carry copies. Re-run this after
-# editing RULES.md, kit.css, or SKILL.md, and re-upload.
+# editing RULES.md, kit.css, SKILL.md or wjerk-notes public/, and re-upload.
 #
 # Allowlist, not denylist: .env holds an Are.na token and must never ship.
 
@@ -20,6 +20,16 @@ mkdir -p "$STAGE/scripts" "$STAGE/print"
 # --- core: what the skill actually reads -----------------------------------
 cp "$REPO/RULES.md" "$REPO/NOTES.md" "$REPO/kit.css" "$STAGE/"
 cp "$REPO/scripts/contrast.py" "$REPO/scripts/drift.py" "$STAGE/scripts/"
+
+# The rules that aren't color or type live in wjerk-notes public/ (since
+# 2026-12-22). Carry them too when that repo sits next to this one.
+PUBLIC="${WJERK_NOTES_DIR:-$REPO/../wjerk-notes}/public"
+if [ -d "$PUBLIC" ]; then
+  mkdir -p "$STAGE/public"
+  cp "$PUBLIC"/*.md "$STAGE/public/"
+else
+  echo "Note: $PUBLIC not found, so the skill ships color and type rules only." >&2
+fi
 
 # --- templates the SKILL.md points at --------------------------------------
 cp "$REPO/slideshow-template.html" "$STAGE/"

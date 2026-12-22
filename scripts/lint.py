@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Lint rendered pages against RULES.md.
+"""Lint rendered pages against the rules: RULES.md here for color and type,
+wjerk-notes public/ for the rest.
 
 Loads each page in headless Chromium three times (phone width, desktop
 width, dark mode) and tests what a script can test: contrast, markup,
@@ -19,7 +20,8 @@ Needs Playwright: `pip install playwright && playwright install chromium`.
 CHROMIUM=/path/to/chrome uses a browser you already have.
 
 Exit status is 1 when a ruled check fails or a page won't load. What a
-script can't judge stays on the human list: CHECKLIST.md, "Before shipping".
+script can't judge stays on the human list: the new-project checklist in wjerk-notes
+(public/checklist.md), "Before shipping".
 """
 
 import argparse
@@ -35,8 +37,8 @@ from pathlib import Path
 JS = (Path(__file__).resolve().parent / "lint.js").read_text()
 
 CONTRAST = "Contrast: high-contrast pairs only, always verified"
-ROOMS = "Rooms: one shell, many rooms"
-DATES = "Dates and places"
+ROOMS = "wjerk-notes public/interfaces.md: Rooms: one shell, many rooms"
+DATES = "wjerk-notes public/interfaces.md: Dates and places"
 
 # check -> (status, rule, RULES.md section, fix)
 # ruled: fails the run. candidate: warns (fails with --strict). eye: a person looks.
@@ -51,31 +53,31 @@ RULES = {
               "Remove outline: none so the browser ring shows, or draw your own on :focus-visible (2px+, 3:1+)."),
     "focus-weak": ("ruled", "Focus ring too thin or too pale", CONTRAST + " (focus)",
                    "2px or thicker, in the accent, 3:1 or better against the ground."),
-    "lang": ("ruled", "No language on the page", "Auditing: one card per finding (WCAG 3.1.1)",
+    "lang": ("ruled", "No language on the page", "wjerk-notes public/how-to-decide.md: Auditing: one card per finding (WCAG 3.1.1)",
              'Add lang="en" (or the page\'s language) to <html>. Hyphenation needs it too.'),
-    "viewport": ("ruled", "No viewport tag", "Layout: mobile-first, the browser's own flexibility",
+    "viewport": ("ruled", "No viewport tag", "wjerk-notes public/interfaces.md: Layout: mobile-first, the browser's own flexibility",
                  'Add <meta name="viewport" content="width=device-width, initial-scale=1">.'),
-    "zoom-locked": ("ruled", "Zoom is locked", "Viewer settings: theirs to set, always honored",
+    "zoom-locked": ("ruled", "Zoom is locked", "wjerk-notes public/interfaces.md: Viewer settings: theirs to set, always honored",
                     "Drop user-scalable=no and maximum-scale. Zoom belongs to the reader."),
-    "alt": ("ruled", "Image with no text alternative", "Auditing: one card per finding (WCAG 1.1.1)",
+    "alt": ("ruled", "Image with no text alternative", "wjerk-notes public/how-to-decide.md: Auditing: one card per finding (WCAG 1.1.1)",
             'Add alt that says what the picture shows, or alt="" for decoration. '
             "A photo that means something goes in <img>, not a CSS background."),
-    "skip-link": ("ruled", "No skip link", "Auditing: one card per finding (WCAG 2.4.1)",
+    "skip-link": ("ruled", "No skip link", "wjerk-notes public/how-to-decide.md: Auditing: one card per finding (WCAG 2.4.1)",
                   'First link on the page: <a href="#main">Skip to content</a>. Give <main> id="main".'),
-    "aria-current": ("ruled", "Current page not marked", "Navigation: one bar, grouped",
+    "aria-current": ("ruled", "Current page not marked", "wjerk-notes public/interfaces.md: Navigation: one bar, grouped",
                      'Add aria-current="page" to this page\'s link. Show it by weight and a 3px underline, '
                      "not color alone."),
-    "target": ("ruled", "Nav link under 44px tall on a phone", "Navigation: one bar, grouped",
+    "target": ("ruled", "Nav link under 44px tall on a phone", "wjerk-notes public/interfaces.md: Navigation: one bar, grouped",
                "Give nav links 44px of height with padding, not a bigger font."),
-    "disabled": ("ruled", "Disabled button", "States and errors: never by color alone",
+    "disabled": ("ruled", "Disabled button", "wjerk-notes public/interfaces.md: States and errors: never by color alone",
                  'Don\'t disable; explain. Use aria-disabled="true", a dashed border, and a line saying why.'),
-    "radius": ("ruled", "Rounded corners on chrome", "Structure: rules, not chrome",
+    "radius": ("ruled", "Rounded corners on chrome", "wjerk-notes public/interfaces.md: Structure: rules, not chrome",
                "Square it. Structure comes from 1–2px borders and whitespace."),
-    "gradient": ("ruled", "Gradient on chrome", "Structure: rules, not chrome",
+    "gradient": ("ruled", "Gradient on chrome", "wjerk-notes public/interfaces.md: Structure: rules, not chrome",
                  "Use a solid fill."),
-    "tel": ("ruled", "Phone number isn't a link", "Phone numbers: tap to call",
+    "tel": ("ruled", "Phone number isn't a link", "wjerk-notes public/interfaces.md: Phone numbers: tap to call",
             'Wrap it: <a href="tel:+16125551234">(612) 555-1234</a>, so a phone can dial it.'),
-    "on-image": ("eye", "Text on an image or gradient", "Images",
+    "on-image": ("eye", "Text on an image or gradient", "wjerk-notes public/interfaces.md: Images",
                  "A script can't measure this. Check it by eye, or move the text off the picture."),
     "focus-untested": ("eye", "Focus not tested", CONTRAST + " (focus)",
                        "Tab through the page by hand and watch for the ring."),

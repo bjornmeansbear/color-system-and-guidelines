@@ -5,10 +5,12 @@ description: Kristian Bjornard's personal design system — color, typography, l
 
 # Bjorn's Design System
 
-The source of truth is this repo, not this file. `kit.css` holds the tokens,
-`RULES.md` holds the reasoning, `NOTES.md` holds what's unsettled. This file is
+The source of truth is the repos, not this file. `kit.css` holds the tokens,
+`RULES.md` holds the reasoning for color and type, `NOTES.md` holds what's
+unsettled. The other rules (interfaces, books, talks, how to decide) live in
+wjerk-notes, in `public/`, published on Bjornpaedia. This file is
 the always-loaded layer: the decisions that don't change, plus where to read for
-depth. **Read the relevant `RULES.md` section before doing substantial work in
+depth. **Read the relevant section before doing substantial work in
 that area** — it carries the why, and the why is what makes the rule applicable
 to a case it doesn't literally cover.
 
@@ -219,35 +221,37 @@ alone don't make a page a Wjerk project; the signatures do.
 
 ## Where to read
 
-Load the section from `RULES.md` before working in that area.
+Load the section before working in that area. Color and type sections are in
+`RULES.md` here. A file name in brackets means the section is in wjerk-notes
+`public/` (in the packaged skill, `public/`).
 
 | Working on | Read |
 |---|---|
 | Colors, accent, palette | "Color: pink is the home accent", "Color: yellowish-gray background" |
-| Anything that might look generic | "Tells: defaults nobody asked for" |
-| Starting a project, choosing a control | "Signatures: what makes it a Wjerk project" |
-| Footers, licenses, launching, linking projects | "Open by default: the design commons and the family web" |
+| Anything that might look generic | "Tells: defaults nobody asked for" [how-to-decide.md] |
+| Starting a project, choosing a control | "Signatures: what makes it a Wjerk project" [how-to-decide.md] |
+| Footers, licenses, launching, linking projects | "Open by default: the design commons and the family web" [how-to-decide.md] |
 | Contrast, focus, a11y | "Contrast: high-contrast pairs only" |
-| Panels, buttons, borders | "Structure: rules, not chrome" |
+| Panels, buttons, borders | "Structure: rules, not chrome" [interfaces.md] |
 | Choosing a typeface | "Typography: open/libre first", "Typography: the roster" |
 | Type scale, leading | "Typography: baseline grid, not a ratio scale" |
 | Rotated/tilted elements | "Typography: rotation as an accent" |
-| Photos, illustration, sourcing | "Images" |
-| Animation | "Motion" |
-| **Slides / lecture decks** | The eight "Presentations:" sections — start with "the slide is not the script" |
-| Talk vs. teaching deck | "Slide decks: talks vs. teaching support" |
-| Auto-advancing / ambient screens | "Slideshows / unattended players" |
-| PDF, print, posters | "PDF generation: Markdown → pandoc → WeasyPrint" |
-| Risograph, two-ink print, French fold | "Risograph" |
-| A book drawn from a catalog (spines) | "Bjook", "Shelves" |
+| Photos, illustration, sourcing | "Images" [interfaces.md] |
+| Animation | "Motion" [interfaces.md] |
+| **Slides / lecture decks** | The twelve "Presentations:" sections — start with "the slide is not the script" [talks.md] |
+| Talk vs. teaching deck | "Slide decks: talks vs. teaching support" [talks.md] |
+| Auto-advancing / ambient screens | "Slideshows / unattended players" [talks.md] |
+| PDF, print, posters | "PDF generation: Markdown → pandoc → WeasyPrint" [books.md] |
+| Risograph, two-ink print, French fold | "Risograph" [books.md] |
+| A book drawn from a catalog (spines) | "Bjook", "Shelves" [books.md] |
 | Dark mode | "Dark mode" |
 | Token naming | "Naming" |
-| Breakpoints, layout | "Layout: mobile-first, the browser's own flexibility" |
+| Breakpoints, layout | "Layout: mobile-first, the browser's own flexibility" [interfaces.md] |
 | The pre-kit palette, adding colors | "Color: the original Wjerk palette" |
 | Tints behind text, pale fills | "Color: tints behind text" |
-| Charts, data layers, gradients as data | "Data on screen" |
+| Charts, data layers, gradients as data | "Data on screen" [interfaces.md] |
 | Tailwind setup | "Using the kit with Tailwind (v4)" |
-| Favicons, app and home-screen icons | "Icons: one family across sites and apps" |
+| Favicons, app and home-screen icons | "Icons: one family across sites and apps" [interfaces.md] |
 
 Templates in this repo to start from rather than rebuild: `slideshow-template.html`
 (ambient/unattended player), `print/` (pandoc → WeasyPrint PDF pipeline),
